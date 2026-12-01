@@ -1,1 +1,466 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A sala da mochila!</title>
+
+<link rel="icon" type="image/png" href="56224695344760420-removebg-preview.png">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #d9d5c9;
+    font-family: Tahoma, sans-serif;
+}
+
+/* CENA PRINCIPAL */
+
+.sala {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+
+    background-image: url("sala-infantil.jpg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ELEMENTOS CLICÁVEIS */
+
+.elemento {
+    position: absolute;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.elemento img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* SOLZINHO */
+
+.sol {
+    width: 15%;
+    height: 24%;
+    top: 3%;
+    left: 35%;
+    z-index: 5;
+}
+
+/* BALÃO DO SOL */
+
+.balao {
+    position: absolute;
+    display: none;
+
+    width: max-content;
+    max-width: min(230px, 70vw);
+
+    padding: 12px 15px;
+
+    background: #fffdf0;
+    color: #3b342a;
+
+    border: 2px solid #756b55;
+    border-radius: 12px;
+
+    font-family: "Comic Sans MS", Tahoma, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+
+    box-shadow: 3px 4px 0 #00000035;
+
+    z-index: 20;
+    animation: aparecerBalao 0.2s ease-out;
+}
+
+.balao::after {
+    content: "";
+    position: absolute;
+
+    left: 20px;
+    bottom: -10px;
+
+    width: 16px;
+    height: 16px;
+
+    background: #fffdf0;
+
+    border-right: 2px solid #756b55;
+    border-bottom: 2px solid #756b55;
+
+    transform: rotate(45deg);
+}
+
+.balao.visivel {
+    display: block;
+}
+
+.balao-sol {
+    top: 19%;
+    left: 42%;
+}
+
+/* MOCHILA */
+
+.mochila {
+    width: 21%;
+    height: 38%;
+
+    left: 58%;
+    top: 43%;
+
+    z-index: 6;
+}
+
+/* MOLDURA */
+
+.moldura {
+    width: 43%;
+    height: 53%;
+
+    left: 3%;
+    top: 45%;
+
+    z-index: 4;
+
+    transform-origin: center;
+    animation: movimentoColagem 4.7s steps(1, end) infinite;
+}
+
+/* MOVIMENTO IRREGULAR DE COLAGEM */
+
+@keyframes movimentoColagem {
+    0% {
+        transform: rotate(-4deg) translate(0, 0);
+    }
+
+    12% {
+        transform: rotate(-2deg) translate(3px, -2px);
+    }
+
+    24% {
+        transform: rotate(-5deg) translate(-2px, 1px);
+    }
+
+    38% {
+        transform: rotate(-3deg) translate(2px, 3px);
+    }
+
+    52% {
+        transform: rotate(-6deg) translate(-1px, -2px);
+    }
+
+    68% {
+        transform: rotate(-2deg) translate(3px, 1px);
+    }
+
+    82% {
+        transform: rotate(-4deg) translate(-3px, 2px);
+    }
+
+    100% {
+        transform: rotate(-4deg) translate(0, 0);
+    }
+}
+
+/* BALÃO DA MOLDURA */
+
+.balao-moldura {
+    left: 35%;
+    top: 48%;
+}
+
+/* EFEITO DE APARECIMENTO DOS BALÕES */
+
+@keyframes aparecerBalao {
+    from {
+        opacity: 0;
+        transform: scale(0.75) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* TRANSIÇÃO DA MOCHILA */
+
+#escurecer {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    display: none;
+
+    background: #00000055;
+    pointer-events: none;
+}
+
+#escurecer.visivel {
+    display: block;
+}
+
+#mochila-zoom {
+    position: fixed;
+    z-index: 101;
+
+    object-fit: contain;
+    pointer-events: none;
+
+    display: none;
+}
+
+/* AJUSTES PARA TELAS MENORES */
+
+@media (max-width: 600px) {
+    .sol {
+        width: 19%;
+        height: 20%;
+    }
+
+    .mochila {
+        width: 27%;
+        height: 32%;
+        left: 56%;
+        top: 48%;
+    }
+
+    .moldura {
+        width: 48%;
+        height: 45%;
+        left: 1%;
+        top: 50%;
+    }
+
+    .balao-sol {
+        left: 37%;
+        top: 19%;
+    }
+
+    .balao-moldura {
+        left: 28%;
+        top: 49%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="sala">
+
+    <!-- SOLZINHO -->
+
+    <button class="elemento sol" onclick="clicarSol()" aria-label="Conversar com o sol">
+        <img src="solzinho.png" alt="Solzinho">
+    </button>
+
+    <div class="balao balao-sol" id="balao-sol">
+        OIIII!!! :D
+        <br>
+        Que bom que você veio!
+    </div>
+
+
+    <!-- MOLDURA DE GATINHOS -->
+
+    <button class="elemento moldura" onclick="clicarMoldura()" aria-label="Ver a fotografia">
+        <img src="moldura-gatos.png" alt="Moldura de gatinhos">
+    </button>
+
+    <div class="balao balao-moldura" id="balao-moldura">
+        MIAU MIAU!
+        <br>
+        Tem alguém olhando pra você...
+    </div>
+
+
+    <!-- MOCHILA -->
+
+    <button class="elemento mochila" onclick="entrarNaMochila()" aria-label="Entrar na mochila">
+        <img src="mochila-hulk.png" alt="Mochila do Hulk">
+    </button>
+
+</main>
+
+
+<!-- TRANSIÇÃO DE ZOOM -->
+
+<div id="escurecer"></div>
+<img id="mochila-zoom" src="mochila-hulk.png" alt="">
+
+
+<script>
+
+/* =================================
+   BALÕES DE FALA
+================================= */
+
+function mostrarBalao(id) {
+
+    const balao = document.getElementById(id);
+
+    balao.classList.toggle("visivel");
+
+}
+
+
+/* =================================
+   SONZINHO ORIGINAL DO SOL
+================================= */
+
+let audioContext;
+
+function tocarSomSol() {
+
+    const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    if (!audioContext) {
+        audioContext = new AudioContext();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    const notas = [
+        { frequencia: 659.25, inicio: 0, duracao: 0.13 },
+        { frequencia: 783.99, inicio: 0.12, duracao: 0.13 },
+        { frequencia: 1046.50, inicio: 0.24, duracao: 0.24 }
+    ];
+
+    notas.forEach(function(nota) {
+
+        const oscilador = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+
+        oscilador.type = "sine";
+        oscilador.frequency.value = nota.frequencia;
+
+        const inicio = audioContext.currentTime + nota.inicio;
+
+        volume.gain.setValueAtTime(0.0001, inicio);
+        volume.gain.exponentialRampToValueAtTime(0.13, inicio + 0.025);
+        volume.gain.exponentialRampToValueAtTime(
+            0.0001,
+            inicio + nota.duracao
+        );
+
+        oscilador.connect(volume);
+        volume.connect(audioContext.destination);
+
+        oscilador.start(inicio);
+        oscilador.stop(inicio + nota.duracao + 0.03);
+
+    });
+
+}
+
+
+/* =================================
+   CLIQUE NO SOL
+================================= */
+
+function clicarSol() {
+
+    tocarSomSol();
+    mostrarBalao("balao-sol");
+
+}
+
+
+/* =================================
+   CLIQUE NA MOLDURA
+================================= */
+
+function clicarMoldura() {
+
+    mostrarBalao("balao-moldura");
+
+}
+
+
+/* =================================
+   ENTRADA NA MOCHILA
+================================= */
+
+function entrarNaMochila() {
+
+    const mochila = document.querySelector(".mochila img");
+    const zoom = document.getElementById("mochila-zoom");
+    const escurecer = document.getElementById("escurecer");
+
+    const posicao = mochila.getBoundingClientRect();
+
+    // Copia a posição original da mochila
+
+    zoom.style.left = posicao.left + "px";
+    zoom.style.top = posicao.top + "px";
+    zoom.style.width = posicao.width + "px";
+    zoom.style.height = posicao.height + "px";
+    zoom.style.display = "block";
+
+    escurecer.classList.add("visivel");
+
+    // A mochila cresce até dominar a tela
+
+    zoom.animate(
+        [
+            {
+                transform: "scale(1) rotate(0deg)",
+                opacity: 1
+            },
+            {
+                transform: "scale(2.5) rotate(-3deg)",
+                opacity: 1
+            },
+            {
+                transform: "scale(8) rotate(2deg)",
+                opacity: 1
+            }
+        ],
+        {
+            duration: 1200,
+            easing: "ease-in",
+            fill: "forwards"
+        }
+    );
+
+    // Abre a página de dentro da mochila
+
+    setTimeout(function() {
+        window.location.href = "dentro-mochila.html";
+    }, 1250);
+
+}
+
+</script>
+
+</body>
+</html>
+
