@@ -125,23 +125,24 @@ body {
 /* FOTOS */
 
 .fotos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     align-items: center;
-    justify-items: center;
+    justify-content: space-evenly;
+    height: 100%;
 }
-
 .foto {
     position: relative;
-    width: 100%;
-    aspect-ratio: 0.78;
-    padding: 5px 5px 15px;
+    width: 48%;
+    height: 29%;
+    padding: 4px 4px 12px;
     background: #fffdf3;
     box-shadow: 2px 3px 5px #0003;
     cursor: pointer;
-    transition: transform 0.2s ease, z-index 0s;
+    transition: transform 0.2s ease;
     z-index: 1;
+    flex-shrink: 0;
 }
 
 .foto:nth-child(1) {
@@ -659,8 +660,7 @@ function virarPagina(direcao) {
 
     // Animação visual
 
-    folha.style.transformOrigin =
-        direcao === 1 ? "left center" : "right center";
+   folha.style.transformOrigin = "left center";
 
     folha.classList.remove("animar");
 
