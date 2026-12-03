@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sua mesinha :P</title>
+
+    <link rel="icon" type="image/png" href="Bread-removebg-preview (1).png">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #222;
+        }
+
+        /* CENÁRIO */
+
+        .cena {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+
+            background-image: url("fundo-lanchonete.jpg");
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* MESA */
+
+        .mesa {
+            position: absolute;
+            width: 85%;
+            left: 8%;
+            bottom: -35%;
+            z-index: 2;
+        }
+
+        .mesa img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* SETA DE SAÍDA */
+
+        .saida {
+            position: absolute;
+            top: 3%;
+            left: 3%;
+            width: 65px;
+            height: 65px;
+            z-index: 50;
+
+            border: none;
+            background: transparent;
+            padding: 0;
+
+            opacity: 0.35;
+            cursor: not-allowed;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .saida img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .saida.liberada {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .saida.liberada:hover {
+            transform: scale(1.12);
+        }
+
+        /* ALIMENTOS */
+
+        .alimentos {
+            position: absolute;
+            z-index: 10;
+
+            width: 85%;
+            left: 7.5%;
+            bottom: 25%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .alimento {
+            width: 145px;
+            height: 145px;
+
+            border: none;
+            background: transparent;
+            padding: 5px;
+
+            cursor: pointer;
+
+            animation: aparecer 0.5s ease both;
+            transition: transform 0.25s, opacity 0.3s;
+        }
+
+        .alimento img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+
+            filter: drop-shadow(3px 5px 3px rgba(0,0,0,0.25));
+            transition: transform 0.25s;
+        }
+
+        .alimento:hover img {
+            transform: scale(1.12) rotate(-3deg);
+        }
+
+        .alimento.comido {
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CAIXA DE DIÁLOGO */
+
+        .dialogo {
+            position: absolute;
+            z-index: 30;
+
+            left: 50%;
+            bottom: 3%;
+            transform: translateX(-50%);
+
+            width: 85%;
+            max-width: 850px;
+            min-height: 125px;
+
+            background: rgba(20, 20, 35, 0.96);
+            border: 3px solid #c0c0c0;
+            outline: 2px solid #333;
+
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.4);
+
+            color: white;
+            padding: 16px 65px 18px 20px;
+        }
+
+        .nome-atendente {
+            display: inline-block;
+            background: #000080;
+            color: white;
+
+            padding: 4px 10px;
+            margin-bottom: 9px;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .texto-dialogo {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .seta-dialogo {
+            position: absolute;
+            right: 17px;
+            bottom: 16px;
+
+            width: 35px;
+            height: 35px;
+
+            border: 2px solid;
+            border-color: white #555 #555 white;
+
+            background: #c0c0c0;
+            color: black;
+
+            font-size: 20px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .seta-dialogo:active {
+            border-color: #555 white white #555;
+        }
+
+        /* PALAVRA INTERATIVA */
+
+        .palavra-pista {
+            display: inline-block;
+            color: #fff3a3;
+            cursor: pointer;
+
+            transition: transform 0.25s, color 0.25s;
+        }
+
+        .palavra-pista:hover {
+            transform: scale(1.3);
+            color: #ffff00;
+        }
+
+        /* AVISO DE CONCLUSÃO */
+
+        .parabens {
+            display: none;
+
+            position: absolute;
+            z-index: 35;
+
+            top: 18%;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: 85%;
+            max-width: 420px;
+
+            padding: 15px;
+
+            background: #ffffe1;
+            border: 2px solid #777;
+
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .parabens.visivel {
+            display: block;
+        }
+
+        /* NOTINHA */
+
+        .notinha {
+            display: none;
+
+            position: absolute;
+            z-index: 40;
+
+            top: 50%;
+            left: 50%;
+
+            width: 260px;
+            min-height: 310px;
+
+            transform: translate(-50%, -50%) translateY(-120vh);
+
+            background:
+                repeating-linear-gradient(
+                    transparent,
+                    transparent 27px,
+                    #d7d7d7 28px
+                ),
+                #fffdf1;
+
+            border: 1px solid #aaa;
+
+            box-shadow: 5px 7px 12px rgba(0,0,0,0.35);
+
+            padding: 20px 18px;
+
+            text-align: center;
+        }
+
+        .notinha.caindo {
+            display: block;
+            animation: cairNotinha 1.2s cubic-bezier(.2,.8,.3,1) forwards;
+        }
+
+        @keyframes cairNotinha {
+            0% {
+                transform: translate(-50%, -50%) translateY(-120vh) rotate(8deg);
+            }
+
+            70% {
+                transform: translate(-50%, -50%) translateY(12px) rotate(-3deg);
+            }
+
+            85% {
+                transform: translate(-50%, -50%) translateY(-6px) rotate(2deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) translateY(0) rotate(0deg);
+            }
+        }
+
+        .notinha h2 {
+            font-size: 17px;
+            margin: 0 0 8px;
+            border-bottom: 1px dashed #777;
+            padding-bottom: 10px;
+        }
+
+        .notinha p {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .codigo-nota {
+            display: inline-block;
+            margin: 10px 0;
+
+            font-family: "Courier New", monospace;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 5px;
+
+            color: #222;
+            cursor: pointer;
+
+            transition: transform 0.25s, color 0.25s;
+        }
+
+        .codigo-nota:hover {
+            transform: scale(1.2);
+            color: #000080;
+        }
+
+        .rodape-nota {
+            margin-top: 22px;
+            font-size: 10px;
+            color: #666;
+        }
+
+        /* JANELA DE PISTA */
+
+        .fundo-modal {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+
+            background: rgba(0,0,0,0.5);
+
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fundo-modal.visivel {
+            display: flex;
+        }
+
+        .janela {
+            width: 310px;
+            max-width: 90vw;
+
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: white #404040 #404040 white;
+
+            padding: 3px;
+
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.4);
+        }
+
+        .barra-titulo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: #000080;
+            color: white;
+
+            padding: 7px 9px;
+
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .conteudo-modal {
+            padding: 17px;
+            text-align: center;
+
+            font-size: 13px;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        .botao-win {
+            display: block;
+            width: 100%;
+
+            margin-top: 13px;
+            padding: 9px;
+
+            background: #c0c0c0;
+
+            border: 2px solid;
+            border-color: white #404040 #404040 white;
+
+            font-family: Tahoma, sans-serif;
+            font-weight: bold;
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        .botao-win:active {
+            border-color: #404040 white white #404040;
+        }
+
+        /* AVISO DE PEDIDO AUSENTE */
+
+        .erro-pedido {
+            position: absolute;
+            z-index: 200;
+
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 85%;
+            max-width: 400px;
+
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: white #404040 #404040 white;
+
+            padding: 18px;
+
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .erro-pedido button {
+            margin-top: 12px;
+            padding: 7px 18px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 700px) {
+
+            .saida {
+                width: 45px;
+                height: 45px;
+            }
+
+            .mesa {
+                width: 110%;
+                left: -5%;
+                bottom: -20%;
+            }
+
+            .alimentos {
+                width: 95%;
+                left: 2.5%;
+                bottom: 30%;
+                gap: 3px;
+            }
+
+            .alimento {
+                width: 105px;
+                height: 105px;
+            }
+
+            .dialogo {
+                width: 94%;
+                bottom: 2%;
+                min-height: 115px;
+                padding: 12px 55px 14px 13px;
+            }
+
+            .texto-dialogo {
+                font-size: 12px;
+            }
+
+            .notinha {
+                width: 235px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="cena">
+
+    <!-- SETA DE SAÍDA -->
+
+    <button class="saida" id="saida" onclick="sair()" disabled>
+        <img src="seta-voltar.png" alt="Sair">
+    </button>
+
+    <!-- MESA -->
+
+    <div class="mesa">
+        <img src="mesa.png" alt="Mesa">
+    </div>
+
+    <!-- ALIMENTOS SELECIONADOS -->
+
+    <div class="alimentos" id="alimentos"></div>
+
+    <!-- CAIXA DE DIÁLOGO -->
+
+    <section class="dialogo" id="dialogo">
+
+        <div class="nome-atendente">ATENDENTE</div>
+
+        <div class="texto-dialogo" id="texto-dialogo">
+            Opa! Pode ficar à vontade. Espero que goste da nossa lanchonete!
+        </div>
+
+        <button class="seta-dialogo" id="seta-dialogo" onclick="avancarDialogo()">
+            ›
+        </button>
+
+    </section>
+
+    <!-- MENSAGEM DE CONCLUSÃO -->
+
+    <div class="parabens" id="parabens">
+        <strong>Parabéns!</strong><br>
+        Você comeu tudo! Agora olha a notinha...
+    </div>
+
+    <!-- NOTINHA -->
+
+    <section class="notinha" id="notinha">
+
+        <h2>NOTA FISCAL</h2>
+
+        <p>Obrigado pela preferência!</p>
+
+        <p>
+            Isso aqui em cima nem é um código mesmo...
+        </p>
+
+        <span
+            class="codigo-nota"
+            onclick="abrirPista('hulk')"
+            title="Clique para investigar"
+        >IVML</span>
+
+        <p>
+            Volte sempre!
+        </p>
+
+        <div class="rodape-nota">
+            LANCHONETE - COMPROVANTE DE PEDIDO
+        </div>
+
+    </section>
+
+</main>
+
+<!-- JANELA DE PISTAS -->
+
+<div class="fundo-modal" id="fundo-modal">
+
+    <section class="janela">
+
+        <div class="barra-titulo">
+            PISTA ENCONTRADA
+            <span>✦</span>
+        </div>
+
+        <div class="conteudo-modal">
+
+            <p id="texto-pista">
+                Você encontrou uma pista!
+            </p>
+
+            <button class="botao-win" onclick="guardarPista()">
+                GUARDAR PISTA
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+    /* ==================================
+       RECEBER O PEDIDO DA LANCHONETE
+    ================================== */
+
+    const pedidoSalvo = localStorage.getItem("pedidoLanchonete");
+
+    let pedido = null;
+
+    try {
+        pedido = pedidoSalvo ? JSON.parse(pedidoSalvo) : null;
+    } catch (erro) {
+        pedido = null;
+    }
+
+    const imagensComidas = {
+        "Coxinha": "images__26_-removebg-preview.png",
+
+        "Torta de frango":
+        "receita-de-torta-de-frango-cremoso-sem-gluten-1685045361-removebg-preview.png",
+
+        "Pizza": "Untitled_project__48_-removebg-preview.png",
+
+        "Sorvete de chocomenta":
+        "Mint_Chocolate_Chip_Ice_Cream_in_a_Wafffle_Cone_-removebg-preview.png",
+
+        "Sorvete com creme de paçoca":
+        "Untitled_project__49_-removebg-preview.png",
+
+        "Sorvete de maracujá com chocolate":
+        "Untitled_project__50_-removebg-preview.png"
+    };
+
+    const alimentos = document.getElementById("alimentos");
+
+    let totalAlimentos = 0;
+    let alimentosComidos = 0;
+
+    function carregarPedido() {
+
+        if (
+            !pedido ||
+            !Array.isArray(pedido.estufa) ||
+            !Array.isArray(pedido.freezer) ||
+            !pedido.estufa.includes("Torta de frango") ||
+            !pedido.freezer.includes("Sorvete de chocomenta")
+        ) {
+
+            document.querySelector(".cena").innerHTML = `
+                <div class="erro-pedido">
+                    <strong>Ops!</strong>
+                    <p>Não encontramos um pedido válido.</p>
+                    <p>Volte à lanchonete e escolha a torta de frango e a chocomenta.</p>
+                    <button onclick="window.location.href='lanchonete.html'">
+                        VOLTAR
+                    </button>
+                </div>
+            `;
+
+            return;
+        }
+
+        const todos = [...pedido.estufa, ...pedido.freezer];
+
+        totalAlimentos = todos.length;
+
+        todos.forEach((nome, indice) => {
+
+            const imagem = imagensComidas[nome];
+
+            if (!imagem) return;
+
+            const botao = document.createElement("button");
+
+            botao.className = "alimento";
+            botao.type = "button";
+            botao.title = "Clique para comer: " + nome;
+
+            botao.innerHTML = `
+                <img src="${imagem}" alt="${nome}">
+            `;
+
+            botao.style.animationDelay = (indice * 0.1) + "s";
+
+            botao.addEventListener("click", function() {
+                comerAlimento(botao);
+            });
+
+            alimentos.appendChild(botao);
+
+        });
+
+    }
+
+    /* ==================================
+       SOM DE COMER
+    ================================== */
+
+    function tocarSomComer() {
+
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContext) return;
+
+        const contexto = new AudioContext();
+
+        const duracao = 0.16;
+        const buffer = contexto.createBuffer(
+            1,
+            contexto.sampleRate * duracao,
+            contexto.sampleRate
+        );
+
+        const dados = buffer.getChannelData(0);
+
+        for (let i = 0; i < dados.length; i++) {
+
+            const decaimento = 1 - (i / dados.length);
+
+            dados[i] =
+                (Math.random() * 2 - 1) *
+                decaimento *
+                0.35;
+        }
+
+        const fonte = contexto.createBufferSource();
+        const filtro = contexto.createBiquadFilter();
+        const volume = contexto.createGain();
+
+        fonte.buffer = buffer;
+
+        filtro.type = "lowpass";
+        filtro.frequency.value = 850;
+
+        volume.gain.value = 0.35;
+
+        fonte.connect(filtro);
+        filtro.connect(volume);
+        volume.connect(contexto.destination);
+
+        fonte.start();
+
+        fonte.onended = function() {
+            contexto.close();
+        };
+
+    }
+
+    /* ==================================
+       COMER ALIMENTO
+    ================================== */
+
+    function comerAlimento(elemento) {
+
+        if (elemento.classList.contains("comido")) return;
+
+        tocarSomComer();
+
+        elemento.classList.add("comido");
+
+        alimentosComidos++;
+
+        setTimeout(() => {
+            elemento.remove();
+        }, 350);
+
+        verificarFim();
+
+    }
+
+    /* ==================================
+       DIÁLOGO DA ATENDENTE
+    ================================== */
+
+    const falas = [
+
+        "Opa! Pode ficar à vontade. Espero que goste da nossa lanchonete!",
+
+        "Escolheu bastante coisa, hein? Espero que esteja com fome!",
+
+        'Ah, tem <span class="palavra-pista" onclick="abrirPista(\'melao\')">MELÃO</span> aqui, você tem cara que gosta...'
+    ];
+
+    let indiceFala = 0;
+
+    function avancarDialogo() {
+
+        if (indiceFala < falas.length - 1) {
+
+            indiceFala++;
+
+            document.getElementById("texto-dialogo").innerHTML =
+                falas[indiceFala];
+
+        } else {
+
+            document.getElementById("seta-dialogo").style.display = "none";
+
+        }
+
+        verificarFim();
+
+    }
+
+    /* ==================================
+       PISTAS
+    ================================== */
+
+    let pistaAtual = null;
+
+    const dadosPistas = {
+
+        melao: {
+            id: "lanchonete_melao",
+            texto: "MELÃO",
+            mensagem: "Você encontrou uma pista: MELÃO!"
+        },
+
+        hulk: {
+            id: "lanchonete_hulk",
+            texto: "IVML",
+            mensagem: "Você encontrou uma sequência criptografada!"
+        }
+
+    };
+
+    function abrirPista(tipo) {
+
+        pistaAtual = tipo;
+
+        const dados = dadosPistas[tipo];
+
+        document.getElementById("texto-pista").textContent =
+            dados.mensagem;
+
+        document.getElementById("fundo-modal").classList.add("visivel");
+
+    }
+
+    function guardarPista() {
+
+        if (!pistaAtual) return;
+
+        const dados = dadosPistas[pistaAtual];
+
+        let pistas = [];
+
+        try {
+            pistas = JSON.parse(
+                localStorage.getItem("pistasEncontradas") || "[]"
+            );
+        } catch (erro) {
+            pistas = [];
+        }
+
+        if (!Array.isArray(pistas)) {
+            pistas = [];
+        }
+
+        const jaExiste = pistas.some(pista => {
+            return pista.id === dados.id;
+        });
+
+        if (!jaExiste) {
+
+            pistas.push({
+                id: dados.id,
+                pagina: "mesa",
+                texto: dados.texto
+            });
+
+            localStorage.setItem(
+                "pistasEncontradas",
+                JSON.stringify(pistas)
+            );
+
+        }
+
+        document.getElementById("fundo-modal").classList.remove("visivel");
+
+        pistaAtual = null;
+
+        verificarSaida();
+
+    }
+
+    /* ==================================
+       FINAL DA REFEIÇÃO
+    ================================== */
+
+    let notinhaMostrada = false;
+
+    function verificarFim() {
+
+        const todosComidos =
+            alimentosComidos >= totalAlimentos;
+
+        const dialogoTerminado =
+            indiceFala === falas.length - 1;
+
+        if (
+            todosComidos &&
+            dialogoTerminado &&
+            !notinhaMostrada
+        ) {
+
+            notinhaMostrada = true;
+
+            document.getElementById("parabens").classList.add("visivel");
+
+            setTimeout(() => {
+
+                document.getElementById("parabens").classList.remove("visivel");
+
+                document.getElementById("notinha").classList.add("caindo");
+
+            }, 2600);
+
+        }
+
+    }
+
+    /* ==================================
+       LIBERAR A SAÍDA
+    ================================== */
+
+    function verificarSaida() {
+
+        let pistas = [];
+
+        try {
+            pistas = JSON.parse(
+                localStorage.getItem("pistasEncontradas") || "[]"
+            );
+        } catch (erro) {
+            pistas = [];
+        }
+
+        const temMelao = pistas.some(pista => {
+            return pista.id === "lanchonete_melao";
+        });
+
+        const temHulk = pistas.some(pista => {
+            return pista.id === "lanchonete_hulk";
+        });
+
+        if (temMelao && temHulk) {
+
+            const saida = document.getElementById("saida");
+
+            saida.disabled = false;
+            saida.classList.add("liberada");
+
+            saida.title = "Você já pode sair!";
+
+        }
+
+    }
+
+    function sair() {
+
+        if (document.getElementById("saida").disabled) {
+            return;
+        }
+
+        window.location.href = "viagem.html";
+
+    }
+
+    /* ==================================
+       INICIAR
+    ================================== */
+
+    carregarPedido();
+    verificarSaida();
+
+</script>
+
+</body>
+</html>
