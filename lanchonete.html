@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -484,7 +483,7 @@
         <div class="conteudo-janela">
 
             <p class="subtitulo">
-                Alguns salgados para a pausa da sua viagem...
+                Escolha o que deseja pedir. A torta de frango é obrigatória!
             </p>
 
             <div class="opcao">
@@ -533,7 +532,7 @@
         <div class="conteudo-janela">
 
             <p class="subtitulo">
-                Escolha um (ou até mais) sorvetes!
+                Escolha seus sorvetes. A chocomenta é obrigatória!
             </p>
 
             <div class="opcao">
@@ -622,17 +621,33 @@
 
         const mensagem = document.getElementById("mensagem-" + tipo);
 
-        if (selecionados.length === 0) {
-            mensagem.textContent = "Escolha pelo menos uma opção antes de confirmar!";
-            mensagem.classList.add("visivel");
-            return;
-        }
-
         if (tipo === "estufa") {
+            const tortaSelecionada = document.querySelector(
+                'input[name="estufa"][value="Torta de frango"]:checked'
+            );
+
+            if (!tortaSelecionada) {
+                pedidoEstufaConfirmado = false;
+                mensagem.textContent = "A torta de frango é obrigatória para continuar. :P";
+                mensagem.classList.add("visivel");
+                return;
+            }
+
             pedidoEstufaConfirmado = true;
         }
 
         if (tipo === "freezer") {
+            const chocomentaSelecionada = document.querySelector(
+                'input[name="freezer"][value="Sorvete de chocomenta"]:checked'
+            );
+
+            if (!chocomentaSelecionada) {
+                pedidoFreezerConfirmado = false;
+                mensagem.textContent = "A chocomenta é obrigatória para continuar. :P";
+                mensagem.classList.add("visivel");
+                return;
+            }
+
             pedidoFreezerConfirmado = true;
         }
 
@@ -649,11 +664,41 @@
         document.getElementById("mesa").classList.add("mesa-pronta");
 
         document.getElementById("botao-comer").classList.add("visivel");
-
     }
 
     function comer() {
-        alert("Pode sentar! Bom apetite!! :D");
+
+        const tortaSelecionada = document.querySelector(
+            'input[name="estufa"][value="Torta de frango"]:checked'
+        );
+
+        const chocomentaSelecionada = document.querySelector(
+            'input[name="freezer"][value="Sorvete de chocomenta"]:checked'
+        );
+
+        if (!pedidoEstufaConfirmado || !pedidoFreezerConfirmado) {
+            alert("Antes de ir para a mesa, confirme os pedidos da estufa e do freezer!");
+            return;
+        }
+
+        if (!tortaSelecionada || !chocomentaSelecionada) {
+            alert("A torta de frango e a chocomenta precisam estar no pedido!");
+            return;
+        }
+
+        const pedido = {
+            estufa: Array.from(
+                document.querySelectorAll('input[name="estufa"]:checked')
+            ).map(item => item.value),
+
+            freezer: Array.from(
+                document.querySelectorAll('input[name="freezer"]:checked')
+            ).map(item => item.value)
+        };
+
+        localStorage.setItem("pedidoLanchonete", JSON.stringify(pedido));
+
+        window.location.href = "mesa.html";
     }
 
     /* AVISO DA MESA ANTES DOS PEDIDOS */
