@@ -276,7 +276,7 @@ button { cursor: pointer; }
     cursor: default;
 }
 
-/* BILHETE */
+/* ADESIVOS E BILHETE */
 
 #bilhete {
     display: none;
@@ -654,25 +654,16 @@ button { cursor: pointer; }
             <div id="area-senha">
                 <div id="etapa-numero">ARQUIVO 01 / 03</div>
                 <p id="pergunta-senha"></p>
-
                 <input id="senha" type="text" autocomplete="off"
                        placeholder="DIGITE A SENHA">
-
                 <button class="botao-album" onclick="verificarSenha()">CONFIRMAR</button>
-
                 <div id="mensagem-senha"></div>
 
                 <div class="acoes-senha">
-                    <button class="botao-album" onclick="abrirInventario('senhas')">
-                        INVENTÁRIO
-                    </button>
-
-                    <button class="botao-album" onclick="abrirDecodificador()">
-                        CIFRA DE CÉSAR
-                    </button>
+                    <button class="botao-album" onclick="abrirInventario('senhas')">INVENTÁRIO</button>
+                    <button class="botao-album" onclick="abrirDecodificador()">CIFRA DE CÉSAR</button>
                 </div>
             </div>
-
             <div class="numero-pagina" id="numero-direita"></div>
         </div>
 
@@ -700,11 +691,9 @@ button { cursor: pointer; }
             <span id="titulo-inventario">Inventário de pistas</span>
             <button class="fechar-janela" onclick="fecharJanela('janela-inventario')">×</button>
         </div>
-
         <p id="aviso-inventario">
             Pistas encontradas durante o percurso.
         </p>
-
         <div id="lista-pistas"></div>
     </div>
 </div>
@@ -724,13 +713,8 @@ button { cursor: pointer; }
                 Algumas letras foram deslocadas uma posição para frente.
                 Para revelar a mensagem, recue cada letra uma posição.
             </p>
-
             <input id="codigo-cesar" type="text" placeholder="DIGITE O CÓDIGO">
-
-            <button class="botao-album" onclick="decifrarCodigo()">
-                DECODIFICAR
-            </button>
-
+            <button class="botao-album" onclick="decifrarCodigo()">DECODIFICAR</button>
             <div id="resultado-cesar">---</div>
         </div>
     </div>
@@ -756,13 +740,11 @@ button { cursor: pointer; }
             Algumas partes deste documento foram perdidas.
             Abra o inventário e encaixe cada palavra na lacuna numerada correspondente.
             Você pode arrastar as palavras ou tocar em uma palavra e depois na lacuna.
-
-            <br>
-
-            <button class="botao-album" onclick="abrirInventario('carta')">
-                ABRIR INVENTÁRIO DE PALAVRAS
-            </button>
         </div>
+
+        <button class="botao-album" onclick="abrirInventario('carta')">
+            ABRIR INVENTÁRIO DE PALAVRAS
+        </button>
 
         <!--
         EDITE O TEXTO DA CARTA AQUI.
@@ -872,7 +854,6 @@ button { cursor: pointer; }
         <div id="resposta-final">
             <h3>DOCUMENTO RESTAURADO</h3>
             <p>Agora que você recuperou a carta, quero deixar um espaço para você também.</p>
-
             <label for="resposta1">O que você achou dessa pequena aventura?</label>
             <textarea id="resposta1" rows="3" style="width:100%;margin-top:7px;"></textarea>
 
@@ -899,9 +880,7 @@ button { cursor: pointer; }
 
 <script>
 
-/* =========================================
-   FOTOS: 3 FOTOS EM CADA ETAPA
-========================================= */
+/* FOTOS: 3 FOTOS EM CADA ETAPA */
 
 const etapas = [
     {
@@ -953,7 +932,7 @@ const fragmentos = {
     12: "BANCO"
 };
 
-/* IDENTIFICADORES DAS PISTAS DO CARRO E DA MOCHILA */
+/* PISTAS DO CARRO E DA MOCHILA */
 
 const idsPistas = [
     "carro_almofada",
@@ -1002,9 +981,10 @@ const palavrasPorPista = {
 
 let etapaAtual = 0;
 let etapasLiberadas = [true, false, false];
+let fotoAtual = null;
 let fragmentoSelecionado = null;
 
-/* ABRIR ÁLBUM E MÚSICA */
+/* ABRIR O ÁLBUM E COMEÇAR A MÚSICA */
 
 function abrirAlbum() {
     document.getElementById("capa").style.display = "none";
@@ -1020,7 +1000,7 @@ function abrirAlbum() {
     mostrarEtapa();
 }
 
-/* MONTAR FOTOS */
+/* MONTAR AS FOTOS */
 
 function montarFotos() {
     const area = document.getElementById("fotos-esquerda");
@@ -1070,7 +1050,7 @@ function montarFotos() {
         "— " + (etapaAtual * 2 + 2) + " —";
 }
 
-/* MOSTRAR ETAPA */
+/* MOSTRAR A ETAPA ATUAL */
 
 function mostrarEtapa() {
     const etapa = etapas[etapaAtual];
@@ -1094,7 +1074,7 @@ function mostrarEtapa() {
     fecharBilhete();
 }
 
-/* NORMALIZAR TEXTO */
+/* CONFERIR SENHA */
 
 function normalizar(texto) {
     return String(texto || "")
@@ -1103,8 +1083,6 @@ function normalizar(texto) {
         .normalize("NFC")
         .replace(/\s+/g, " ");
 }
-
-/* CONFERIR SENHA */
 
 function verificarSenha() {
     const digitada = normalizar(document.getElementById("senha").value);
@@ -1162,13 +1140,18 @@ function lerPistasSalvas() {
 }
 
 /* =========================================
-   INVENTÁRIOS SEPARADOS
+   INVENTÁRIO SEPARADO POR MODO
 
-   "senhas" = MELÃO, IVML, FV, UF e BNP
-   "carta" = palavras do carro e da mochila
+   SENHAS:
+   Etapa 1: MELÃO
+   Etapa 2: IVML
+   Etapa 3: FV, UF e BNP juntos
+
+   CARTA:
+   Palavras do carro e da mochila
 ========================================= */
 
-function abrirInventario(modo = "senhas") {
+function abrirInventario(modo) {
     const lista = document.getElementById("lista-pistas");
     const aviso = document.getElementById("aviso-inventario");
     const titulo = document.getElementById("titulo-inventario");
@@ -1176,7 +1159,7 @@ function abrirInventario(modo = "senhas") {
 
     lista.innerHTML = "";
 
-    /* INVENTÁRIO DE PALAVRAS DA CARTA */
+    /* MODO CARTA */
 
     if (modo === "carta") {
         titulo.textContent = "Inventário de palavras";
@@ -1199,6 +1182,7 @@ function abrirInventario(modo = "senhas") {
             const palavra = palavrasPorPista[id];
 
             const item = document.createElement("button");
+            item.type = "button";
             item.className = "item-pista";
             item.textContent = nomesPistas[id] + " — " + palavra;
             item.draggable = true;
@@ -1221,31 +1205,31 @@ function abrirInventario(modo = "senhas") {
         });
     }
 
-    /* INVENTÁRIO DE CÓDIGOS DAS SENHAS */
+    /* MODO SENHAS */
 
     else {
         titulo.textContent = "Inventário de códigos";
 
         aviso.textContent =
-            "Pistas e códigos encontrados durante a investigação. Use a cifra de César quando necessário.";
+            "Pistas e códigos encontrados durante a investigação. Utilize a cifra de César quando necessário.";
 
-        function adicionarPista(tituloPista, codigo) {
+        function adicionarPista(nome, codigo) {
             const item = document.createElement("div");
             item.className = "item-pista";
             item.style.cursor = "default";
 
-            const nome = document.createElement("strong");
-            nome.textContent = tituloPista;
+            const nomeElemento = document.createElement("strong");
+            nomeElemento.textContent = nome;
 
-            const texto = document.createElement("div");
-            texto.textContent = codigo;
+            const codigoElemento = document.createElement("div");
+            codigoElemento.textContent = codigo;
 
-            item.appendChild(nome);
-            item.appendChild(texto);
+            item.appendChild(nomeElemento);
+            item.appendChild(codigoElemento);
             lista.appendChild(item);
         }
 
-        /* PRIMEIRA SENHA: MELÃO */
+        /* ETAPA 1: MELÃO */
 
         if (etapaAtual === 0) {
             const encontrou = salvas.some(function(pista) {
@@ -1263,7 +1247,7 @@ function abrirInventario(modo = "senhas") {
             }
         }
 
-        /* SEGUNDA SENHA: IVML */
+        /* ETAPA 2: IVML */
 
         else if (etapaAtual === 1) {
             const encontrou = salvas.some(function(pista) {
@@ -1281,7 +1265,7 @@ function abrirInventario(modo = "senhas") {
             }
         }
 
-        /* TERCEIRA SENHA: FV + UF + BNP */
+        /* ETAPA 3: OS TRÊS CÓDIGOS DO NOTEBOOK */
 
         else if (etapaAtual === 2) {
             const codigos = ["FV", "UF", "BNP"];
