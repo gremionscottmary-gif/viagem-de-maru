@@ -86,11 +86,7 @@
             box-shadow: 2px 3px 5px #0006;
             transition: transform 0.25s ease;
             cursor: pointer;
-        }
-
-        .polaroid {
             animation: movimento-colagem 1.2s steps(1, end) infinite;
-            transition: transform 0.2s ease;
         }
 
         .polaroid:hover {
@@ -109,6 +105,7 @@
             top: 8%;
             transform: rotate(-11deg);
             z-index: 2;
+            animation-delay: 0s;
         }
 
         .polaroid:last-child {
@@ -116,13 +113,6 @@
             top: -5%;
             transform: rotate(10deg);
             z-index: 1;
-        }
-
-        .polaroid:first-child {
-            animation-delay: 0s;
-        }
-
-        .polaroid:last-child {
             animation-delay: 0.4s;
         }
 
@@ -143,6 +133,7 @@
             top: -8%;
             right: 12%;
             transform: rotate(12deg);
+            animation-delay: 0.2s;
         }
 
         .biscoito-doce:hover {
@@ -156,6 +147,7 @@
             top: 17%;
             right: -2%;
             transform: rotate(14deg);
+            animation-delay: 0.5s;
         }
 
         .biscoito-salgado:hover {
@@ -169,6 +161,7 @@
             top: 20%;
             right: 24%;
             transform: rotate(-8deg);
+            animation-delay: 0.8s;
         }
 
         .garrafa:hover {
@@ -187,8 +180,6 @@
             z-index: 2;
         }
 
-        /* IMAGEM DA ALMOFADA */
-
         .almofada {
             position: absolute;
             width: 100%;
@@ -197,6 +188,8 @@
             bottom: 0;
             pointer-events: none;
             transition: transform 0.2s ease;
+            animation: movimento-colagem 1.2s steps(1, end) infinite;
+            animation-delay: 0.3s;
         }
 
         /* ÁREA MENOR QUE DETECTA O MOUSE */
@@ -212,8 +205,6 @@
             cursor: pointer;
         }
 
-        /* EFEITO DE CRESCER */
-
         .almofada-area:hover .almofada {
             animation-play-state: paused;
             transform: scale(1.12);
@@ -227,27 +218,34 @@
         }
 
         .adesivo-1 {
-            top: 5%;
-            left: 5%;
+            width: 10%;
+            top: 4%;
+            left: 27%;
+            right: auto;
+            bottom: auto;
             transform: rotate(-12deg);
+            animation-delay: 0.6s;
         }
 
         .adesivo-2 {
-            top: 57%;
-            right: 5%;
+            width: 13%;
+            top: 75%;
+            right: 3%;
+            left: auto;
+            bottom: auto;
             transform: rotate(12deg);
+            animation-delay: 0.1s;
         }
 
-        /* TERCEIRO ADESIVO */
-
-.adesivo-3 {
-    width: 12%;
-    top: 41%;
-    left: 46%;
-    right: auto;
-    bottom: auto;
-    transform: rotate(-8deg);
-}
+        .adesivo-3 {
+            width: 12%;
+            bottom: 5%;
+            right: 28%;
+            left: auto;
+            top: auto;
+            transform: rotate(-8deg);
+            animation-delay: 0.9s;
+        }
 
         .adesivo:hover {
             transform: scale(1.2) rotate(0deg);
@@ -352,6 +350,8 @@
             }
         }
 
+        /* MOVIMENTO DE COLAGEM */
+
         @keyframes movimento-colagem {
             0% {
                 translate: 0 0;
@@ -378,34 +378,6 @@
             }
         }
 
-        .biscoito-doce {
-            animation-delay: 0.2s;
-        }
-
-        .biscoito-salgado {
-            animation-delay: 0.5s;
-        }
-
-        .garrafa {
-            animation-delay: 0.8s;
-        }
-
-        .almofada {
-            animation-delay: 0.3s;
-        }
-
-        .adesivo-1 {
-            animation-delay: 0.6s;
-        }
-
-        .adesivo-2 {
-            animation-delay: 0.1s;
-        }
-
-        .adesivo-3 {
-            animation-delay: 0.9s;
-        }
-
         /* AJUSTE DAS POLAROIDS */
 
         .polaroids {
@@ -415,31 +387,104 @@
             height: 26%;
         }
 
-        /* ADESIVO SUPERIOR */
+        /* POP-UPS DOS OBJETOS */
 
-        .adesivo-1 {
-            width: 10%;
-            top: 4%;
-            left: 27%;
-            right: auto;
-            bottom: auto;
+        #popup-objeto {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.48);
+            font-family: Tahoma, Arial, sans-serif;
         }
 
-        /* ADESIVO DA DIREITA */
+        #popup-objeto.aberto {
+            display: flex;
+        }
 
-        .adesivo-2 {
-    width: 13%;
-    top: 75%;
-    right: 3%;
-    left: auto;
-    bottom: auto;
-}
+        .janela-popup {
+            width: min(430px, 92vw);
+            color: #111;
+            background: #c0c0c0;
+            border: 2px solid #fff;
+            border-right-color: #404040;
+            border-bottom-color: #404040;
+            box-shadow: 4px 4px 0 #0008;
+            padding: 4px;
+        }
 
-        /* TERCEIRO ADESIVO */
+        .barra-popup {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 8px;
+            color: white;
+            background: #000080;
+            font-weight: bold;
+            font-size: 14px;
+        }
 
-        .adesivo-3 {
-            bottom: 5%;
-            right: 28%;
+        .fechar-popup {
+            width: 23px;
+            height: 22px;
+            padding: 0;
+            border: 2px outset #eee;
+            background: #c0c0c0;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .conteudo-popup {
+            padding: 20px 16px 16px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .palavra-pista {
+            display: inline;
+            padding: 0 2px;
+            border: 0;
+            background: transparent;
+            color: #000080;
+            font: inherit;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .palavra-pista:hover {
+            color: #c00000;
+            background: #ffff99;
+        }
+
+        #aviso-pista {
+            min-height: 20px;
+            margin-top: 12px;
+            color: #245b24;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* BOTÃO PARA INICIAR A MÚSICA */
+
+        .botao-musica {
+            display: none;
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            z-index: 150;
+            padding: 8px 12px;
+            border: 2px outset #eee;
+            background: #c0c0c0;
+            color: #111;
+            font: 13px Tahoma, Arial, sans-serif;
+            cursor: pointer;
         }
 
     </style>
@@ -457,11 +502,11 @@
 
     <div class="polaroids">
 
-        <div class="polaroid">
+        <div class="polaroid" onclick="abrirPopup('foto1')" role="button" tabindex="0" aria-label="Abrir fotografia 1">
             <img src="WhatsApp Image 2026-12-01 at 22.47.47.jpeg" alt="Fotografia 1">
         </div>
 
-        <div class="polaroid">
+        <div class="polaroid" onclick="abrirPopup('foto2')" role="button" tabindex="0" aria-label="Abrir fotografia 2">
             <img src="WhatsApp Image 2026-12-01 at 22.47.44.jpeg" alt="Fotografia 2">
         </div>
 
@@ -472,6 +517,7 @@
     <img
         src="biscoito-doce.png"
         class="objeto biscoito-doce"
+        onclick="abrirPopup('doce')"
         alt="Biscoito doce"
         title="Biscoito doce"
     >
@@ -481,6 +527,7 @@
     <img
         src="biscoito-salgado.png"
         class="objeto biscoito-salgado"
+        onclick="abrirPopup('salgado')"
         alt="Biscoito salgado"
         title="Biscoito salgado"
     >
@@ -490,13 +537,14 @@
     <img
         src="garrafa.png"
         class="objeto garrafa"
+        onclick="abrirPopup('garrafa')"
         alt="Garrafa de água"
         title="Garrafa de água"
     >
 
     <!-- ALMOFADA -->
 
-    <div class="almofada-area">
+    <div class="almofada-area" onclick="abrirPopup('almofada')" role="button" tabindex="0" aria-label="Abrir almofada">
         <img
             src="almofada.png"
             class="objeto almofada"
@@ -506,9 +554,9 @@
 
     <!-- ADESIVOS -->
 
-    <img src="339177415685447925-removebg-preview.png" class="objeto adesivo adesivo-1" alt="Adesivo1">
-    <img src="download__25_-removebg-preview.png" class="objeto adesivo adesivo-2" alt="Adesivo2">
-    <img src="1113022495433345770-removebg-preview.png" class="objeto adesivo adesivo-3" alt="Adesivo3">
+    <img src="339177415685447925-removebg-preview.png" class="objeto adesivo adesivo-1" alt="Adesivo 1">
+    <img src="download__25_-removebg-preview.png" class="objeto adesivo adesivo-2" alt="Adesivo 2">
+    <img src="1113022495433345770-removebg-preview.png" class="objeto adesivo adesivo-3" alt="Adesivo 3">
 
     <!-- TELA DE CARREGAMENTO -->
 
@@ -542,16 +590,65 @@
 
     <audio id="som-inicial" src="Microsoft-Windows-95-SnapYT.App.mp3" preload="auto"></audio>
 
+    <!-- MÚSICA DA PÁGINA -->
+
+    <audio id="musica-carro" src="musica-carro.mp3" preload="auto" loop></audio>
+
+    <button class="botao-musica" id="botao-musica" onclick="tocarMusica()">
+        Tocar música
+    </button>
+
+    <!-- POP-UP DOS OBJETOS -->
+
+    <div id="popup-objeto" onclick="fecharPopupFora(event)">
+
+        <div class="janela-popup" role="dialog" aria-modal="true" aria-labelledby="titulo-popup">
+
+            <div class="barra-popup">
+                <span id="titulo-popup">Lembrança de viagem</span>
+                <button class="fechar-popup" onclick="fecharPopup()" aria-label="Fechar">X</button>
+            </div>
+
+            <div class="conteudo-popup">
+                <div id="texto-popup"></div>
+                <div id="aviso-pista"></div>
+            </div>
+
+        </div>
+
+    </div>
+
     <script>
 
         const transicao = document.getElementById("transicao-inicial");
         const som = document.getElementById("som-inicial");
+        const musica = document.getElementById("musica-carro");
+        const botaoMusica = document.getElementById("botao-musica");
+
+        /* SOM DE INICIALIZAÇÃO */
 
         som.volume = 0.35;
 
         som.play().catch(function() {
-            console.log("O navegador bloqueou a reprodução automática do som.");
+            console.log("O navegador bloqueou a reprodução automática do som inicial.");
         });
+
+        /* MÚSICA DA PÁGINA */
+
+        function tocarMusica() {
+
+            musica.volume = 0.28;
+
+            musica.play().then(function() {
+                botaoMusica.style.display = "none";
+
+            }).catch(function() {
+                botaoMusica.style.display = "block";
+            });
+
+        }
+
+        /* FIM DA INTRODUÇÃO */
 
         setTimeout(function() {
             transicao.classList.add("finalizando");
@@ -559,7 +656,180 @@
 
         setTimeout(function() {
             transicao.style.display = "none";
+            tocarMusica();
         }, 5400);
+
+
+        /* TEXTOS E PISTAS DOS OBJETOS */
+
+        const pistasCarro = {
+
+            almofada: {
+                titulo: "Uma parada confortável",
+                id: "carro_almofada",
+                palavra: "DESCANSANDO",
+                antes: "Qual é o passageiro que nunca reclama do trânsito, não pede para trocar de lugar e passa a viagem inteira ",
+                depois: "? Acho que ele encontrou o melhor lugar do carro."
+            },
+
+            foto1: {
+                titulo: "Registro de viagem nº 01",
+                id: "carro_foto1",
+                palavra: "SONHOS",
+                antes: "Antes de existir GPS, alguém já precisava descobrir para onde estava indo. Será que esse pequeno viajante já levava muitos ",
+                depois: " na bagagem?"
+            },
+
+            foto2: {
+                titulo: "Registro de viagem nº 02",
+                id: "carro_foto2",
+                palavra: "MEMÓRIAS",
+                antes: "Tem viagem que termina quando chegamos ao destino. E tem aquelas que continuam guardadas como ",
+                depois: " no porta-luvas da cabeça."
+            },
+
+            garrafa: {
+                titulo: "Kit de sobrevivência",
+                id: "carro_garrafa",
+                palavra: "COPO",
+                antes: "Qual é o item que parece não fazer nada durante a viagem, mas vira o mais importante do carro quando alguém diz que está com sede? Um ",
+                depois: " de água, claro!"
+            },
+
+            doce: {
+                titulo: "Lanche de estrada",
+                id: "carro_doce",
+                palavra: "SORVETE",
+                antes: "Toda viagem boa merece uma parada para um docinho. Às vezes, até uma ida à praça para tomar ",
+                depois: " vira uma lembrança daquelas."
+            },
+
+            salgado: {
+                titulo: "Lanche de estrada",
+                id: "carro_salgado",
+                palavra: "BANCO",
+                antes: "Qual é o lugar mais disputado quando alguém quer a melhor vista da estrada? O ",
+                depois: " de trás também pode guardar uma história inteira."
+            }
+
+        };
+
+
+        /* ABRIR POP-UP */
+
+        function abrirPopup(chave) {
+
+            const pista = pistasCarro[chave];
+
+            if (!pista) return;
+
+            document.getElementById("titulo-popup").textContent = pista.titulo;
+
+            document.getElementById("texto-popup").innerHTML =
+                pista.antes +
+                '<button class="palavra-pista" onclick="guardarPista(\'' + chave + '\')">' +
+                pista.palavra +
+                '</button>' +
+                pista.depois;
+
+            document.getElementById("aviso-pista").textContent =
+                "Clique na palavra destacada para guardar a pista.";
+
+            document.getElementById("popup-objeto").classList.add("aberto");
+
+        }
+
+
+        /* GUARDAR PISTA */
+
+        function guardarPista(chave) {
+
+            const pista = pistasCarro[chave];
+
+            if (!pista) return;
+
+            let pistasSalvas = [];
+
+            try {
+
+                pistasSalvas = JSON.parse(localStorage.getItem("pistasEncontradas")) || [];
+
+                if (!Array.isArray(pistasSalvas)) {
+                    pistasSalvas = [];
+                }
+
+            } catch (erro) {
+
+                pistasSalvas = [];
+
+            }
+
+            const jaExiste = pistasSalvas.some(function(item) {
+                return item && item.id === pista.id;
+            });
+
+            if (!jaExiste) {
+
+                pistasSalvas.push({
+                    id: pista.id,
+                    pagina: "carro",
+                    texto: pista.palavra
+                });
+
+                localStorage.setItem(
+                    "pistasEncontradas",
+                    JSON.stringify(pistasSalvas)
+                );
+
+            }
+
+            document.getElementById("aviso-pista").textContent =
+                "Pista guardada!";
+
+        }
+
+
+        /* FECHAR POP-UP */
+
+        function fecharPopup() {
+
+            document.getElementById("popup-objeto").classList.remove("aberto");
+
+        }
+
+        function fecharPopupFora(event) {
+
+            if (event.target.id === "popup-objeto") {
+                fecharPopup();
+            }
+
+        }
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                fecharPopup();
+            }
+
+        });
+
+
+        /* ACESSIBILIDADE: ABRIR COM ENTER OU ESPAÇO */
+
+        document.querySelectorAll('.polaroid, .almofada-area').forEach(function(elemento) {
+
+            elemento.addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter" || event.key === " ") {
+
+                    event.preventDefault();
+                    elemento.click();
+
+                }
+
+            });
+
+        });
 
     </script>
 
