@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dentro da mochila :P</title>
+
+<link rel="icon" type="image/png" href="56224695344760420-removebg-preview.png">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #292019;
+    font-family: Tahoma, sans-serif;
+}
+
+/* CENÁRIO */
+
+#cenario {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("fundo-dentro-mochila.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+/* ÁREAS CLICÁVEIS */
+
+.objeto {
+    position: absolute;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5;
+    transition: transform 0.2s ease;
+}
+
+.objeto:hover {
+    transform: scale(1.06);
+}
+
+/* Posições baseadas na imagem enviada */
+
+#cartas {
+    left: 4%;
+    top: 6%;
+    width: 34%;
+    height: 43%;
+}
+
+#garrafa {
+    left: 48%;
+    top: 8%;
+    width: 17%;
+    height: 42%;
+}
+
+#sanduiche {
+    left: 65%;
+    top: 5%;
+    width: 34%;
+    height: 43%;
+}
+
+#objeto-azul {
+    left: 1%;
+    top: 57%;
+    width: 23%;
+    height: 33%;
+}
+
+#estojo {
+    left: 25%;
+    top: 55%;
+    width: 42%;
+    height: 39%;
+}
+
+#jogo {
+    left: 66%;
+    top: 43%;
+    width: 33%;
+    height: 56%;
+}
+
+/* SETA DE VOLTAR */
+
+#voltar {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 65px;
+    height: 65px;
+    z-index: 20;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#voltar:hover {
+    transform: scale(1.12);
+}
+
+#voltar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* BOTÃO DE MÚSICA */
+
+#botao-musica {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    z-index: 20;
+    padding: 8px 12px;
+    background: #c0c0c0;
+    color: black;
+    border: 2px outset white;
+    font-family: "MS Sans Serif", Tahoma, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#botao-musica:active {
+    border-style: inset;
+}
+
+/* JANELA WINDOWS */
+
+#janela {
+    display: none;
+    position: fixed;
+    width: min(390px, 88vw);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #c0c0c0;
+    border: 3px outset white;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.4);
+    z-index: 50;
+}
+
+#barra-titulo {
+    height: 27px;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: white;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#fechar {
+    background: #c0c0c0;
+    border: 2px outset white;
+    width: 20px;
+    height: 19px;
+    line-height: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#conteudo-janela {
+    padding: 20px;
+    font-size: 14px;
+    color: #171717;
+    line-height: 1.6;
+    min-height: 110px;
+}
+
+#palavra-pista {
+    display: none;
+    color: #000080;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: font-size 0.2s;
+}
+
+#palavra-pista:hover {
+    font-size: 17px;
+}
+
+#area-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 15px 17px;
+}
+
+.botao-win {
+    min-width: 105px;
+    padding: 7px 12px;
+    background: #c0c0c0;
+    border: 2px outset white;
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.botao-win:active {
+    border-style: inset;
+}
+
+/* AVISO DE PISTA */
+
+#aviso {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(350px, 88vw);
+    padding: 18px;
+    background: #c0c0c0;
+    border: 3px outset white;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.4);
+    z-index: 60;
+    text-align: center;
+    font-size: 14px;
+}
+
+#aviso p {
+    margin: 5px 0 15px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    #voltar {
+        width: 48px;
+        height: 48px;
+        top: 8px;
+        left: 8px;
+    }
+
+    #botao-musica {
+        font-size: 10px;
+        right: 8px;
+        bottom: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="cenario">
+
+    <a id="voltar" href="mochila.html" title="Voltar">
+        <img src="seta-voltar.png" alt="Voltar">
+    </a>
+
+    <!-- OBJETOS INTERATIVOS -->
+
+    <button class="objeto" id="cartas" onclick="abrirObjeto(0)" aria-label="Cartas"></button>
+
+    <button class="objeto" id="garrafa" onclick="abrirObjeto(1)" aria-label="Garrafa"></button>
+
+    <button class="objeto" id="sanduiche" onclick="abrirObjeto(2)" aria-label="Sanduíche"></button>
+
+    <button class="objeto" id="objeto-azul" onclick="abrirObjeto(3)" aria-label="Objeto azul"></button>
+
+    <button class="objeto" id="estojo" onclick="abrirObjeto(4)" aria-label="Estojo"></button>
+
+    <button class="objeto" id="jogo" onclick="abrirObjeto(5)" aria-label="Jogo"></button>
+
+    <button id="botao-musica" onclick="alternarMusica()">♫ LIGAR MÚSICA</button>
+
+</div>
+
+<!-- MÚSICA -->
+
+<audio id="musica" src="musica-mochila.mp3" loop></audio>
+
+<!-- POP-UP DO OBJETO -->
+
+<div id="janela">
+
+    <div id="barra-titulo">
+        <span id="titulo-janela">Objeto encontrado</span>
+        <button id="fechar" onclick="fecharJanela()">X</button>
+    </div>
+
+    <div id="conteudo-janela">
+        <p id="texto-objeto"></p>
+        <span id="palavra-pista" onclick="encontrarPista()"></span>
+    </div>
+
+    <div id="area-botoes">
+        <button class="botao-win" onclick="fecharJanela()">FECHAR</button>
+    </div>
+
+</div>
+
+<!-- AVISO DE PISTA -->
+
+<div id="aviso">
+    <p id="texto-aviso">Você encontrou uma pista!</p>
+    <button class="botao-win" id="guardar" onclick="guardarPista()">GUARDAR PISTA</button>
+    <button class="botao-win" onclick="fecharAviso()">FECHAR</button>
+</div>
+
+<script>
+
+/* =====================================
+   TEXTOS DOS SEIS OBJETOS
+
+   Vamos preencher os textos e as pistas
+   depois, conforme você definir.
+===================================== */
+
+const objetos = [
+
+    {
+        titulo: "Cartas",
+        texto: "TEXTO DO OBJETO A DEFINIR.",
+        pista: "",
+        id: "mochila_cartas"
+    },
+
+    {
+        titulo: "Garrafa",
+        texto: "TEXTO DO OBJETO A DEFINIR.",
+        pista: "",
+        id: "mochila_garrafa"
+    },
+
+    {
+        titulo: "Sanduíche",
+        texto: "TEXTO DO OBJETO A DEFINIR.",
+        pista: "",
+        id: "mochila_sanduiche"
+    },
+
+    {
+        titulo: "Objeto azul",
+        texto: "TEXTO DO OBJETO A DEFINIR.",
+        pista: "",
+        id: "mochila_objeto_azul"
+    },
+
+    {
+        titulo: "Estojo",
+        texto: "TEXTO DO OBJETO A DEFINIR.",
+        pista: "",
+        id: "mochila_estojo"
+    },
+
+    {
+        titulo: "Resident Evil",
+        texto: "TEXTO DO OBJETO A DEFINIR.",
+        pista: "",
+        id: "mochila_jogo"
+    }
+
+];
+
+let objetoAtual = null;
+let musicaLigada = false;
+
+/* ABRIR POP-UP */
+
+function abrirObjeto(indice) {
+
+    objetoAtual = objetos[indice];
+
+    document.getElementById("titulo-janela").textContent =
+        objetoAtual.titulo;
+
+    document.getElementById("texto-objeto").textContent =
+        objetoAtual.texto;
+
+    const palavra = document.getElementById("palavra-pista");
+
+    if (objetoAtual.pista) {
+        palavra.textContent = objetoAtual.pista;
+        palavra.style.display = "inline-block";
+    } else {
+        palavra.textContent = "";
+        palavra.style.display = "none";
+    }
+
+    document.getElementById("janela").style.display = "block";
+}
+
+/* FECHAR POP-UP */
+
+function fecharJanela() {
+    document.getElementById("janela").style.display = "none";
+}
+
+/* CLICAR NA PALAVRA DA PISTA */
+
+function encontrarPista() {
+
+    if (!objetoAtual || !objetoAtual.pista) return;
+
+    document.getElementById("janela").style.display = "none";
+
+    document.getElementById("texto-aviso").textContent =
+        "Você encontrou a pista: " + objetoAtual.pista;
+
+    const jaGuardada = pistaJaGuardada(objetoAtual.id);
+
+    const botao = document.getElementById("guardar");
+
+    if (jaGuardada) {
+        botao.textContent = "PISTA JÁ GUARDADA";
+        botao.disabled = true;
+    } else {
+        botao.textContent = "GUARDAR PISTA";
+        botao.disabled = false;
+    }
+
+    document.getElementById("aviso").style.display = "block";
+}
+
+/* VERIFICAR SE JÁ FOI GUARDADA */
+
+function pistaJaGuardada(id) {
+
+    const pistas = JSON.parse(
+        localStorage.getItem("pistasEncontradas") || "[]"
+    );
+
+    return pistas.some(p => p.id === id);
+}
+
+/* GUARDAR NO INVENTÁRIO COMPARTILHADO */
+
+function guardarPista() {
+
+    if (!objetoAtual || !objetoAtual.pista) return;
+
+    let pistas = JSON.parse(
+        localStorage.getItem("pistasEncontradas") || "[]"
+    );
+
+    if (pistas.some(p => p.id === objetoAtual.id)) {
+        fecharAviso();
+        return;
+    }
+
+    pistas.push({
+        id: objetoAtual.id,
+        pagina: "mochila",
+        texto: objetoAtual.pista
+    });
+
+    localStorage.setItem(
+        "pistasEncontradas",
+        JSON.stringify(pistas)
+    );
+
+    document.getElementById("texto-aviso").textContent =
+        "Pista guardada com sucesso!";
+
+    document.getElementById("guardar").style.display = "none";
+
+    setTimeout(() => {
+        fecharAviso();
+        document.getElementById("guardar").style.display = "inline-block";
+    }, 1200);
+}
+
+/* FECHAR AVISO */
+
+function fecharAviso() {
+    document.getElementById("aviso").style.display = "none";
+}
+
+/* MÚSICA */
+
+function alternarMusica() {
+
+    const musica = document.getElementById("musica");
+    const botao = document.getElementById("botao-musica");
+
+    if (!musicaLigada) {
+
+        musica.play().then(() => {
+            musicaLigada = true;
+            botao.textContent = "♫ DESLIGAR MÚSICA";
+        }).catch(() => {
+            botao.textContent = "♫ TENTAR NOVAMENTE";
+        });
+
+    } else {
+
+        musica.pause();
+        musicaLigada = false;
+        botao.textContent = "♫ LIGAR MÚSICA";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
