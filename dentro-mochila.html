@@ -18,96 +18,152 @@ body {
     width: 100%;
     height: 100vh;
     overflow: hidden;
-    background: #292019;
     font-family: Tahoma, sans-serif;
+    background: #49352b;
 }
 
-/* CENÁRIO */
+/* FUNDO */
 
 #cenario {
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
-    background-image: url("fundo-dentro-mochila.webp");
+    overflow: hidden;
+
+    background-image: url("fundo-xadrez-mochila.jpg");
+    background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 100% 100%;
 }
 
-/* ÁREAS CLICÁVEIS */
+/* OBJETOS */
 
-.objeto {
+.item {
     position: absolute;
+    display: block;
+    padding: 0;
     border: none;
     background: transparent;
     cursor: pointer;
     z-index: 5;
-    transition: transform 0.2s ease;
+
+    animation: movimento-colagem 4s ease-in-out infinite alternate;
+    transition: filter 0.2s ease;
 }
 
-.objeto:hover {
-    transform: scale(1.06);
+.item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.2));
 }
 
-/* Posições baseadas na imagem enviada */
+/* MOVIMENTOS INDIVIDUAIS */
+
+@keyframes movimento-colagem {
+    0% {
+        transform: translate(0, 0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translate(5px, -7px) rotate(1deg);
+    }
+
+    100% {
+        transform: translate(-4px, 5px) rotate(2deg);
+    }
+}
+
+.item:hover {
+    animation-play-state: paused;
+    transform: scale(1.12) rotate(0deg);
+    z-index: 15;
+}
+
+.item:focus-visible {
+    outline: 2px dashed white;
+    outline-offset: 4px;
+}
+
+/* POSIÇÃO DOS OBJETOS */
+
+/* CARTAS */
 
 #cartas {
-    left: 4%;
-    top: 6%;
-    width: 34%;
-    height: 43%;
+    width: 35%;
+    height: 45%;
+    left: 3%;
+    top: 4%;
+    animation-duration: 5s;
 }
+
+/* GARRAFA */
 
 #garrafa {
-    left: 48%;
-    top: 8%;
-    width: 17%;
+    width: 15%;
     height: 42%;
+    left: 48%;
+    top: 5%;
+    animation-duration: 4.2s;
+    animation-delay: -1s;
 }
+
+/* SANDUÍCHE */
 
 #sanduiche {
-    left: 65%;
+    width: 31%;
+    height: 38%;
+    right: 3%;
     top: 5%;
-    width: 34%;
-    height: 43%;
+    animation-duration: 5.5s;
+    animation-delay: -2s;
 }
 
-#objeto-azul {
-    left: 1%;
-    top: 57%;
+/* SABONETE */
+
+#sabonete {
     width: 23%;
-    height: 33%;
+    height: 32%;
+    left: 1%;
+    bottom: 12%;
+    animation-duration: 4.5s;
+    animation-delay: -1.5s;
 }
+
+/* ESTOJO */
 
 #estojo {
-    left: 25%;
-    top: 55%;
     width: 42%;
-    height: 39%;
+    height: 38%;
+    left: 24%;
+    bottom: 7%;
+    animation-duration: 5.2s;
+    animation-delay: -0.5s;
 }
 
-#jogo {
-    left: 66%;
-    top: 43%;
+/* RESIDENT EVIL */
+
+#resident-evil {
     width: 33%;
-    height: 56%;
+    height: 54%;
+    right: 1%;
+    bottom: 1%;
+    animation-duration: 4.8s;
+    animation-delay: -2.5s;
 }
 
 /* SETA DE VOLTAR */
 
 #voltar {
     position: absolute;
-    top: 18px;
-    left: 18px;
+    left: 17px;
+    top: 17px;
     width: 65px;
     height: 65px;
-    z-index: 20;
-    cursor: pointer;
+    z-index: 30;
     transition: transform 0.2s;
-}
-
-#voltar:hover {
-    transform: scale(1.12);
 }
 
 #voltar img {
@@ -116,18 +172,24 @@ body {
     object-fit: contain;
 }
 
-/* BOTÃO DE MÚSICA */
+#voltar:hover {
+    transform: scale(1.12);
+}
+
+/* MÚSICA */
 
 #botao-musica {
     position: absolute;
     right: 15px;
     bottom: 15px;
-    z-index: 20;
+    z-index: 30;
+
     padding: 8px 12px;
     background: #c0c0c0;
     color: black;
     border: 2px outset white;
-    font-family: "MS Sans Serif", Tahoma, sans-serif;
+
+    font-family: Tahoma, sans-serif;
     font-size: 12px;
     cursor: pointer;
 }
@@ -141,13 +203,16 @@ body {
 #janela {
     display: none;
     position: fixed;
+
     width: min(390px, 88vw);
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+
     background: #c0c0c0;
     border: 3px outset white;
     box-shadow: 5px 5px 0 rgba(0,0,0,0.4);
+
     z-index: 50;
 }
 
@@ -155,9 +220,11 @@ body {
     height: 27px;
     background: linear-gradient(90deg, #000080, #1084d0);
     color: white;
+
     padding: 5px 8px;
     font-size: 13px;
     font-weight: bold;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -223,11 +290,14 @@ body {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+
     width: min(350px, 88vw);
     padding: 18px;
+
     background: #c0c0c0;
     border: 3px outset white;
     box-shadow: 5px 5px 0 rgba(0,0,0,0.4);
+
     z-index: 60;
     text-align: center;
     font-size: 14px;
@@ -237,22 +307,49 @@ body {
     margin: 5px 0 15px;
 }
 
-/* RESPONSIVIDADE */
+/* CELULAR */
 
 @media (max-width: 600px) {
+
     #voltar {
         width: 48px;
         height: 48px;
-        top: 8px;
         left: 8px;
+        top: 8px;
     }
 
     #botao-musica {
-        font-size: 10px;
         right: 8px;
         bottom: 8px;
+        font-size: 10px;
+    }
+
+    #cartas {
+        width: 39%;
+        height: 40%;
+    }
+
+    #garrafa {
+        width: 18%;
+    }
+
+    #sanduiche {
+        width: 34%;
+    }
+
+    #sabonete {
+        width: 25%;
+    }
+
+    #estojo {
+        width: 44%;
+    }
+
+    #resident-evil {
+        width: 34%;
     }
 }
+
 </style>
 </head>
 
@@ -260,33 +357,55 @@ body {
 
 <div id="cenario">
 
+    <!-- SETA -->
+
     <a id="voltar" href="mochila.html" title="Voltar">
         <img src="seta-voltar.png" alt="Voltar">
     </a>
 
-    <!-- OBJETOS INTERATIVOS -->
+    <!-- OBJETOS INDEPENDENTES -->
 
-    <button class="objeto" id="cartas" onclick="abrirObjeto(0)" aria-label="Cartas"></button>
+    <button class="item" id="cartas"
+        onclick="abrirObjeto(0)" aria-label="Cartas">
+        <img src="cartas.png" alt="Cartas">
+    </button>
 
-    <button class="objeto" id="garrafa" onclick="abrirObjeto(1)" aria-label="Garrafa"></button>
+    <button class="item" id="garrafa"
+        onclick="abrirObjeto(1)" aria-label="Garrafa">
+        <img src="garrafa-patati.png" alt="Garrafa do Patati Patatá">
+    </button>
 
-    <button class="objeto" id="sanduiche" onclick="abrirObjeto(2)" aria-label="Sanduíche"></button>
+    <button class="item" id="sanduiche"
+        onclick="abrirObjeto(2)" aria-label="Sanduíche">
+        <img src="sanduiche.png" alt="Sanduíche">
+    </button>
 
-    <button class="objeto" id="objeto-azul" onclick="abrirObjeto(3)" aria-label="Objeto azul"></button>
+    <button class="item" id="sabonete"
+        onclick="abrirObjeto(3)" aria-label="Sabonete">
+        <img src="sabonete.png" alt="Sabonete">
+    </button>
 
-    <button class="objeto" id="estojo" onclick="abrirObjeto(4)" aria-label="Estojo"></button>
+    <button class="item" id="estojo"
+        onclick="abrirObjeto(4)" aria-label="Estojo do Homem-Aranha">
+        <img src="estojo-homem-aranha.png" alt="Estojo do Homem-Aranha">
+    </button>
 
-    <button class="objeto" id="jogo" onclick="abrirObjeto(5)" aria-label="Jogo"></button>
+    <button class="item" id="resident-evil"
+        onclick="abrirObjeto(5)" aria-label="Resident Evil">
+        <img src="resident-evil.png" alt="Jogo Resident Evil">
+    </button>
 
-    <button id="botao-musica" onclick="alternarMusica()">♫ LIGAR MÚSICA</button>
+    <!-- MÚSICA -->
+
+    <button id="botao-musica" onclick="alternarMusica()">
+        ♫ LIGAR MÚSICA
+    </button>
 
 </div>
 
-<!-- MÚSICA -->
-
 <audio id="musica" src="musica-mochila.mp3" loop></audio>
 
-<!-- POP-UP DO OBJETO -->
+<!-- POP-UP -->
 
 <div id="janela">
 
@@ -301,7 +420,9 @@ body {
     </div>
 
     <div id="area-botoes">
-        <button class="botao-win" onclick="fecharJanela()">FECHAR</button>
+        <button class="botao-win" onclick="fecharJanela()">
+            FECHAR
+        </button>
     </div>
 
 </div>
@@ -309,62 +430,70 @@ body {
 <!-- AVISO DE PISTA -->
 
 <div id="aviso">
+
     <p id="texto-aviso">Você encontrou uma pista!</p>
-    <button class="botao-win" id="guardar" onclick="guardarPista()">GUARDAR PISTA</button>
-    <button class="botao-win" onclick="fecharAviso()">FECHAR</button>
+
+    <button class="botao-win" id="guardar" onclick="guardarPista()">
+        GUARDAR PISTA
+    </button>
+
+    <button class="botao-win" onclick="fecharAviso()">
+        FECHAR
+    </button>
+
 </div>
 
 <script>
 
 /* =====================================
-   TEXTOS DOS SEIS OBJETOS
+   TEXTOS DOS OBJETOS
 
-   Vamos preencher os textos e as pistas
-   depois, conforme você definir.
+   Os textos e pistas serão preenchidos
+   depois, quando forem definidos.
 ===================================== */
 
 const objetos = [
 
     {
         titulo: "Cartas",
-        texto: "TEXTO DO OBJETO A DEFINIR.",
+        texto: "TEXTO A DEFINIR.",
         pista: "",
         id: "mochila_cartas"
     },
 
     {
         titulo: "Garrafa",
-        texto: "TEXTO DO OBJETO A DEFINIR.",
+        texto: "TEXTO A DEFINIR.",
         pista: "",
         id: "mochila_garrafa"
     },
 
     {
         titulo: "Sanduíche",
-        texto: "TEXTO DO OBJETO A DEFINIR.",
+        texto: "TEXTO A DEFINIR.",
         pista: "",
         id: "mochila_sanduiche"
     },
 
     {
-        titulo: "Objeto azul",
-        texto: "TEXTO DO OBJETO A DEFINIR.",
+        titulo: "Sabonete",
+        texto: "TEXTO A DEFINIR.",
         pista: "",
-        id: "mochila_objeto_azul"
+        id: "mochila_sabonete"
     },
 
     {
         titulo: "Estojo",
-        texto: "TEXTO DO OBJETO A DEFINIR.",
+        texto: "TEXTO A DEFINIR.",
         pista: "",
         id: "mochila_estojo"
     },
 
     {
         titulo: "Resident Evil",
-        texto: "TEXTO DO OBJETO A DEFINIR.",
+        texto: "TEXTO A DEFINIR.",
         pista: "",
-        id: "mochila_jogo"
+        id: "mochila_resident_evil"
     }
 
 ];
@@ -372,7 +501,7 @@ const objetos = [
 let objetoAtual = null;
 let musicaLigada = false;
 
-/* ABRIR POP-UP */
+/* ABRIR OBJETO */
 
 function abrirObjeto(indice) {
 
@@ -397,13 +526,13 @@ function abrirObjeto(indice) {
     document.getElementById("janela").style.display = "block";
 }
 
-/* FECHAR POP-UP */
+/* FECHAR JANELA */
 
 function fecharJanela() {
     document.getElementById("janela").style.display = "none";
 }
 
-/* CLICAR NA PALAVRA DA PISTA */
+/* CLICAR NA PISTA */
 
 function encontrarPista() {
 
@@ -414,11 +543,9 @@ function encontrarPista() {
     document.getElementById("texto-aviso").textContent =
         "Você encontrou a pista: " + objetoAtual.pista;
 
-    const jaGuardada = pistaJaGuardada(objetoAtual.id);
-
     const botao = document.getElementById("guardar");
 
-    if (jaGuardada) {
+    if (pistaJaGuardada(objetoAtual.id)) {
         botao.textContent = "PISTA JÁ GUARDADA";
         botao.disabled = true;
     } else {
@@ -429,7 +556,7 @@ function encontrarPista() {
     document.getElementById("aviso").style.display = "block";
 }
 
-/* VERIFICAR SE JÁ FOI GUARDADA */
+/* VERIFICAR PISTA */
 
 function pistaJaGuardada(id) {
 
@@ -440,7 +567,7 @@ function pistaJaGuardada(id) {
     return pistas.some(p => p.id === id);
 }
 
-/* GUARDAR NO INVENTÁRIO COMPARTILHADO */
+/* GUARDAR PISTA */
 
 function guardarPista() {
 
