@@ -1047,8 +1047,13 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
         fecharPopup();
     }
+document.addEventListener("click", function iniciarMusica() {
+    const musica = document.getElementById("musica-calendario");
 
-});
+    musica.play().catch(erro => {
+        console.log("Não foi possível iniciar a música:", erro);
+    });
+}, { once: true });
 
 </script>
 
