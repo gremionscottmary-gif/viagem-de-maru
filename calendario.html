@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -223,26 +224,15 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") fecharPopup();
 });
 
-/* A música começa no primeiro clique, pois navegadores podem bloquear autoplay. */
-let musicaIniciada = false;
-document.addEventListener("click", function iniciarMusica() {
-    if (musicaIniciada) return;
-    const musica = document.getElementById("musica-calendario");
-    musica.play().then(() => {
-        musicaIniciada = true;
-    }).catch(erro => {
-        console.log("A música não pôde ser iniciada:", erro);
-    });
-});
-    <script>
+/* MÚSICA DO CALENDÁRIO */
 const musica = document.getElementById("musica-calendario");
 
 document.addEventListener("click", function iniciarMusica() {
     musica.play().catch(erro => {
-        console.log("Não foi possível iniciar a música:", erro);
+        console.log("A música não pôde ser iniciada:", erro);
     });
 }, { once: true });
-</script>
+
 </script>
 </body>
 </html>
