@@ -18,7 +18,6 @@ body {
 }
 
 button, input { font: inherit; }
-
 button { cursor: pointer; }
 
 #cena {
@@ -277,7 +276,7 @@ button { cursor: pointer; }
     cursor: default;
 }
 
-/* ADESIVOS E BILHETE */
+/* BILHETE */
 
 #bilhete {
     display: none;
@@ -655,16 +654,25 @@ button { cursor: pointer; }
             <div id="area-senha">
                 <div id="etapa-numero">ARQUIVO 01 / 03</div>
                 <p id="pergunta-senha"></p>
+
                 <input id="senha" type="text" autocomplete="off"
                        placeholder="DIGITE A SENHA">
+
                 <button class="botao-album" onclick="verificarSenha()">CONFIRMAR</button>
+
                 <div id="mensagem-senha"></div>
 
                 <div class="acoes-senha">
-                    <button class="botao-album" onclick="abrirInventario()">INVENTÁRIO</button>
-                    <button class="botao-album" onclick="abrirDecodificador()">CIFRA DE CÉSAR</button>
+                    <button class="botao-album" onclick="abrirInventario('senhas')">
+                        INVENTÁRIO
+                    </button>
+
+                    <button class="botao-album" onclick="abrirDecodificador()">
+                        CIFRA DE CÉSAR
+                    </button>
                 </div>
             </div>
+
             <div class="numero-pagina" id="numero-direita"></div>
         </div>
 
@@ -680,7 +688,7 @@ button { cursor: pointer; }
 </div>
 
 <div id="atalhos">
-    <button onclick="abrirInventario()">INVENTÁRIO</button>
+    <button onclick="abrirInventario('senhas')">INVENTÁRIO</button>
     <button onclick="abrirDecodificador()">CIFRA DE CÉSAR</button>
 </div>
 
@@ -689,12 +697,14 @@ button { cursor: pointer; }
 <div class="janela-overlay" id="janela-inventario">
     <div class="janela">
         <div class="barra-janela">
-            <span>Inventário de pistas</span>
+            <span id="titulo-inventario">Inventário de pistas</span>
             <button class="fechar-janela" onclick="fecharJanela('janela-inventario')">×</button>
         </div>
+
         <p id="aviso-inventario">
-            Pistas encontradas durante o percurso. Você pode arrastá-las até as lacunas da carta ou tocar nelas para selecioná-las.
+            Pistas encontradas durante o percurso.
         </p>
+
         <div id="lista-pistas"></div>
     </div>
 </div>
@@ -714,8 +724,13 @@ button { cursor: pointer; }
                 Algumas letras foram deslocadas uma posição para frente.
                 Para revelar a mensagem, recue cada letra uma posição.
             </p>
+
             <input id="codigo-cesar" type="text" placeholder="DIGITE O CÓDIGO">
-            <button class="botao-album" onclick="decifrarCodigo()">DECODIFICAR</button>
+
+            <button class="botao-album" onclick="decifrarCodigo()">
+                DECODIFICAR
+            </button>
+
             <div id="resultado-cesar">---</div>
         </div>
     </div>
@@ -741,10 +756,13 @@ button { cursor: pointer; }
             Algumas partes deste documento foram perdidas.
             Abra o inventário e encaixe cada palavra na lacuna numerada correspondente.
             Você pode arrastar as palavras ou tocar em uma palavra e depois na lacuna.
+
+            <br>
+
+            <button class="botao-album" onclick="abrirInventario('carta')">
+                ABRIR INVENTÁRIO DE PALAVRAS
+            </button>
         </div>
-        <button class="botao-album" onclick="abrirInventario('carta')">
-    ABRIR INVENTÁRIO DE PALAVRAS
-</button>
 
         <!--
         EDITE O TEXTO DA CARTA AQUI.
@@ -854,6 +872,7 @@ button { cursor: pointer; }
         <div id="resposta-final">
             <h3>DOCUMENTO RESTAURADO</h3>
             <p>Agora que você recuperou a carta, quero deixar um espaço para você também.</p>
+
             <label for="resposta1">O que você achou dessa pequena aventura?</label>
             <textarea id="resposta1" rows="3" style="width:100%;margin-top:7px;"></textarea>
 
@@ -882,7 +901,6 @@ button { cursor: pointer; }
 
 /* =========================================
    FOTOS: 3 FOTOS EM CADA ETAPA
-   Troque as imagens e os textos quando quiser.
 ========================================= */
 
 const etapas = [
@@ -918,7 +936,7 @@ const etapas = [
     }
 ];
 
-/* PALAVRAS QUE SERÃO COLOCADAS NA CARTA */
+/* PALAVRAS DA CARTA */
 
 const fragmentos = {
     1: "MEMÓRIAS",
@@ -935,7 +953,7 @@ const fragmentos = {
     12: "BANCO"
 };
 
-/* IDENTIFICADORES DAS PISTAS SALVAS NAS OUTRAS PÁGINAS */
+/* IDENTIFICADORES DAS PISTAS DO CARRO E DA MOCHILA */
 
 const idsPistas = [
     "carro_almofada",
@@ -967,14 +985,26 @@ const nomesPistas = {
     mochila_resident_evil: "Resident Evil"
 };
 
+const palavrasPorPista = {
+    carro_almofada: "DESCANSANDO",
+    carro_foto1: "SONHOS",
+    carro_foto2: "MEMÓRIAS",
+    carro_garrafa: "COPO",
+    carro_doce: "SORVETE",
+    carro_salgado: "BANCO",
+    mochila_cartas: "SEGREDOS",
+    mochila_garrafa: "GRAVURA",
+    mochila_sanduiche: "PEQUENO",
+    mochila_sabonete: "CUIDAR",
+    mochila_estojo: "INFÂNCIA",
+    mochila_resident_evil: "PROTEGER"
+};
+
 let etapaAtual = 0;
 let etapasLiberadas = [true, false, false];
-let fotoAtual = null;
 let fragmentoSelecionado = null;
 
-/* =========================================
-   ABRIR O ÁLBUM E COMEÇAR A MÚSICA
-========================================= */
+/* ABRIR ÁLBUM E MÚSICA */
 
 function abrirAlbum() {
     document.getElementById("capa").style.display = "none";
@@ -990,9 +1020,7 @@ function abrirAlbum() {
     mostrarEtapa();
 }
 
-/* =========================================
-   MONTAR AS FOTOS
-========================================= */
+/* MONTAR FOTOS */
 
 function montarFotos() {
     const area = document.getElementById("fotos-esquerda");
@@ -1042,9 +1070,7 @@ function montarFotos() {
         "— " + (etapaAtual * 2 + 2) + " —";
 }
 
-/* =========================================
-   MOSTRAR A ETAPA ATUAL
-========================================= */
+/* MOSTRAR ETAPA */
 
 function mostrarEtapa() {
     const etapa = etapas[etapaAtual];
@@ -1052,6 +1078,7 @@ function mostrarEtapa() {
     montarFotos();
 
     document.getElementById("titulo-fotos").textContent = etapa.titulo;
+
     document.getElementById("etapa-numero").textContent =
         "ARQUIVO 0" + (etapaAtual + 1) + " / 03";
 
@@ -1060,21 +1087,24 @@ function mostrarEtapa() {
     document.getElementById("mensagem-senha").textContent = "";
 
     document.getElementById("anterior").disabled = etapaAtual === 0;
+
     document.getElementById("proxima").disabled =
         !etapasLiberadas[etapaAtual + 1];
 
     fecharBilhete();
 }
 
-/* =========================================
-   CONFERIR SENHA
-========================================= */
+/* NORMALIZAR TEXTO */
 
 function normalizar(texto) {
-    return texto.trim().toLocaleUpperCase("pt-BR")
+    return String(texto || "")
+        .trim()
+        .toLocaleUpperCase("pt-BR")
         .normalize("NFC")
         .replace(/\s+/g, " ");
 }
+
+/* CONFERIR SENHA */
 
 function verificarSenha() {
     const digitada = normalizar(document.getElementById("senha").value);
@@ -1104,9 +1134,7 @@ document.getElementById("senha").addEventListener("keydown", function(event) {
     if (event.key === "Enter") verificarSenha();
 });
 
-/* =========================================
-   NAVEGAR ENTRE ETAPAS
-========================================= */
+/* NAVEGAR ENTRE ETAPAS */
 
 function mudarEtapa(direcao) {
     const novaEtapa = etapaAtual + direcao;
@@ -1122,9 +1150,7 @@ function mudarEtapa(direcao) {
     som.play().catch(function() {});
 }
 
-/* =========================================
-   INVENTÁRIO DE PISTAS
-========================================= */
+/* LER PISTAS SALVAS */
 
 function lerPistasSalvas() {
     try {
@@ -1135,70 +1161,159 @@ function lerPistasSalvas() {
     }
 }
 
-function abrirInventario() {
+/* =========================================
+   INVENTÁRIOS SEPARADOS
+
+   "senhas" = MELÃO, IVML, FV, UF e BNP
+   "carta" = palavras do carro e da mochila
+========================================= */
+
+function abrirInventario(modo = "senhas") {
     const lista = document.getElementById("lista-pistas");
+    const aviso = document.getElementById("aviso-inventario");
+    const titulo = document.getElementById("titulo-inventario");
     const salvas = lerPistasSalvas();
 
     lista.innerHTML = "";
 
-    const encontradas = idsPistas.filter(function(id) {
-        return salvas.some(function(pista) {
-            return pista && pista.id === id;
-        });
-    });
+    /* INVENTÁRIO DE PALAVRAS DA CARTA */
 
-    if (encontradas.length === 0) {
-        document.getElementById("aviso-inventario").textContent =
-            "Ainda não há palavras encontradas. Explore o carro e a mochila!";
-    } else {
-        document.getElementById("aviso-inventario").textContent =
-            "Arraste uma palavra até uma lacuna ou toque nela e depois na lacuna correspondente.";
-    }
+    if (modo === "carta") {
+        titulo.textContent = "Inventário de palavras";
 
-    encontradas.forEach(function(id) {
-        const fragmentoId = Object.keys(fragmentos).find(function(numero) {
-            const palavra = fragmentos[numero];
+        aviso.textContent =
+            "Arraste uma palavra até a lacuna correspondente ou toque nela e depois na lacuna.";
+
+        const encontradas = idsPistas.filter(function(id) {
             return salvas.some(function(pista) {
-                return pista && pista.id === id && pista.texto === palavra;
+                return pista && pista.id === id;
             });
         });
 
-        const pistaSalva = salvas.find(function(pista) {
-            return pista && pista.id === id;
+        if (encontradas.length === 0) {
+            aviso.textContent =
+                "Você ainda não encontrou nenhuma palavra. Explore o carro e a mochila!";
+        }
+
+        encontradas.forEach(function(id) {
+            const palavra = palavrasPorPista[id];
+
+            const item = document.createElement("button");
+            item.className = "item-pista";
+            item.textContent = nomesPistas[id] + " — " + palavra;
+            item.draggable = true;
+
+            item.addEventListener("dragstart", function(event) {
+                event.dataTransfer.setData("text/plain", palavra);
+                fragmentoSelecionado = palavra;
+            });
+
+            item.addEventListener("click", function() {
+                fragmentoSelecionado = palavra;
+                fecharJanela("janela-inventario");
+
+                document.getElementById("status-carta").textContent =
+                    "Palavra selecionada: " + palavra +
+                    ". Agora toque na lacuna correspondente.";
+            });
+
+            lista.appendChild(item);
         });
+    }
 
-        const palavra = pistaSalva && pistaSalva.texto ? pistaSalva.texto : "";
+    /* INVENTÁRIO DE CÓDIGOS DAS SENHAS */
 
-        const item = document.createElement("button");
-        item.className = "item-pista";
-        item.textContent = nomesPistas[id] + " — " + palavra;
-        item.draggable = true;
+    else {
+        titulo.textContent = "Inventário de códigos";
 
-        item.addEventListener("dragstart", function(event) {
-            event.dataTransfer.setData("text/plain", palavra);
-            fragmentoSelecionado = palavra;
-        });
+        aviso.textContent =
+            "Pistas e códigos encontrados durante a investigação. Use a cifra de César quando necessário.";
 
-        item.addEventListener("click", function() {
-            fragmentoSelecionado = palavra;
-            fecharJanela("janela-inventario");
-            document.getElementById("status-carta").textContent =
-                "Palavra selecionada: " + palavra + ". Agora toque na lacuna correspondente.";
-        });
+        function adicionarPista(tituloPista, codigo) {
+            const item = document.createElement("div");
+            item.className = "item-pista";
+            item.style.cursor = "default";
 
-        lista.appendChild(item);
-    });
+            const nome = document.createElement("strong");
+            nome.textContent = tituloPista;
+
+            const texto = document.createElement("div");
+            texto.textContent = codigo;
+
+            item.appendChild(nome);
+            item.appendChild(texto);
+            lista.appendChild(item);
+        }
+
+        /* PRIMEIRA SENHA: MELÃO */
+
+        if (etapaAtual === 0) {
+            const encontrou = salvas.some(function(pista) {
+                return pista && (
+                    pista.id === "lanchonete_melao" ||
+                    normalizar(pista.texto) === "MELÃO"
+                );
+            });
+
+            if (encontrou) {
+                adicionarPista("PISTA DA LANCHONETE", "MELÃO");
+            } else {
+                aviso.textContent =
+                    "Você ainda não encontrou esta pista. Explore a lanchonete!";
+            }
+        }
+
+        /* SEGUNDA SENHA: IVML */
+
+        else if (etapaAtual === 1) {
+            const encontrou = salvas.some(function(pista) {
+                return pista && (
+                    pista.id === "lanchonete_hulk" ||
+                    normalizar(pista.texto) === "IVML"
+                );
+            });
+
+            if (encontrou) {
+                adicionarPista("CÓDIGO ENCONTRADO", "IVML");
+            } else {
+                aviso.textContent =
+                    "Você ainda não encontrou este código. Continue explorando!";
+            }
+        }
+
+        /* TERCEIRA SENHA: FV + UF + BNP */
+
+        else if (etapaAtual === 2) {
+            const codigos = ["FV", "UF", "BNP"];
+
+            const encontrados = codigos.filter(function(codigo) {
+                return salvas.some(function(pista) {
+                    return pista && normalizar(pista.texto) === codigo;
+                });
+            });
+
+            if (encontrados.length > 0) {
+                adicionarPista(
+                    "CÓDIGOS DO NOTEBOOK",
+                    encontrados.join("  |  ")
+                );
+            } else {
+                aviso.textContent =
+                    "Você ainda não encontrou os códigos do notebook. Explore os aplicativos!";
+            }
+        }
+    }
 
     document.getElementById("janela-inventario").classList.add("aberta");
 }
+
+/* FECHAR JANELAS */
 
 function fecharJanela(id) {
     document.getElementById(id).classList.remove("aberta");
 }
 
-/* =========================================
-   CIFRA DE CÉSAR
-========================================= */
+/* CIFRA DE CÉSAR */
 
 function decifrarCodigo() {
     const entrada = document.getElementById("codigo-cesar").value.toUpperCase();
@@ -1223,9 +1338,7 @@ function abrirDecodificador() {
     document.getElementById("janela-decifrador").classList.add("aberta");
 }
 
-/* =========================================
-   BILHETE DAS FOTOS
-========================================= */
+/* BILHETE DAS FOTOS */
 
 function abrirBilhete(fotoElemento, texto) {
     const bilhete = document.getElementById("bilhete");
@@ -1258,9 +1371,7 @@ function fecharBilhete() {
     document.getElementById("bilhete").classList.remove("visivel");
 }
 
-/* =========================================
-   YOU WIN E ABERTURA DA CARTA
-========================================= */
+/* YOU WIN E ABERTURA DA CARTA */
 
 function abrirCarta() {
     document.getElementById("you-win").classList.remove("visivel");
@@ -1289,6 +1400,7 @@ document.querySelectorAll(".lacuna").forEach(function(lacuna) {
 
     lacuna.addEventListener("drop", function(event) {
         event.preventDefault();
+
         const palavra = event.dataTransfer.getData("text/plain");
         colocarPalavra(lacuna, palavra);
     });
@@ -1313,6 +1425,7 @@ function colocarPalavra(lacuna, palavra) {
 
     lacuna.textContent = palavraCorreta;
     lacuna.classList.add("preenchida");
+
     atualizarProgressoCarta();
 }
 
@@ -1329,9 +1442,7 @@ function atualizarProgressoCarta() {
     }
 }
 
-/* =========================================
-   FINALIZAR E GUARDAR RESPOSTAS
-========================================= */
+/* FINALIZAR E GUARDAR RESPOSTAS */
 
 function concluirCarta() {
     if (!document.getElementById("termos").checked) {
