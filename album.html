@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Você é o meu presente <3</title>
-    <link rel="icon" type="image/png" href="502784745915008712.png">
+<link rel="icon" type="image/png" href="502784745915008712.png">
 
 <style>
 * { box-sizing: border-box; }
@@ -486,13 +486,18 @@ button { cursor: pointer; }
     padding: 75px 18px 35px;
     background: #49301f url("madeira.jpg") center / cover fixed;
     font-family: Georgia, serif;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
 }
 
-#tela-carta.visivel { display: block; }
+#tela-carta.visivel { display: flex; }
 
 #papel-carta {
-    width: min(760px, 94vw);
-    margin: 20px auto;
+    width: min(760px, calc(100vw - 330px));
+    flex: 0 1 760px;
+    min-width: 0;
+    margin: 20px 0;
     padding: clamp(20px, 5vw, 48px);
     background: #f4e9ce;
     color: #514432;
@@ -542,6 +547,82 @@ button { cursor: pointer; }
 
 .lacuna.selecionada { outline: 2px solid #9d7851; }
 
+/* INVENTÁRIO AO LADO DA CARTA */
+
+#inventario-carta {
+    width: 260px;
+    flex: 0 0 260px;
+    position: sticky;
+    top: 75px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    margin: 20px 0;
+    padding: 0 12px 14px;
+    background: #e8dfc9;
+    border: 2px solid #fff8e8;
+    outline: 2px solid #78664a;
+    box-shadow: 7px 9px 18px #0006;
+    font-family: Tahoma, sans-serif;
+}
+
+#barra-inventario-carta {
+    background: linear-gradient(90deg, #594a36, #a28b65);
+    color: white;
+    padding: 9px;
+    margin: 0 -12px 12px;
+    font-size: 13px;
+    text-align: center;
+}
+
+#inventario-carta p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #78664a;
+    margin: 5px 0 12px;
+}
+
+#lista-palavras-carta {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.item-palavra {
+    width: 100%;
+    border: 1px solid #b7a582;
+    background: #fff9e9;
+    padding: 9px;
+    text-align: left;
+    color: #514432;
+    font-size: 12px;
+    cursor: grab;
+    transition: background .15s, transform .15s;
+}
+
+.item-palavra:hover:not(:disabled) {
+    background: #f3e5c6;
+    transform: translateX(2px);
+}
+
+.item-palavra strong {
+    display: block;
+    color: #8b5939;
+    margin-bottom: 3px;
+    font-size: 11px;
+}
+
+.item-palavra:disabled {
+    opacity: .45;
+    cursor: default;
+    text-decoration: line-through;
+    background: #ddd4c2;
+}
+
+.item-palavra.selecionada {
+    outline: 2px solid #9d7851;
+    background: #ead8b5;
+}
+
 #status-carta {
     text-align: center;
     font-family: Tahoma, sans-serif;
@@ -584,6 +665,31 @@ button { cursor: pointer; }
 }
 
 /* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    #tela-carta {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 65px 12px 30px;
+    }
+
+    #papel-carta {
+        width: min(760px, 94vw);
+        flex: 0 0 auto;
+        margin: 15px 0 5px;
+    }
+
+    #inventario-carta {
+        position: relative;
+        top: auto;
+        width: min(760px, 94vw);
+        max-height: none;
+        flex: 0 0 auto;
+        margin: 5px 0 20px;
+    }
+}
 
 @media (max-width: 650px) {
     #capa { width: 68vw; height: 75vh; }
@@ -684,7 +790,7 @@ button { cursor: pointer; }
     <button onclick="abrirDecodificador()">CIFRA DE CÉSAR</button>
 </div>
 
-<!-- INVENTÁRIO -->
+<!-- INVENTÁRIO DE SENHAS -->
 
 <div class="janela-overlay" id="janela-inventario">
     <div class="janela">
@@ -732,6 +838,7 @@ button { cursor: pointer; }
 <!-- CARTA -->
 
 <div id="tela-carta">
+
     <button id="voltar-album" onclick="voltarAoAlbum()">← VOLTAR</button>
 
     <div id="papel-carta">
@@ -742,10 +849,6 @@ button { cursor: pointer; }
             Abra o inventário e encaixe cada palavra na lacuna numerada correspondente.
             Você pode arrastar as palavras ou tocar em uma palavra e depois na lacuna.
         </div>
-
-        <button class="botao-album" onclick="abrirInventario('carta')">
-            ABRIR INVENTÁRIO DE PALAVRAS
-        </button>
 
         <p class="paragrafo-carta">
             Feliz aniversário, meu gatinho.
@@ -818,6 +921,17 @@ button { cursor: pointer; }
 
         <button id="botao-concluir" onclick="concluirCarta()">FINALIZAR</button>
     </div>
+
+    <!-- INVENTÁRIO FIXO AO LADO DA CARTA -->
+
+    <aside id="inventario-carta">
+        <div id="barra-inventario-carta">INVENTÁRIO DE PALAVRAS</div>
+        <p>
+            Arraste uma palavra até a lacuna correspondente ou clique nela e depois na lacuna.
+        </p>
+        <div id="lista-palavras-carta"></div>
+    </aside>
+
 </div>
 
 <audio id="musica-album" src="musica-album.mp3" loop preload="auto"></audio>
@@ -1084,9 +1198,97 @@ function lerPistasSalvas() {
     }
 }
 
-/* INVENTÁRIO SEPARADO POR MODO */
+/* INVENTÁRIO DE PALAVRAS DA CARTA */
+
+function atualizarInventarioCarta() {
+    const lista = document.getElementById("lista-palavras-carta");
+    const salvas = lerPistasSalvas();
+
+    lista.innerHTML = "";
+
+    const encontradas = idsPistas.filter(function(id) {
+        return salvas.some(function(pista) {
+            return pista && pista.id === id;
+        });
+    });
+
+    if (encontradas.length === 0) {
+        const aviso = document.createElement("p");
+        aviso.textContent =
+            "Nenhuma palavra encontrada ainda. Explore os objetos do carro e da mochila para recuperar os fragmentos.";
+        lista.appendChild(aviso);
+        return;
+    }
+
+    encontradas.forEach(function(id) {
+        const palavra = palavrasPorPista[id];
+        const numero = Object.keys(fragmentos).find(function(chave) {
+            return fragmentos[chave] === palavra;
+        });
+
+        const lacunasDaPalavra = Array.from(
+            document.querySelectorAll(".lacuna")
+        ).filter(function(lacuna) {
+            return lacuna.dataset.id === numero;
+        });
+
+        const jaPreenchida = lacunasDaPalavra.length > 0 &&
+            lacunasDaPalavra.every(function(lacuna) {
+                return lacuna.classList.contains("preenchida");
+            });
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "item-palavra";
+        item.draggable = !jaPreenchida;
+        item.disabled = jaPreenchida;
+
+        if (fragmentoSelecionado === palavra) {
+            item.classList.add("selecionada");
+        }
+
+        const nome = document.createElement("strong");
+        nome.textContent = nomesPistas[id];
+
+        const textoPalavra = document.createElement("span");
+        textoPalavra.textContent = palavra;
+
+        item.appendChild(nome);
+        item.appendChild(textoPalavra);
+
+        item.addEventListener("dragstart", function(event) {
+            if (jaPreenchida) {
+                event.preventDefault();
+                return;
+            }
+
+            event.dataTransfer.setData("text/plain", palavra);
+            fragmentoSelecionado = palavra;
+        });
+
+        item.addEventListener("click", function() {
+            if (jaPreenchida) return;
+
+            fragmentoSelecionado = palavra;
+            atualizarInventarioCarta();
+
+            document.getElementById("status-carta").textContent =
+                "Palavra selecionada: " + palavra +
+                ". Agora toque na lacuna correspondente.";
+        });
+
+        lista.appendChild(item);
+    });
+}
+
+/* INVENTÁRIO DE SENHAS */
 
 function abrirInventario(modo) {
+    if (modo === "carta") {
+        atualizarInventarioCarta();
+        return;
+    }
+
     const lista = document.getElementById("lista-pistas");
     const aviso = document.getElementById("aviso-inventario");
     const titulo = document.getElementById("titulo-inventario");
@@ -1094,132 +1296,82 @@ function abrirInventario(modo) {
 
     lista.innerHTML = "";
 
-    /* MODO CARTA */
+    titulo.textContent = "Inventário de códigos";
 
-    if (modo === "carta") {
-        titulo.textContent = "Inventário de palavras";
+    aviso.textContent =
+        "Pistas e códigos encontrados durante a investigação. Utilize a cifra de César quando necessário.";
 
-        aviso.textContent =
-            "Arraste uma palavra até a lacuna correspondente ou toque nela e depois na lacuna.";
+    function adicionarPista(nome, codigo) {
+        const item = document.createElement("div");
+        item.className = "item-pista";
+        item.style.cursor = "default";
 
-        const encontradas = idsPistas.filter(function(id) {
-            return salvas.some(function(pista) {
-                return pista && pista.id === id;
-            });
-        });
+        const nomeElemento = document.createElement("strong");
+        nomeElemento.textContent = nome;
 
-        if (encontradas.length === 0) {
-            aviso.textContent =
-                "Você ainda não encontrou nenhuma palavra. Explore o carro e a mochila!";
-        }
+        const codigoElemento = document.createElement("div");
+        codigoElemento.textContent = codigo;
 
-        encontradas.forEach(function(id) {
-            const palavra = palavrasPorPista[id];
-
-            const item = document.createElement("button");
-            item.type = "button";
-            item.className = "item-pista";
-            item.textContent = nomesPistas[id] + " — " + palavra;
-            item.draggable = true;
-
-            item.addEventListener("dragstart", function(event) {
-                event.dataTransfer.setData("text/plain", palavra);
-                fragmentoSelecionado = palavra;
-            });
-
-            item.addEventListener("click", function() {
-                fragmentoSelecionado = palavra;
-                fecharJanela("janela-inventario");
-
-                document.getElementById("status-carta").textContent =
-                    "Palavra selecionada: " + palavra +
-                    ". Agora toque na lacuna correspondente.";
-            });
-
-            lista.appendChild(item);
-        });
+        item.appendChild(nomeElemento);
+        item.appendChild(codigoElemento);
+        lista.appendChild(item);
     }
 
-    /* MODO SENHAS */
+    /* ETAPA 1: MELÃO */
 
-    else {
-        titulo.textContent = "Inventário de códigos";
+    if (etapaAtual === 0) {
+        const encontrou = salvas.some(function(pista) {
+            return pista && (
+                pista.id === "lanchonete_melao" ||
+                normalizar(pista.texto) === "MELÃO"
+            );
+        });
 
-        aviso.textContent =
-            "Pistas e códigos encontrados durante a investigação. Utilize a cifra de César quando necessário.";
-
-        function adicionarPista(nome, codigo) {
-            const item = document.createElement("div");
-            item.className = "item-pista";
-            item.style.cursor = "default";
-
-            const nomeElemento = document.createElement("strong");
-            nomeElemento.textContent = nome;
-
-            const codigoElemento = document.createElement("div");
-            codigoElemento.textContent = codigo;
-
-            item.appendChild(nomeElemento);
-            item.appendChild(codigoElemento);
-            lista.appendChild(item);
+        if (encontrou) {
+            adicionarPista("PISTA DA LANCHONETE", "MELÃO");
+        } else {
+            aviso.textContent =
+                "Você ainda não encontrou esta pista. Explore a lanchonete!";
         }
+    }
 
-        /* ETAPA 1: MELÃO */
+    /* ETAPA 2: IVML */
 
-        if (etapaAtual === 0) {
-            const encontrou = salvas.some(function(pista) {
-                return pista && (
-                    pista.id === "lanchonete_melao" ||
-                    normalizar(pista.texto) === "MELÃO"
-                );
-            });
+    else if (etapaAtual === 1) {
+        const encontrou = salvas.some(function(pista) {
+            return pista && (
+                pista.id === "lanchonete_hulk" ||
+                normalizar(pista.texto) === "IVML"
+            );
+        });
 
-            if (encontrou) {
-                adicionarPista("PISTA DA LANCHONETE", "MELÃO");
-            } else {
-                aviso.textContent =
-                    "Você ainda não encontrou esta pista. Explore a lanchonete!";
-            }
+        if (encontrou) {
+            adicionarPista("CÓDIGO ENCONTRADO", "IVML");
+        } else {
+            aviso.textContent =
+                "Você ainda não encontrou este código. Continue explorando!";
         }
+    }
 
-        /* ETAPA 2: IVML */
+    /* ETAPA 3: OS TRÊS CÓDIGOS DO NOTEBOOK */
 
-        else if (etapaAtual === 1) {
-            const encontrou = salvas.some(function(pista) {
-                return pista && (
-                    pista.id === "lanchonete_hulk" ||
-                    normalizar(pista.texto) === "IVML"
-                );
+    else if (etapaAtual === 2) {
+        const codigos = ["FV", "UF", "BNP"];
+
+        const encontrados = codigos.filter(function(codigo) {
+            return salvas.some(function(pista) {
+                return pista && normalizar(pista.texto) === codigo;
             });
+        });
 
-            if (encontrou) {
-                adicionarPista("CÓDIGO ENCONTRADO", "IVML");
-            } else {
-                aviso.textContent =
-                    "Você ainda não encontrou este código. Continue explorando!";
-            }
-        }
-
-        /* ETAPA 3: OS TRÊS CÓDIGOS DO NOTEBOOK */
-
-        else if (etapaAtual === 2) {
-            const codigos = ["FV", "UF", "BNP"];
-
-            const encontrados = codigos.filter(function(codigo) {
-                return salvas.some(function(pista) {
-                    return pista && normalizar(pista.texto) === codigo;
-                });
-            });
-
-            if (encontrados.length > 0) {
-                adicionarPista(
-                    "CÓDIGOS DO NOTEBOOK",
-                    encontrados.join("  |  ")
-                );
-            } else {
-                aviso.textContent =
-                    "Você ainda não encontrou os códigos do notebook. Explore os aplicativos!";
-            }
+        if (encontrados.length > 0) {
+            adicionarPista(
+                "CÓDIGOS DO NOTEBOOK",
+                encontrados.join("  |  ")
+            );
+        } else {
+            aviso.textContent =
+                "Você ainda não encontrou os códigos do notebook. Explore os aplicativos!";
         }
     }
 
@@ -1298,6 +1450,7 @@ function abrirCarta() {
     document.getElementById("atalhos").style.display = "none";
     document.getElementById("tela-carta").classList.add("visivel");
 
+    atualizarInventarioCarta();
     atualizarProgressoCarta();
 }
 
@@ -1325,7 +1478,6 @@ document.querySelectorAll(".lacuna").forEach(function(lacuna) {
     lacuna.addEventListener("click", function() {
         if (fragmentoSelecionado) {
             colocarPalavra(lacuna, fragmentoSelecionado);
-            fragmentoSelecionado = null;
         }
     });
 });
@@ -1340,22 +1492,54 @@ function colocarPalavra(lacuna, palavra) {
         return;
     }
 
-    lacuna.textContent = palavraCorreta;
-    lacuna.classList.add("preenchida");
+    /* Preenche todas as ocorrências do mesmo número */
+
+    document.querySelectorAll(".lacuna").forEach(function(item) {
+        if (item.dataset.id === numero) {
+            item.textContent = palavraCorreta;
+            item.classList.add("preenchida");
+        }
+    });
+
+    fragmentoSelecionado = null;
 
     atualizarProgressoCarta();
+    atualizarInventarioCarta();
 }
 
+/* CONTAR AS 12 PALAVRAS DIFERENTES */
+
 function atualizarProgressoCarta() {
-    const lacunas = document.querySelectorAll(".lacuna");
-    const preenchidas = document.querySelectorAll(".lacuna.preenchida").length;
+    const numeros = Object.keys(fragmentos);
+
+    let preenchidas = 0;
+
+    numeros.forEach(function(numero) {
+        const lacunas = Array.from(
+            document.querySelectorAll(".lacuna")
+        ).filter(function(lacuna) {
+            return lacuna.dataset.id === numero;
+        });
+
+        if (
+            lacunas.length > 0 &&
+            lacunas.every(function(lacuna) {
+                return lacuna.classList.contains("preenchida");
+            })
+        ) {
+            preenchidas++;
+        }
+    });
 
     document.getElementById("status-carta").textContent =
-        preenchidas + " de " + lacunas.length + " palavras recuperadas.";
+        preenchidas + " de 12 palavras recuperadas.";
 
-    if (preenchidas === lacunas.length) {
+    if (preenchidas === 12) {
         document.getElementById("resposta-final").classList.add("visivel");
         document.getElementById("botao-concluir").classList.add("visivel");
+    } else {
+        document.getElementById("resposta-final").classList.remove("visivel");
+        document.getElementById("botao-concluir").classList.remove("visivel");
     }
 }
 
