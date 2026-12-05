@@ -58,7 +58,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 </head>
 
 <body>
-<audio id="musica-calendario" src="musica-calendario.mp3" loop preload="auto"></audio>
+<audio id="musica-calendario" src="musica-calendario.mp3" loop></audio>
 
 <div class="dock">
     <div class="dock-icone">Ps</div><div class="dock-icone">Ai</div>
@@ -234,6 +234,15 @@ document.addEventListener("click", function iniciarMusica() {
         console.log("A música não pôde ser iniciada:", erro);
     });
 });
+    <script>
+const musica = document.getElementById("musica-calendario");
+
+document.addEventListener("click", function iniciarMusica() {
+    musica.play().catch(erro => {
+        console.log("Não foi possível iniciar a música:", erro);
+    });
+}, { once: true });
+</script>
 </script>
 </body>
 </html>
