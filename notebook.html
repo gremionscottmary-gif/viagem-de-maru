@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Windows carregando...</title>
 
-<link rel="icon" type="image/png" href="Przekazywanie informacji za pomocą e-maila-fotor-bg-remover-2026120510858.png">
+<link rel="icon" type="image/png" href="Przekazywanie informacji za pomocą e-maila-bg-remover-2026120510858.jpg">
 
 <style>
 * {
@@ -26,16 +26,13 @@ html, body {
 #desktop {
     position: fixed;
     inset: 0;
-
-    background:
-        linear-gradient(135deg, #397db5, #6bb5d0 45%, #347a9e);
-
+    background: linear-gradient(135deg, #397db5, #6bb5d0 45%, #347a9e);
     background-image: url("papel-de-parede.gif");
     background-size: cover;
     background-position: center;
 }
 
-/* SETA DE VOLTAR */
+/* SETA */
 
 #voltar {
     position: absolute;
@@ -63,33 +60,27 @@ html, body {
     position: absolute;
     top: 15px;
     left: 15px;
-
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
     align-content: flex-start;
     gap: 12px;
-
     height: calc(100% - 65px);
 }
 
 .icone {
     width: 88px;
     min-height: 90px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     gap: 5px;
-
     padding: 5px 3px;
-
     color: white;
     text-align: center;
     font-size: 12px;
     text-shadow: 1px 1px 2px #222;
-
     cursor: pointer;
     border: 1px solid transparent;
 }
@@ -109,20 +100,17 @@ html, body {
     max-width: 85px;
 }
 
-/* BOTÃO DE MÚSICA */
+/* MÚSICA */
 
 #botao-musica {
     position: absolute;
     right: 18px;
     bottom: 52px;
     z-index: 150;
-
     padding: 7px 11px;
-
     color: white;
     font-family: Tahoma, sans-serif;
     font-size: 11px;
-
     background: linear-gradient(#477ac5, #244b91);
     border: 1px solid #a6caff;
     cursor: pointer;
@@ -138,42 +126,27 @@ html, body {
     position: absolute;
     bottom: 0;
     left: 0;
-
     width: 100%;
     height: 40px;
-
-    background: linear-gradient(
-        to bottom,
-        #245edb,
-        #1545a5 45%,
-        #123a91
-    );
-
+    background: linear-gradient(to bottom, #245edb, #1545a5 45%, #123a91);
     border-top: 1px solid #83baff;
-
     display: flex;
     align-items: center;
-
     z-index: 100;
-
     box-shadow: 0 -2px 5px rgba(0,0,0,0.25);
 }
 
 #iniciar {
     height: 38px;
     min-width: 105px;
-
     border: 0;
     border-radius: 0 18px 18px 0;
-
     color: white;
     font-weight: bold;
     font-style: italic;
     font-size: 16px;
-
     background: linear-gradient(#68c94b, #25851c 55%, #176514);
     box-shadow: inset 0 1px 3px #c5ff9d;
-
     cursor: pointer;
 }
 
@@ -218,13 +191,10 @@ html, body {
     position: absolute;
     bottom: 40px;
     left: 0;
-
     width: 260px;
-
     background: #f1f3f8;
     border: 1px solid #315b9c;
     box-shadow: 3px 3px 10px #2228;
-
     z-index: 200;
 }
 
@@ -255,18 +225,14 @@ html, body {
 .janela {
     display: none;
     position: absolute;
-
-    width: min(620px, 88vw);
-    height: min(440px, 76vh);
-
+    width: min(700px, 88vw);
+    height: min(490px, 78vh);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
     background: #ece9d8;
     border: 1px solid #174b91;
     box-shadow: 4px 5px 15px #0008;
-
     z-index: 50;
 }
 
@@ -278,13 +244,10 @@ html, body {
 .titulo-janela {
     min-height: 30px;
     padding: 5px 8px;
-
     color: white;
     font-size: 13px;
     font-weight: bold;
-
     background: linear-gradient(#4b91df, #1551a5);
-
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -293,14 +256,11 @@ html, body {
 .fechar {
     width: 22px;
     height: 21px;
-
     border: 1px solid white;
     border-radius: 3px;
-
     background: linear-gradient(#f58b79, #c52c20);
     color: white;
     font-weight: bold;
-
     cursor: pointer;
 }
 
@@ -317,18 +277,15 @@ html, body {
     font-size: 18px;
 }
 
-/* BOTÕES INTERNOS */
+/* BOTÕES */
 
 .botao {
     padding: 7px 13px;
     margin-top: 10px;
-
     background: #ece9d8;
     border: 2px outset white;
-
     font-family: Tahoma, sans-serif;
     font-size: 12px;
-
     cursor: pointer;
 }
 
@@ -341,42 +298,194 @@ html, body {
     cursor: default;
 }
 
-/* YOUTUBE */
+/* YOUTUBE 2010 */
+
+#youtube .conteudo-janela {
+    padding: 0;
+    background: #f1f1f1;
+    font-family: Arial, sans-serif;
+}
+
+.browser-barra {
+    height: 27px;
+    padding: 5px 10px;
+    background: #dedede;
+    border-bottom: 1px solid #aaa;
+    color: #444;
+    font-size: 11px;
+}
+
+.browser-endereco {
+    margin: 7px 12px;
+    padding: 5px 8px;
+    background: white;
+    border: 1px solid #aaa;
+    color: #777;
+    font-size: 11px;
+}
 
 .youtube-cabecalho {
-    padding: 12px;
-    background: #f5f5f5;
-    border-bottom: 1px solid #bbb;
-    font-size: 18px;
-    font-weight: bold;
+    padding: 12px 18px;
+    background: linear-gradient(#fff, #ededed);
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.youtube-logo {
     color: #c00;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: -2px;
+}
+
+.youtube-logo span {
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 0;
+    vertical-align: top;
+}
+
+.youtube-busca {
+    display: flex;
+    flex: 1;
+    min-width: 140px;
+}
+
+.youtube-busca input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #aaa;
+    font-size: 12px;
+}
+
+.youtube-busca button {
+    padding: 5px 12px;
+    border: 1px solid #aaa;
+    background: #eee;
+    cursor: pointer;
+}
+
+.youtube-menu {
+    padding: 8px 15px;
+    background: #e5e5e5;
+    border-bottom: 1px solid #ccc;
+    font-size: 11px;
+    color: #444;
+}
+
+.youtube-menu span {
+    margin-right: 18px;
+}
+
+.youtube-corpo {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    align-items: flex-start;
+}
+
+.youtube-video-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.youtube-titulo-video {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
 }
 
 .video-falso {
-    margin: 15px auto;
-    width: 90%;
-    height: 180px;
-
-    background: #222;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 230px;
+    background: #171717;
     color: white;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    font-size: 38px;
+    font-size: 48px;
+    position: relative;
 }
 
-.comentario {
-    margin-top: 15px;
-    padding: 12px;
-    background: #fff;
+.video-falso::after {
+    content: " ";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #444;
+}
+
+.youtube-controles {
+    padding: 7px;
+    background: #333;
+    color: #ddd;
+    font-size: 10px;
+}
+
+.youtube-descricao {
+    margin-top: 12px;
+    padding: 10px;
+    background: white;
     border: 1px solid #ddd;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
-.comentario strong {
+.youtube-lateral {
+    width: 145px;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #555;
+}
+
+.youtube-lateral div {
+    padding: 7px;
+    margin-bottom: 5px;
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.youtube-comentario {
+    margin-top: 12px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    line-height: 1.5;
+}
+
+.youtube-comentario strong {
+    color: #3366aa;
+}
+
+.pista-youtube {
+    display: none;
+    margin: 12px;
+    padding: 13px;
+    background: #fff8e8;
+    border: 1px dashed #b59b68;
+}
+
+.codigo-encontrado {
+    font-family: monospace;
+    font-size: 25px;
+    font-weight: bold;
+    color: #000080;
+    letter-spacing: 4px;
+    text-align: center;
+    margin: 8px 0;
+}
+
+.dica {
+    margin-top: 8px;
+    padding: 9px;
+    background: #f1f1f1;
+    border-left: 3px solid #7b9fbd;
     color: #444;
+    line-height: 1.5;
 }
 
 /* BLOG */
@@ -410,8 +519,14 @@ html, body {
     background: #fff3c9;
     border: 1px dashed #9b7744;
     text-align: center;
-    font-size: 19px;
-    font-weight: bold;
+}
+
+#radar-pista {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #fff3c9;
+    border: 1px dashed #9b7744;
 }
 
 /* RADAR */
@@ -421,17 +536,13 @@ html, body {
     height: 210px;
     max-width: 70vw;
     max-height: 70vw;
-
     margin: 12px auto;
-
     border-radius: 50%;
     border: 3px solid #4b8a52;
-
     background:
         linear-gradient(transparent 49%, #438e4a 50%, transparent 51%),
         linear-gradient(90deg, transparent 49%, #438e4a 50%, transparent 51%),
         repeating-radial-gradient(circle, #174c31 0 1px, #0a241a 2px 35px);
-
     position: relative;
     overflow: hidden;
 }
@@ -464,6 +575,7 @@ html, body {
     box-shadow: 0 0 12px red;
     animation: piscar 0.8s infinite alternate;
     cursor: pointer;
+    border: none;
 }
 
 @keyframes piscar {
@@ -484,7 +596,7 @@ html, body {
     border: 1px solid #4caa62;
 }
 
-/* MISTÉRIO / CIFRA */
+/* DECODIFICADOR */
 
 #resultado-cifra {
     margin-top: 12px;
@@ -510,14 +622,11 @@ html, body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
     width: min(350px, 88vw);
     padding: 18px;
-
     background: #c0c0c0;
     border: 3px outset white;
     box-shadow: 5px 5px 0 #0006;
-
     z-index: 500;
     text-align: center;
     font-size: 13px;
@@ -527,7 +636,7 @@ html, body {
     margin: 5px 0 12px;
 }
 
-/* INICIALIZAÇÃO */
+/* INTRODUÇÃO */
 
 #inicializacao {
     position: fixed;
@@ -593,7 +702,24 @@ html, body {
 
     .janela {
         width: 94vw;
-        height: 78vh;
+        height: 80vh;
+    }
+
+    .youtube-lateral {
+        display: none;
+    }
+
+    .youtube-corpo {
+        padding: 9px;
+    }
+
+    .youtube-cabecalho {
+        gap: 10px;
+        padding: 8px;
+    }
+
+    .youtube-logo {
+        font-size: 22px;
     }
 }
 </style>
@@ -603,13 +729,9 @@ html, body {
 
 <div id="desktop">
 
-    <!-- SETA PARA VOLTAR AO MAPA -->
-
     <a id="voltar" href="viagem.html" title="Voltar ao mapa">
         <img src="seta-voltar.png" alt="Voltar">
     </a>
-
-    <!-- MÚSICA -->
 
     <button id="botao-musica" onclick="alternarMusica()">
         ♫ LIGAR MÚSICA
@@ -648,47 +770,105 @@ html, body {
     <div class="janela" id="youtube">
 
         <div class="titulo-janela">
-            YouTube
+            YouTube - Mozilla Firefox
             <button class="fechar" onclick="fecharJanelas()">X</button>
         </div>
 
         <div class="conteudo-janela">
 
+            <div class="browser-barra">
+                ◀ &nbsp; ▶ &nbsp; ⟳ &nbsp; ★
+            </div>
+
+            <div class="browser-endereco">
+                https://www.youtube.com/
+            </div>
+
             <div class="youtube-cabecalho">
-                ▶ YouTube
+
+                <div class="youtube-logo">
+                    You<span>Tube</span>
+                </div>
+
+                <div class="youtube-busca">
+                    <input type="text" placeholder="Pesquisar">
+                    <button>Pesquisar</button>
+                </div>
+
             </div>
 
-            <h2>Vídeo recomendado</h2>
-
-            <div class="video-falso">▶</div>
-
-            <strong>Coisas que eu gosto de assistir!</strong>
-
-            <p>Uma pequena seleção de vídeos e interesses.</p>
-
-            <div class="comentario">
-                <strong>usuário_desconhecido</strong>
-                <p>
-                    Às vezes, a resposta mais simples está bem diante
-                    dos nossos olhos. Procure no começo da frase.
-                </p>
-                <p>
-                    <span id="comentario-secreto" style="display:none;">
-                        EU
-                    </span>
-                    <button class="botao" onclick="revelarYoutube()">
-                        VER COMENTÁRIO
-                    </button>
-                </p>
+            <div class="youtube-menu">
+                <span>Início</span>
+                <span>Vídeos</span>
+                <span>Canais</span>
+                <span>Comunidade</span>
             </div>
 
-            <div id="youtube-pista" style="display:none;">
-                <p><strong>Você encontrou um fragmento!</strong></p>
-                <p>A palavra encontrada foi:</p>
-                <p id="youtube-palavra" style="font-size:22px;font-weight:bold;color:#000080;">EU</p>
+            <div class="youtube-corpo">
+
+                <div class="youtube-video-area">
+
+                    <div class="youtube-titulo-video">
+                        Vídeos recomendados para você
+                    </div>
+
+                    <div class="video-falso">▶</div>
+
+                    <div class="youtube-controles">
+                        ▶ &nbsp; 00:00 / 04:32
+                        <span style="float:right;">⚙</span>
+                    </div>
+
+                    <div class="youtube-descricao">
+                        <strong>Coisas que eu gosto de assistir!</strong>
+                        <p>Uma pequena seleção de vídeos, interesses e coisas interessantes.</p>
+                    </div>
+
+                    <div class="youtube-comentario">
+
+                        <strong>usuário_desconhecido</strong>
+
+                        <p>
+                            Encontrei uma coisa curiosa por aqui.
+                            Acho que vale a pena prestar atenção
+                            no que aparece quando se observa melhor.
+                        </p>
+
+                        <button class="botao" onclick="revelarYoutube()">
+                            VER COMENTÁRIO
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="youtube-lateral">
+                    <div><strong>Vídeos relacionados</strong></div>
+                    <div>Gameplay interessante</div>
+                    <div>Uma curiosidade aleatória</div>
+                    <div>Vídeo recomendado</div>
+                    <div>Mais vídeos</div>
+                </div>
+
+            </div>
+
+            <div class="pista-youtube" id="youtube-pista">
+
+                <strong>Você encontrou um fragmento!</strong>
+
+                <p>Código encontrado:</p>
+
+                <div class="codigo-encontrado">FV</div>
+
+                <div class="dica">
+                    <strong>Dica:</strong>
+                    O começo do alfabeto pode guardar mais do que parece.
+                </div>
+
                 <button class="botao" onclick="guardarFragmento('youtube')">
                     GUARDAR PISTA
                 </button>
+
             </div>
 
         </div>
@@ -711,11 +891,14 @@ html, body {
             <p>Monitoramento em andamento...</p>
 
             <div class="radar-area">
+
                 <div class="radar-varredura"></div>
 
                 <button class="ponto-radar"
                     onclick="analisarRadar()"
-                    aria-label="Analisar sinal"></button>
+                    aria-label="Analisar sinal">
+                </button>
+
             </div>
 
             <p style="text-align:center;">
@@ -724,22 +907,32 @@ html, body {
             </p>
 
             <div id="sinal-radar">
-                .- &nbsp; -- &nbsp; ---
+                -... &nbsp; -. &nbsp; .--.
             </div>
 
-            <div id="radar-pista" style="display:none;">
-                <p><strong>Sinal decodificado:</strong></p>
-                <p>O código está em Morse.</p>
-                <p style="font-size:22px;font-weight:bold;color:#000080;">AMO</p>
+            <div id="radar-pista">
+
+                <strong>Você encontrou um fragmento!</strong>
+
+                <p>Código encontrado:</p>
+
+                <div class="codigo-encontrado">BNP</div>
+
+                <div class="dica">
+                    <strong>Dica:</strong>
+                    O sinal está avançando, mas você precisa fazê-lo voltar.
+                </div>
+
                 <button class="botao" onclick="guardarFragmento('radar')">
                     GUARDAR PISTA
                 </button>
+
             </div>
 
         </div>
     </div>
 
-    <!-- BLOG DE JUJUTSU -->
+    <!-- BLOG -->
 
     <div class="janela" id="jujutsu">
 
@@ -774,11 +967,22 @@ html, body {
             </p>
 
             <div id="codigo-blog">
-                <p>Você encontrou um fragmento!</p>
-                <p style="font-size:22px;color:#000080;">TE</p>
+
+                <strong>Você encontrou um fragmento!</strong>
+
+                <p>Código encontrado:</p>
+
+                <div class="codigo-encontrado">UF</div>
+
+                <div class="dica">
+                    <strong>Dica:</strong>
+                    Duas letras podem parecer diferentes quando estão um passo à frente.
+                </div>
+
                 <button class="botao" onclick="guardarFragmento('jujutsu')">
                     GUARDAR PISTA
                 </button>
+
             </div>
 
         </div>
@@ -813,7 +1017,9 @@ html, body {
 
             <hr>
 
-            <label for="entrada-cifra"><strong>Insira o código:</strong></label>
+            <label for="entrada-cifra">
+                <strong>Insira o código:</strong>
+            </label>
 
             <input
                 id="entrada-cifra"
@@ -827,12 +1033,16 @@ html, body {
             </button>
 
             <div id="resultado-cifra">
+
                 <p>Mensagem recuperada:</p>
+
                 <h2 id="texto-decifrado"></h2>
+
                 <p>
-                    Guarde essa resposta. Ela poderá ser útil
-                    em outro lugar da investigação.
+                    Guarde essa resposta.
+                    Ela poderá ser útil em outro lugar da investigação.
                 </p>
+
             </div>
 
         </div>
@@ -1013,28 +1223,37 @@ const fragmentos = {
 
     youtube: {
         id: "notebook_youtube",
-        texto: "EU"
+        texto: "FV"
     },
 
     jujutsu: {
         id: "notebook_jujutsu",
-        texto: "TE"
+        texto: "UF"
     },
 
     radar: {
         id: "notebook_radar",
-        texto: "AMO"
+        texto: "BNP"
     }
 
 };
 
 let pistaAtual = null;
 
+function obterPistas() {
+
+    try {
+        return JSON.parse(
+            localStorage.getItem("pistasEncontradas") || "[]"
+        );
+    } catch {
+        return [];
+    }
+}
+
 function jaGuardada(id) {
 
-    const pistas = JSON.parse(
-        localStorage.getItem("pistasEncontradas") || "[]"
-    );
+    const pistas = obterPistas();
 
     return pistas.some(p => p.id === id);
 }
@@ -1046,16 +1265,22 @@ function guardarFragmento(tipo) {
     if (!pistaAtual) return;
 
     document.getElementById("mensagem-pista").textContent =
-        "Você encontrou o fragmento: " + pistaAtual.texto;
+        "Você encontrou o código: " + pistaAtual.texto;
 
     const botao = document.getElementById("botao-guardar");
 
+    botao.style.display = "inline-block";
+
     if (jaGuardada(pistaAtual.id)) {
+
         botao.textContent = "PISTA JÁ GUARDADA";
         botao.disabled = true;
+
     } else {
+
         botao.textContent = "GUARDAR PISTA";
         botao.disabled = false;
+
     }
 
     document.getElementById("aviso-pista").style.display = "block";
@@ -1065,11 +1290,17 @@ function confirmarPista() {
 
     if (!pistaAtual) return;
 
-    let pistas = JSON.parse(
-        localStorage.getItem("pistasEncontradas") || "[]"
-    );
+    let pistas = obterPistas();
 
-    if (!pistas.some(p => p.id === pistaAtual.id)) {
+    const existente = pistas.find(p => p.id === pistaAtual.id);
+
+    if (existente) {
+
+        // Atualiza registros antigos da versão anterior.
+        existente.pagina = "notebook";
+        existente.texto = pistaAtual.texto;
+
+    } else {
 
         pistas.push({
             id: pistaAtual.id,
@@ -1077,14 +1308,15 @@ function confirmarPista() {
             texto: pistaAtual.texto
         });
 
-        localStorage.setItem(
-            "pistasEncontradas",
-            JSON.stringify(pistas)
-        );
     }
 
+    localStorage.setItem(
+        "pistasEncontradas",
+        JSON.stringify(pistas)
+    );
+
     document.getElementById("mensagem-pista").textContent =
-        "Fragmento guardado com sucesso!";
+        "Código guardado com sucesso!";
 
     document.getElementById("botao-guardar").style.display = "none";
 
@@ -1104,10 +1336,7 @@ function fecharAviso() {
 ================================== */
 
 function revelarYoutube() {
-
     document.getElementById("youtube-pista").style.display = "block";
-
-    document.getElementById("comentario-secreto").style.display = "inline";
 }
 
 /* ==================================
@@ -1115,7 +1344,6 @@ function revelarYoutube() {
 ================================== */
 
 function revelarBlog() {
-
     document.getElementById("codigo-blog").style.display = "block";
 }
 
