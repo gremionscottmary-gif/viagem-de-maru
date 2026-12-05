@@ -7,18 +7,19 @@
 <title>Nosso álbum</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     overflow: hidden;
     font-family: Georgia, serif;
     background: #49301f url("madeira.jpg") center / cover fixed;
+    color: #514432;
 }
 
-/* FUNDO */
+button, input { font: inherit; }
+
+button { cursor: pointer; }
 
 #cena {
     width: 100vw;
@@ -30,15 +31,21 @@ body {
     overflow: hidden;
 }
 
-/* CAPA FECHADA */
+/* CAPA */
 
 #capa {
     position: relative;
     width: min(43vw, 480px);
     height: min(82vh, 700px);
     cursor: pointer;
-    transition: transform 0.8s ease, opacity 0.7s;
+    transition: transform .8s, opacity .7s;
     filter: drop-shadow(12px 15px 12px #0008);
+    animation: entrada .9s ease both;
+}
+
+@keyframes entrada {
+    from { opacity: 0; transform: translateY(70px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 #capa img {
@@ -47,9 +54,7 @@ body {
     object-fit: fill;
 }
 
-#capa:hover {
-    transform: scale(1.025) rotate(-1deg);
-}
+#capa:hover { transform: scale(1.025) rotate(-1deg); }
 
 #abrir-capa {
     position: absolute;
@@ -60,7 +65,6 @@ body {
     border: none;
     background: linear-gradient(135deg, transparent 49%, #e6d9b9 50%);
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
-    cursor: pointer;
     filter: drop-shadow(-2px -2px 2px #0003);
 }
 
@@ -73,7 +77,7 @@ body {
     font-size: 23px;
 }
 
-/* ÁLBUM ABERTO */
+/* ÁLBUM */
 
 #album {
     display: none;
@@ -83,46 +87,39 @@ body {
     position: relative;
     background: url("folhas-abertas.png") center / 100% 100% no-repeat;
     filter: drop-shadow(10px 13px 12px #0008);
-    animation: abrirLivro 0.9s ease both;
 }
 
 #album.visivel {
     display: block;
+    animation: abrirLivro .9s ease both;
 }
 
 @keyframes abrirLivro {
-    from {
-        opacity: 0;
-        transform: scale(0.75) rotateX(12deg);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) rotateX(0);
-    }
+    from { opacity: 0; transform: scale(.75) rotateX(12deg); }
+    to { opacity: 1; transform: scale(1) rotateX(0); }
 }
-
-/* PÁGINAS */
 
 .pagina {
     position: absolute;
-    top: 13%;
+    top: 12%;
     width: 43%;
-    height: 76%;
+    height: 77%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: 2.5%;
 }
 
-.pagina.esquerda {
-    left: 3%;
-}
+.pagina.esquerda { left: 3%; }
+.pagina.direita { right: 3%; }
 
-.pagina.direita {
-    right: 3%;
+.titulo-etapa {
+    text-align: center;
+    font-size: clamp(12px, 1.5vw, 19px);
+    margin: 0 0 8px;
+    color: #8c7452;
+    letter-spacing: 1px;
 }
-
-/* FOTOS */
 
 .fotos {
     display: flex;
@@ -132,6 +129,7 @@ body {
     justify-content: space-evenly;
     height: 100%;
 }
+
 .foto {
     position: relative;
     width: 48%;
@@ -140,22 +138,14 @@ body {
     background: #fffdf3;
     box-shadow: 2px 3px 5px #0003;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform .2s;
     z-index: 1;
     flex-shrink: 0;
 }
 
-.foto:nth-child(1) {
-    transform: rotate(-4deg);
-}
-
-.foto:nth-child(2) {
-    transform: rotate(2deg);
-}
-
-.foto:nth-child(3) {
-    transform: rotate(-2deg);
-}
+.foto:nth-child(1) { transform: rotate(-4deg); }
+.foto:nth-child(2) { transform: rotate(2deg); }
+.foto:nth-child(3) { transform: rotate(-2deg); }
 
 .foto:hover {
     transform: scale(1.13) rotate(0deg) !important;
@@ -169,8 +159,6 @@ body {
     display: block;
 }
 
-/* ADESIVOS */
-
 .adesivo {
     position: absolute;
     width: 27px;
@@ -180,32 +168,88 @@ body {
     pointer-events: none;
 }
 
-.adesivo.um {
-    top: -10px;
-    left: -9px;
-    transform: rotate(-18deg);
-}
-
-.adesivo.dois {
-    bottom: -8px;
-    right: -8px;
-    transform: rotate(15deg);
-}
-
-/* NÚMERO DA PÁGINA */
+.adesivo.um { top: -10px; left: -9px; transform: rotate(-18deg); }
+.adesivo.dois { bottom: -8px; right: -8px; transform: rotate(15deg); }
 
 .numero-pagina {
     position: absolute;
-    bottom: 3%;
+    bottom: 2%;
     left: 50%;
     transform: translateX(-50%);
     color: #9b8b6d;
     font-size: 12px;
 }
 
-/* CANTOS PARA VIRAR */
+/* SENHAS */
 
-.canto {
+#area-senha {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5%;
+}
+
+#etapa-numero {
+    font-size: 12px;
+    color: #a18c68;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+#pergunta-senha {
+    font-size: clamp(13px, 1.5vw, 19px);
+    line-height: 1.5;
+    max-width: 330px;
+    margin: 0 0 20px;
+}
+
+#senha {
+    width: min(90%, 260px);
+    padding: 10px;
+    border: 1px solid #b6a17e;
+    background: #fffdf0;
+    color: #514432;
+    text-align: center;
+    outline: none;
+    box-shadow: inset 2px 2px 4px #0002;
+    text-transform: uppercase;
+}
+
+#senha:focus { border-color: #80694c; }
+
+.botao-album {
+    border: 1px solid #9c8865;
+    background: linear-gradient(#fff9e8, #d8c8a6);
+    color: #59472f;
+    padding: 8px 14px;
+    margin: 8px 3px;
+    box-shadow: 2px 2px 0 #a18c68;
+}
+
+.botao-album:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #a18c68;
+}
+
+#mensagem-senha {
+    min-height: 25px;
+    font-size: 12px;
+    margin-top: 8px;
+    color: #80694c;
+}
+
+.acoes-senha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+#anterior, #proxima {
     position: absolute;
     bottom: 0;
     width: 65px;
@@ -213,25 +257,13 @@ body {
     border: none;
     background: linear-gradient(135deg, transparent 49%, #d9c9a7 50%);
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
-    cursor: pointer;
     z-index: 15;
 }
 
-.canto:hover {
-    filter: brightness(1.15);
-}
+#proxima { right: 0; }
+#anterior { left: 0; transform: scaleX(-1); }
 
-#proxima {
-    right: 0;
-}
-
-#anterior {
-    left: 0;
-    transform: scaleX(-1);
-    display: none;
-}
-
-.canto::after {
+#anterior::after, #proxima::after {
     content: "↗";
     position: absolute;
     right: 8px;
@@ -240,41 +272,12 @@ body {
     font-size: 20px;
 }
 
-/* ANIMAÇÃO DE VIRAR */
-
-#folha-virando {
-    display: none;
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background: url("folhas-abertas.png") right center / 200% 100% no-repeat;
-    transform-origin: left center;
-    z-index: 20;
-    pointer-events: none;
+#anterior:disabled, #proxima:disabled {
+    opacity: .25;
+    cursor: default;
 }
 
-#folha-virando.animar {
-    display: block;
-    animation: virar 0.8s ease-in-out forwards;
-}
-
-@keyframes virar {
-    0% {
-        transform: perspective(1000px) rotateY(0deg);
-        filter: brightness(1);
-    }
-    45% {
-        filter: brightness(0.75);
-    }
-    100% {
-        transform: perspective(1000px) rotateY(-180deg);
-        filter: brightness(1);
-    }
-}
-
-/* PAPEL AMASSADO */
+/* ADESIVOS E BILHETE */
 
 #bilhete {
     display: none;
@@ -283,43 +286,28 @@ body {
     min-height: 125px;
     padding: 22px 17px;
     z-index: 30;
-
     color: #514432;
     font-family: "Comic Sans MS", Tahoma, sans-serif;
     font-size: 13px;
     line-height: 1.5;
-
     background:
         radial-gradient(ellipse at 20% 25%, #ffffff80, transparent 35%),
         radial-gradient(ellipse at 80% 70%, #c6b58e50, transparent 40%),
         linear-gradient(135deg, #f4e9c9, #e7d8b3);
-
     box-shadow: 3px 5px 9px #0004;
-    clip-path: polygon(
-        3% 2%, 97% 0, 100% 7%, 98% 92%,
-        94% 100%, 4% 97%, 0 91%, 2% 10%
-    );
-
+    clip-path: polygon(3% 2%,97% 0,100% 7%,98% 92%,94% 100%,4% 97%,0 91%,2% 10%);
     transform: rotate(2deg);
 }
 
 #bilhete.visivel {
     display: block;
-    animation: desamassar 0.35s ease-out;
+    animation: desamassar .35s ease-out;
 }
 
 @keyframes desamassar {
-    0% {
-        opacity: 0;
-        transform: scale(0.5) rotate(-12deg);
-    }
-    65% {
-        transform: scale(1.06) rotate(4deg);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) rotate(2deg);
-    }
+    0% { opacity: 0; transform: scale(.5) rotate(-12deg); }
+    65% { transform: scale(1.06) rotate(4deg); }
+    100% { opacity: 1; transform: scale(1) rotate(2deg); }
 }
 
 #fechar-bilhete {
@@ -330,60 +318,318 @@ body {
     background: transparent;
     color: #78664a;
     font-size: 17px;
+}
+
+/* BOTÕES LATERAIS */
+
+#atalhos {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 40;
+    display: none;
+    gap: 7px;
+}
+
+#atalhos button {
+    border: 1px solid #a58f6b;
+    background: #eee2c7;
+    color: #5b4932;
+    padding: 7px 10px;
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+    box-shadow: 2px 2px 0 #78664a;
+}
+
+/* JANELAS */
+
+.janela-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    background: #1c160e88;
+    font-family: Tahoma, sans-serif;
+}
+
+.janela-overlay.aberta { display: flex; }
+
+.janela {
+    width: min(440px, 90vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #e8dfc9;
+    border: 2px solid #fff8e8;
+    outline: 2px solid #78664a;
+    box-shadow: 8px 8px 0 #0006;
+    padding: 0 12px 14px;
+}
+
+.barra-janela {
+    background: linear-gradient(90deg, #594a36, #a28b65);
+    color: white;
+    padding: 7px 9px;
+    margin: 0 -12px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fechar-janela {
+    border: 1px solid #eee;
+    background: #d8c8a6;
+    color: #49301f;
+    width: 23px;
+    height: 21px;
+    line-height: 15px;
+}
+
+#lista-pistas {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.item-pista {
+    border: 1px solid #b7a582;
+    background: #fff9e9;
+    padding: 8px;
+    text-align: left;
+    color: #514432;
+    font-size: 12px;
+    cursor: grab;
+}
+
+.item-pista strong { color: #8b5939; }
+
+#aviso-inventario {
+    font-size: 12px;
+    color: #78664a;
+    margin: 5px 0 10px;
+}
+
+/* DECODIFICADOR */
+
+#decodificador {
+    background: #c9c0a9;
+    border: 2px solid #f8f0dd;
+    outline: 2px solid #75664d;
+    padding: 13px;
+    box-shadow: inset 2px 2px 5px #0003;
+}
+
+#codigo-cesar {
+    width: 100%;
+    padding: 9px;
+    text-transform: uppercase;
+    text-align: center;
+    background: #f8f4e8;
+    border: 1px solid #9c8865;
+}
+
+#resultado-cesar {
+    background: #eee8d7;
+    border: 1px inset #aaa;
+    padding: 10px;
+    min-height: 38px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.explicacao-cesar {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* TRANSIÇÃO YOU WIN */
+
+#you-win {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #090d18;
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: Tahoma, sans-serif;
+    text-align: center;
+}
+
+#you-win.visivel { display: flex; }
+
+#you-win h1 {
+    color: #f4e6a5;
+    font-size: clamp(38px, 8vw, 85px);
+    text-shadow: 4px 4px #a64c39, 7px 7px #000;
+    animation: piscar .8s steps(2) infinite;
+}
+
+@keyframes piscar { 50% { opacity: .65; } }
+
+#you-win p { color: #d8d2bb; }
+
+/* CARTA */
+
+#tela-carta {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    overflow-y: auto;
+    padding: 75px 18px 35px;
+    background: #49301f url("madeira.jpg") center / cover fixed;
+    font-family: Georgia, serif;
+}
+
+#tela-carta.visivel { display: block; }
+
+#papel-carta {
+    width: min(760px, 94vw);
+    margin: 20px auto;
+    padding: clamp(20px, 5vw, 48px);
+    background: #f4e9ce;
+    color: #514432;
+    line-height: 1.9;
+    box-shadow: 7px 9px 18px #0006;
+    position: relative;
+}
+
+#papel-carta h2 {
+    text-align: center;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+#instrucao-carta {
+    background: #e6d7b6;
+    border: 1px dashed #a18c68;
+    padding: 12px;
+    font-family: Tahoma, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.paragrafo-carta { margin: 0 0 17px; }
+
+.lacuna {
+    display: inline-flex;
+    min-width: 95px;
+    min-height: 27px;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 2px 3px;
+    padding: 1px 6px;
+    border-bottom: 2px dashed #a58b5f;
+    background: #e8dcc1;
+    color: #83543b;
+    font-weight: bold;
     cursor: pointer;
+}
+
+.lacuna.preenchida {
+    border-bottom: 2px solid #8d7956;
+    background: #e2d4b4;
+}
+
+.lacuna.selecionada { outline: 2px solid #9d7851; }
+
+#status-carta {
+    text-align: center;
+    font-family: Tahoma, sans-serif;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+#resposta-final {
+    display: none;
+    margin-top: 25px;
+    padding: 15px;
+    background: #e9dcc0;
+    border: 1px solid #b8a27d;
+    font-family: Tahoma, sans-serif;
+}
+
+#resposta-final.visivel { display: block; }
+
+#botao-concluir {
+    display: none;
+    margin: 20px auto;
+    padding: 12px 20px;
+    border: 1px solid #8e7956;
+    background: #d9c8a4;
+    color: #514432;
+    font-family: Tahoma, sans-serif;
+}
+
+#botao-concluir.visivel { display: block; }
+
+#voltar-album {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 160;
+    padding: 8px 12px;
+    border: 1px solid #9c8865;
+    background: #eee2c7;
+    color: #514432;
 }
 
 /* RESPONSIVIDADE */
 
 @media (max-width: 650px) {
-    #capa {
-        width: 68vw;
-        height: 75vh;
-    }
+    #capa { width: 68vw; height: 75vh; }
 
     #album {
         width: 98vw;
-        aspect-ratio: 0.9 / 1;
+        aspect-ratio: .9 / 1;
         max-height: 90vh;
         background-size: 100% 100%;
     }
 
     .pagina {
-        top: 12%;
+        top: 11%;
         width: 45%;
-        height: 78%;
+        height: 79%;
         padding: 2%;
     }
 
-    .pagina.esquerda {
-        left: 2%;
-    }
+    .pagina.esquerda { left: 2%; }
+    .pagina.direita { right: 2%; }
 
-    .pagina.direita {
-        right: 2%;
-    }
-
-    .fotos {
-        grid-template-columns: 1fr;
-        gap: 5px;
-    }
+    .titulo-etapa { font-size: 11px; }
 
     .foto {
-        width: 65%;
-        aspect-ratio: 1.1;
+        width: 68%;
+        height: 28%;
         padding: 3px 3px 8px;
     }
 
-    .adesivo {
-        width: 17px;
-        height: 17px;
+    .adesivo { width: 17px; height: 17px; }
+
+    #pergunta-senha { font-size: 12px; }
+    #senha { font-size: 12px; padding: 7px; }
+    .botao-album { font-size: 11px; padding: 6px 8px; }
+
+    #atalhos {
+        top: 5px;
+        left: 5px;
+        flex-direction: column;
+        gap: 4px;
     }
 
-    #bilhete {
-        width: 42%;
-        font-size: 11px;
-        padding: 17px 10px;
-    }
+    #atalhos button { font-size: 10px; padding: 5px; }
+
+    #bilhete { width: 42%; font-size: 11px; padding: 17px 10px; }
+    #anterior, #proxima { width: 48px; height: 48px; }
 }
 </style>
 </head>
@@ -392,174 +638,366 @@ body {
 
 <div id="cena">
 
-    <!-- CAPA -->
-
-    <div id="capa">
-        <img src="capa-album.png" alt="Capa vermelha do álbum">
-        <button id="abrir-capa" aria-label="Abrir álbum"
-                onclick="abrirAlbum()"></button>
+    <div id="capa" onclick="abrirAlbum()">
+        <img src="capa-album.png" alt="Capa do álbum">
+        <button id="abrir-capa" aria-label="Abrir álbum"></button>
     </div>
-
-    <!-- ÁLBUM ABERTO -->
 
     <div id="album">
 
-        <div class="pagina esquerda" id="pagina-esquerda">
+        <div class="pagina esquerda">
+            <h3 class="titulo-etapa" id="titulo-fotos">NOSSAS MEMÓRIAS</h3>
             <div class="fotos" id="fotos-esquerda"></div>
             <div class="numero-pagina" id="numero-esquerda"></div>
         </div>
 
-        <div class="pagina direita" id="pagina-direita">
-            <div class="fotos" id="fotos-direita"></div>
+        <div class="pagina direita">
+            <div id="area-senha">
+                <div id="etapa-numero">ARQUIVO 01 / 03</div>
+                <p id="pergunta-senha"></p>
+                <input id="senha" type="text" autocomplete="off"
+                       placeholder="DIGITE A SENHA">
+                <button class="botao-album" onclick="verificarSenha()">CONFIRMAR</button>
+                <div id="mensagem-senha"></div>
+
+                <div class="acoes-senha">
+                    <button class="botao-album" onclick="abrirInventario()">INVENTÁRIO</button>
+                    <button class="botao-album" onclick="abrirDecodificador()">CIFRA DE CÉSAR</button>
+                </div>
+            </div>
             <div class="numero-pagina" id="numero-direita"></div>
         </div>
 
-        <button class="canto" id="anterior"
-                onclick="virarPagina(-1)"
-                aria-label="Página anterior"></button>
+        <button id="anterior" onclick="mudarEtapa(-1)" aria-label="Etapa anterior"></button>
+        <button id="proxima" onclick="mudarEtapa(1)" aria-label="Próxima etapa"></button>
 
-        <button class="canto" id="proxima"
-                onclick="virarPagina(1)"
-                aria-label="Próxima página"></button>
-
-        <div id="folha-virando"></div>
         <div id="bilhete">
-            <button id="fechar-bilhete"
-                    onclick="fecharBilhete()">×</button>
+            <button id="fechar-bilhete" onclick="fecharBilhete()">×</button>
             <div id="texto-bilhete"></div>
         </div>
 
     </div>
-
 </div>
 
-<!-- SOM DA FOLHA -->
+<div id="atalhos">
+    <button onclick="abrirInventario()">INVENTÁRIO</button>
+    <button onclick="abrirDecodificador()">CIFRA DE CÉSAR</button>
+</div>
+
+<!-- INVENTÁRIO -->
+
+<div class="janela-overlay" id="janela-inventario">
+    <div class="janela">
+        <div class="barra-janela">
+            <span>Inventário de pistas</span>
+            <button class="fechar-janela" onclick="fecharJanela('janela-inventario')">×</button>
+        </div>
+        <p id="aviso-inventario">
+            Pistas encontradas durante o percurso. Você pode arrastá-las até as lacunas da carta ou tocar nelas para selecioná-las.
+        </p>
+        <div id="lista-pistas"></div>
+    </div>
+</div>
+
+<!-- DECODIFICADOR -->
+
+<div class="janela-overlay" id="janela-decifrador">
+    <div class="janela">
+        <div class="barra-janela">
+            <span>Dispositivo de decodificação</span>
+            <button class="fechar-janela" onclick="fecharJanela('janela-decifrador')">×</button>
+        </div>
+
+        <div id="decodificador">
+            <p class="explicacao-cesar">
+                <strong>CIFRA DE CÉSAR</strong><br>
+                Algumas letras foram deslocadas uma posição para frente.
+                Para revelar a mensagem, recue cada letra uma posição.
+            </p>
+            <input id="codigo-cesar" type="text" placeholder="DIGITE O CÓDIGO">
+            <button class="botao-album" onclick="decifrarCodigo()">DECODIFICAR</button>
+            <div id="resultado-cesar">---</div>
+        </div>
+    </div>
+</div>
+
+<!-- TRANSIÇÃO -->
+
+<div id="you-win">
+    <h1>YOU WIN!</h1>
+    <p>ARQUIVO DESBLOQUEADO</p>
+    <button class="botao-album" onclick="abrirCarta()">CONTINUAR</button>
+</div>
+
+<!-- CARTA -->
+
+<div id="tela-carta">
+    <button id="voltar-album" onclick="voltarAoAlbum()">← VOLTAR</button>
+
+    <div id="papel-carta">
+        <h2>ARQUIVO RECUPERADO</h2>
+
+        <div id="instrucao-carta">
+            Algumas partes deste documento foram perdidas.
+            Abra o inventário e encaixe cada palavra na lacuna numerada correspondente.
+            Você pode arrastar as palavras ou tocar em uma palavra e depois na lacuna.
+        </div>
+
+        <!--
+        EDITE O TEXTO DA CARTA AQUI.
+        NÃO APAGUE OS ELEMENTOS <span class="lacuna">.
+        Cada número corresponde a uma palavra do inventário.
+        -->
+
+        <p class="paragrafo-carta">
+            Feliz aniversário, meu gatinho.
+        </p>
+
+        <p class="paragrafo-carta">
+            Quem fez esse site e dedicou um tempinho pra buscar aprender mais ou menos como programar algo fui eu, Scott.
+            Você conseguiu terminar o caminho do mapa da viagem!
+            Espero que tenha gostado da mini aventura que montei pra você.
+        </p>
+
+        <p class="paragrafo-carta">
+            Espero que, durante esse percurso, você tenha encontrado um pouquinho de tudo aquilo que faz parte das nossas
+            <span class="lacuna" data-id="1">1</span>,
+            dos nossos momentos e das pequenas coisas que guardo com carinho.
+        </p>
+
+        <p class="paragrafo-carta">
+            Às vezes, a gente só precisa de um lugar para
+            <span class="lacuna" data-id="2">2</span>,
+            respirar e lembrar que não precisa resolver tudo de uma vez.
+            Você não precisa carregar o mundo nas costas.
+        </p>
+
+        <p class="paragrafo-carta">
+            Eu gosto de cada detalhe seu, das lembranças da sua
+            <span class="lacuna" data-id="3">3</span>,
+            das coisas que você compartilha comigo e até dos momentos mais
+            <span class="lacuna" data-id="4">4</span>.
+        </p>
+
+        <p class="paragrafo-carta">
+            Quero que você saiba que pode contar comigo.
+            Quero te
+            <span class="lacuna" data-id="5">5</span>,
+            te apoiar e estar ao seu lado, sem que você precise fingir que está tudo bem o tempo inteiro.
+        </p>
+
+        <p class="paragrafo-carta">
+            Guardo com carinho cada
+            <span class="lacuna" data-id="6">6</span>,
+            cada conversa e cada momento que se tornou parte da nossa história.
+            Até as coisas simples podem virar grandes lembranças.
+        </p>
+
+        <p class="paragrafo-carta">
+            Que você nunca deixe de ter espaço para seus sonhos.
+            Que continue encontrando motivos para sorrir, descansar e aproveitar as coisas boas.
+        </p>
+
+        <p class="paragrafo-carta">
+            E, quando precisar, lembre que não precisa enfrentar tudo sozinho.
+            Quero estar aqui para
+            <span class="lacuna" data-id="7">7</span>
+            aquilo que importa, mas também para dividir os dias comuns.
+        </p>
+
+        <p class="paragrafo-carta">
+            Talvez algumas palavras pareçam pequenas, mas carregam
+            <span class="lacuna" data-id="8">8</span>
+            que só a gente entende.
+            São detalhes que fazem tudo valer a pena.
+        </p>
+
+        <p class="paragrafo-carta">
+            Que você nunca esqueça o quanto é especial.
+            Não precisa ser perfeito, nem estar sempre melhorando.
+            Você já merece carinho sendo exatamente quem é.
+        </p>
+
+        <p class="paragrafo-carta">
+            O percurso é tudo isso.
+            Cada
+            <span class="lacuna" data-id="9">9</span>,
+            cada descoberta, cada pausa e cada pedacinho de caminho.
+        </p>
+
+        <p class="paragrafo-carta">
+            Espero que você continue tendo coragem de viver coisas novas,
+            sem deixar para trás aquele menino que ainda existe aí dentro.
+            Eu amo sua
+            <span class="lacuna" data-id="10">10</span>
+            e tudo que faz de você quem é.
+        </p>
+
+        <p class="paragrafo-carta">
+            Até os dias em que tudo parece difícil podem terminar com um
+            <span class="lacuna" data-id="11">11</span>
+            e um pouco de calma.
+            E sempre vai existir espaço para um
+            <span class="lacuna" data-id="12">12</span>
+            momento feliz no meio da rotina.
+        </p>
+
+        <p class="paragrafo-carta">
+            Eu te amo.
+        </p>
+
+        <div id="status-carta">0 de 12 palavras recuperadas.</div>
+
+        <div id="resposta-final">
+            <h3>DOCUMENTO RESTAURADO</h3>
+            <p>Agora que você recuperou a carta, quero deixar um espaço para você também.</p>
+            <label for="resposta1">O que você achou dessa pequena aventura?</label>
+            <textarea id="resposta1" rows="3" style="width:100%;margin-top:7px;"></textarea>
+
+            <label for="resposta2">Qual foi sua parte favorita?</label>
+            <textarea id="resposta2" rows="3" style="width:100%;margin-top:7px;"></textarea>
+
+            <label for="resposta3">Quer deixar alguma mensagem?</label>
+            <textarea id="resposta3" rows="3" style="width:100%;margin-top:7px;"></textarea>
+
+            <p>
+                <label>
+                    <input type="checkbox" id="termos">
+                    Li a carta e estou de acordo com os termos.
+                </label>
+            </p>
+        </div>
+
+        <button id="botao-concluir" onclick="concluirCarta()">FINALIZAR</button>
+    </div>
+</div>
+
+<audio id="musica-album" src="musica-album.mp3" loop preload="auto"></audio>
 <audio id="som-folha" src="som-folha.mp3" preload="auto"></audio>
 
 <script>
 
-/* =====================================
-   FOTOS E TEXTOS
+/* =========================================
+   FOTOS: 3 FOTOS EM CADA ETAPA
+   Troque as imagens e os textos quando quiser.
+========================================= */
 
-   São 10 páginas.
-   Cada página tem 3 fotos.
-   Troque os nomes e escreva as legendas.
-===================================== */
-
-const paginas = [
+const etapas = [
     {
+        titulo: "NOSSAS MEMÓRIAS",
+        pergunta: "Qual fruta você experimentou em agosto de 2025?",
+        senha: "MELÃO",
         fotos: [
-            { imagem: "foto01.jpg", texto: "Escreva aqui a lembrança da primeira foto." },
-            { imagem: "foto02.jpg", texto: "Escreva aqui a lembrança da segunda foto." },
-            { imagem: "foto03.jpg", texto: "Escreva aqui a lembrança da terceira foto." }
+            { imagem: "foto01.jpg", texto: "Escreva aqui a lembrança desta foto." },
+            { imagem: "foto02.jpg", texto: "Escreva aqui a lembrança desta foto." },
+            { imagem: "foto03.jpg", texto: "Escreva aqui a lembrança desta foto." }
         ]
     },
     {
+        titulo: "UM HERÓI IMPROVÁVEL",
+        pergunta: "Qual herói você já virou sem querer?",
+        senha: "HULK",
         fotos: [
-            { imagem: "foto04.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto05.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto06.jpg", texto: "Uma lembrança especial..." }
+            { imagem: "foto04.jpg", texto: "Escreva aqui a lembrança desta foto." },
+            { imagem: "foto05.jpg", texto: "Escreva aqui a lembrança desta foto." },
+            { imagem: "foto06.jpg", texto: "Escreva aqui a lembrança desta foto." }
         ]
     },
     {
+        titulo: "UMA MENSAGEM",
+        pergunta: "O que o Scott não se cansa de te dizer?",
+        senha: "EU TE AMO",
         fotos: [
-            { imagem: "foto07.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto08.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto09.jpg", texto: "Uma lembrança especial..." }
-        ]
-    },
-    {
-        fotos: [
-            { imagem: "foto10.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto11.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto12.jpg", texto: "Uma lembrança especial..." }
-        ]
-    },
-    {
-        fotos: [
-            { imagem: "foto13.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto14.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto15.jpg", texto: "Uma lembrança especial..." }
-        ]
-    },
-    {
-        fotos: [
-            { imagem: "foto16.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto17.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto18.jpg", texto: "Uma lembrança especial..." }
-        ]
-    },
-    {
-        fotos: [
-            { imagem: "foto19.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto20.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto21.jpg", texto: "Uma lembrança especial..." }
-        ]
-    },
-    {
-        fotos: [
-            { imagem: "foto22.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto23.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto24.jpg", texto: "Uma lembrança especial..." }
-        ]
-    },
-    {
-        fotos: [
-            { imagem: "foto25.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto26.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto27.jpg", texto: "Uma lembrança especial..." }
-        ]
-    },
-    {
-        fotos: [
-            { imagem: "foto28.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto29.jpg", texto: "Uma lembrança especial..." },
-            { imagem: "foto30.jpg", texto: "Uma lembrança especial..." }
+            { imagem: "foto07.jpg", texto: "Escreva aqui a lembrança desta foto." },
+            { imagem: "foto08.jpg", texto: "Escreva aqui a lembrança desta foto." },
+            { imagem: "foto09.jpg", texto: "Escreva aqui a lembrança desta foto." }
         ]
     }
 ];
 
+/* PALAVRAS QUE SERÃO COLOCADAS NA CARTA */
 
-/* =====================================
-   ESTADO DO ÁLBUM
-===================================== */
+const fragmentos = {
+    1: "MEMÓRIAS",
+    2: "DESCANSANDO",
+    3: "INFÂNCIA",
+    4: "PEQUENO",
+    5: "CUIDAR",
+    6: "SONHOS",
+    7: "PROTEGER",
+    8: "SEGREDOS",
+    9: "SORVETE",
+    10: "GRAVURA",
+    11: "COPO",
+    12: "BANCO"
+};
 
-let paginaAtual = 0;
-let animando = false;
+/* IDENTIFICADORES DAS PISTAS SALVAS NAS OUTRAS PÁGINAS */
 
+const idsPistas = [
+    "carro_almofada",
+    "carro_foto1",
+    "carro_foto2",
+    "carro_garrafa",
+    "carro_doce",
+    "carro_salgado",
+    "mochila_cartas",
+    "mochila_garrafa",
+    "mochila_sanduiche",
+    "mochila_sabonete",
+    "mochila_estojo",
+    "mochila_resident_evil"
+];
 
-/* =====================================
-   ABRIR A CAPA
-===================================== */
+const nomesPistas = {
+    carro_almofada: "Almofada",
+    carro_foto1: "Foto 1 do carro",
+    carro_foto2: "Foto 2 do carro",
+    carro_garrafa: "Garrafa do carro",
+    carro_doce: "Biscoito doce",
+    carro_salgado: "Biscoito salgado",
+    mochila_cartas: "Cartas",
+    mochila_garrafa: "Garrafa da mochila",
+    mochila_sanduiche: "Sanduíche",
+    mochila_sabonete: "Sabonete",
+    mochila_estojo: "Estojo",
+    mochila_resident_evil: "Resident Evil"
+};
+
+let etapaAtual = 0;
+let etapasLiberadas = [true, false, false];
+let fotoAtual = null;
+let fragmentoSelecionado = null;
+
+/* =========================================
+   ABRIR O ÁLBUM E COMEÇAR A MÚSICA
+========================================= */
 
 function abrirAlbum() {
-
     document.getElementById("capa").style.display = "none";
-
     document.getElementById("album").classList.add("visivel");
+    document.getElementById("atalhos").style.display = "flex";
 
-    mostrarPaginas();
+    const musica = document.getElementById("musica-album");
+    musica.volume = 0.45;
+    musica.play().catch(function() {
+        console.log("A música precisa de uma interação para começar.");
+    });
 
+    mostrarEtapa();
 }
 
+/* =========================================
+   MONTAR AS FOTOS
+========================================= */
 
-/* =====================================
-   MONTAR UMA PÁGINA
-===================================== */
+function montarFotos() {
+    const area = document.getElementById("fotos-esquerda");
+    area.innerHTML = "";
 
-function montarPagina(numero, elementoId, numeroId) {
+    const etapa = etapas[etapaAtual];
 
-    const elemento = document.getElementById(elementoId);
-    const numeroElemento = document.getElementById(numeroId);
-
-    elemento.innerHTML = "";
-
-    const pagina = paginas[numero];
-
-    if (!pagina) return;
-
-    pagina.fotos.forEach(function(foto, indice) {
-
+    etapa.fotos.forEach(function(foto) {
         const moldura = document.createElement("div");
         moldura.className = "foto";
 
@@ -573,9 +1011,6 @@ function montarPagina(numero, elementoId, numeroId) {
         };
 
         moldura.appendChild(imagem);
-
-        // Dois adesivos por fotografia, em tamanhos pequenos.
-        // Os mesmos arquivos podem ser reutilizados.
 
         const adesivoUm = document.createElement("img");
         adesivoUm.src = "adesivo1.png";
@@ -594,109 +1029,207 @@ function montarPagina(numero, elementoId, numeroId) {
             abrirBilhete(moldura, foto.texto);
         });
 
-        elemento.appendChild(moldura);
-
+        area.appendChild(moldura);
     });
 
-    numeroElemento.textContent = "— " + (numero + 1) + " —";
+    document.getElementById("numero-esquerda").textContent =
+        "— " + (etapaAtual * 2 + 1) + " —";
 
+    document.getElementById("numero-direita").textContent =
+        "— " + (etapaAtual * 2 + 2) + " —";
 }
 
+/* =========================================
+   MOSTRAR A ETAPA ATUAL
+========================================= */
 
-/* =====================================
-   MOSTRAR AS DUAS PÁGINAS
-===================================== */
+function mostrarEtapa() {
+    const etapa = etapas[etapaAtual];
 
-function mostrarPaginas() {
+    montarFotos();
 
-    montarPagina(
-        paginaAtual,
-        "fotos-esquerda",
-        "numero-esquerda"
-    );
+    document.getElementById("titulo-fotos").textContent = etapa.titulo;
+    document.getElementById("etapa-numero").textContent =
+        "ARQUIVO 0" + (etapaAtual + 1) + " / 03";
 
-    montarPagina(
-        paginaAtual + 1,
-        "fotos-direita",
-        "numero-direita"
-    );
+    document.getElementById("pergunta-senha").textContent = etapa.pergunta;
+    document.getElementById("senha").value = "";
+    document.getElementById("mensagem-senha").textContent = "";
 
-    document.getElementById("anterior").style.display =
-        paginaAtual === 0 ? "none" : "block";
-
-    document.getElementById("proxima").style.display =
-        paginaAtual >= paginas.length - 2 ? "none" : "block";
+    document.getElementById("anterior").disabled = etapaAtual === 0;
+    document.getElementById("proxima").disabled =
+        !etapasLiberadas[etapaAtual + 1];
 
     fecharBilhete();
-
 }
 
+/* =========================================
+   CONFERIR SENHA
+========================================= */
 
-/* =====================================
-   VIRAR A FOLHA
-===================================== */
+function normalizar(texto) {
+    return texto.trim().toLocaleUpperCase("pt-BR")
+        .normalize("NFC")
+        .replace(/\s+/g, " ");
+}
 
-function virarPagina(direcao) {
+function verificarSenha() {
+    const digitada = normalizar(document.getElementById("senha").value);
+    const correta = normalizar(etapas[etapaAtual].senha);
+    const mensagem = document.getElementById("mensagem-senha");
 
-    if (animando) return;
+    if (digitada === correta) {
+        mensagem.textContent = "ACESSO LIBERADO!";
+        mensagem.style.color = "#55734c";
 
-    const proximaPagina = paginaAtual + (direcao * 2);
+        etapasLiberadas[etapaAtual + 1] = true;
 
-    if (proximaPagina < 0 || proximaPagina >= paginas.length) {
-        return;
+        if (etapaAtual === 2) {
+            setTimeout(function() {
+                document.getElementById("you-win").classList.add("visivel");
+            }, 700);
+        } else {
+            document.getElementById("proxima").disabled = false;
+        }
+    } else {
+        mensagem.textContent = "Senha incorreta. Procure pelas pistas!";
+        mensagem.style.color = "#9b5144";
     }
+}
 
-    animando = true;
-    fecharBilhete();
+document.getElementById("senha").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") verificarSenha();
+});
 
-    const folha = document.getElementById("folha-virando");
+/* =========================================
+   NAVEGAR ENTRE ETAPAS
+========================================= */
 
-    // Toca o som de papel
+function mudarEtapa(direcao) {
+    const novaEtapa = etapaAtual + direcao;
+
+    if (novaEtapa < 0 || novaEtapa > 2) return;
+    if (direcao > 0 && !etapasLiberadas[novaEtapa]) return;
+
+    etapaAtual = novaEtapa;
+    mostrarEtapa();
 
     const som = document.getElementById("som-folha");
-
     som.currentTime = 0;
     som.play().catch(function() {});
-
-    // Animação visual
-
-   folha.style.transformOrigin = "left center";
-
-    folha.classList.remove("animar");
-
-    void folha.offsetWidth;
-
-    folha.classList.add("animar");
-
-    setTimeout(function() {
-
-        paginaAtual = proximaPagina;
-
-        mostrarPaginas();
-
-        folha.classList.remove("animar");
-        folha.style.transform = "none";
-
-        animando = false;
-
-    }, 800);
-
 }
 
+/* =========================================
+   INVENTÁRIO DE PISTAS
+========================================= */
 
-/* =====================================
-   ABRIR O PAPEL AMASSADO
-===================================== */
+function lerPistasSalvas() {
+    try {
+        const dados = JSON.parse(localStorage.getItem("pistasEncontradas")) || [];
+        return Array.isArray(dados) ? dados : [];
+    } catch (erro) {
+        return [];
+    }
+}
+
+function abrirInventario() {
+    const lista = document.getElementById("lista-pistas");
+    const salvas = lerPistasSalvas();
+
+    lista.innerHTML = "";
+
+    const encontradas = idsPistas.filter(function(id) {
+        return salvas.some(function(pista) {
+            return pista && pista.id === id;
+        });
+    });
+
+    if (encontradas.length === 0) {
+        document.getElementById("aviso-inventario").textContent =
+            "Ainda não há palavras encontradas. Explore o carro e a mochila!";
+    } else {
+        document.getElementById("aviso-inventario").textContent =
+            "Arraste uma palavra até uma lacuna ou toque nela e depois na lacuna correspondente.";
+    }
+
+    encontradas.forEach(function(id) {
+        const fragmentoId = Object.keys(fragmentos).find(function(numero) {
+            const palavra = fragmentos[numero];
+            return salvas.some(function(pista) {
+                return pista && pista.id === id && pista.texto === palavra;
+            });
+        });
+
+        const pistaSalva = salvas.find(function(pista) {
+            return pista && pista.id === id;
+        });
+
+        const palavra = pistaSalva && pistaSalva.texto ? pistaSalva.texto : "";
+
+        const item = document.createElement("button");
+        item.className = "item-pista";
+        item.textContent = nomesPistas[id] + " — " + palavra;
+        item.draggable = true;
+
+        item.addEventListener("dragstart", function(event) {
+            event.dataTransfer.setData("text/plain", palavra);
+            fragmentoSelecionado = palavra;
+        });
+
+        item.addEventListener("click", function() {
+            fragmentoSelecionado = palavra;
+            fecharJanela("janela-inventario");
+            document.getElementById("status-carta").textContent =
+                "Palavra selecionada: " + palavra + ". Agora toque na lacuna correspondente.";
+        });
+
+        lista.appendChild(item);
+    });
+
+    document.getElementById("janela-inventario").classList.add("aberta");
+}
+
+function fecharJanela(id) {
+    document.getElementById(id).classList.remove("aberta");
+}
+
+/* =========================================
+   CIFRA DE CÉSAR
+========================================= */
+
+function decifrarCodigo() {
+    const entrada = document.getElementById("codigo-cesar").value.toUpperCase();
+    const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    let resultado = "";
+
+    for (const letra of entrada) {
+        const indice = alfabeto.indexOf(letra);
+
+        if (indice === -1) {
+            resultado += letra;
+        } else {
+            resultado += alfabeto[(indice + 25) % 26];
+        }
+    }
+
+    document.getElementById("resultado-cesar").textContent = resultado;
+}
+
+function abrirDecodificador() {
+    document.getElementById("janela-decifrador").classList.add("aberta");
+}
+
+/* =========================================
+   BILHETE DAS FOTOS
+========================================= */
 
 function abrirBilhete(fotoElemento, texto) {
-
     const bilhete = document.getElementById("bilhete");
     const album = document.getElementById("album");
 
     const foto = fotoElemento.getBoundingClientRect();
     const livro = album.getBoundingClientRect();
-
-    // Posiciona o bilhete ao lado da fotografia
 
     let esquerda = foto.right - livro.left + 8;
     let topo = foto.top - livro.top;
@@ -712,27 +1245,108 @@ function abrirBilhete(fotoElemento, texto) {
     bilhete.style.top = topo + "px";
 
     document.getElementById("texto-bilhete").textContent = texto;
-
     bilhete.classList.remove("visivel");
 
     void bilhete.offsetWidth;
-
     bilhete.classList.add("visivel");
-
 }
 
-
-/* =====================================
-   FECHAR O BILHETE
-===================================== */
-
 function fecharBilhete() {
-
     document.getElementById("bilhete").classList.remove("visivel");
+}
 
+/* =========================================
+   YOU WIN E ABERTURA DA CARTA
+========================================= */
+
+function abrirCarta() {
+    document.getElementById("you-win").classList.remove("visivel");
+    document.getElementById("album").style.display = "none";
+    document.getElementById("atalhos").style.display = "none";
+    document.getElementById("tela-carta").classList.add("visivel");
+
+    atualizarProgressoCarta();
+}
+
+function voltarAoAlbum() {
+    document.getElementById("tela-carta").classList.remove("visivel");
+    document.getElementById("album").style.display = "block";
+    document.getElementById("atalhos").style.display = "flex";
+}
+
+/* =========================================
+   PREENCHER AS LACUNAS DA CARTA
+========================================= */
+
+document.querySelectorAll(".lacuna").forEach(function(lacuna) {
+
+    lacuna.addEventListener("dragover", function(event) {
+        event.preventDefault();
+    });
+
+    lacuna.addEventListener("drop", function(event) {
+        event.preventDefault();
+        const palavra = event.dataTransfer.getData("text/plain");
+        colocarPalavra(lacuna, palavra);
+    });
+
+    lacuna.addEventListener("click", function() {
+        if (fragmentoSelecionado) {
+            colocarPalavra(lacuna, fragmentoSelecionado);
+            fragmentoSelecionado = null;
+        }
+    });
+});
+
+function colocarPalavra(lacuna, palavra) {
+    const numero = lacuna.dataset.id;
+    const palavraCorreta = fragmentos[numero];
+
+    if (normalizar(palavra) !== normalizar(palavraCorreta)) {
+        document.getElementById("status-carta").textContent =
+            "Essa palavra não pertence a esta lacuna.";
+        return;
+    }
+
+    lacuna.textContent = palavraCorreta;
+    lacuna.classList.add("preenchida");
+    atualizarProgressoCarta();
+}
+
+function atualizarProgressoCarta() {
+    const lacunas = document.querySelectorAll(".lacuna");
+    const preenchidas = document.querySelectorAll(".lacuna.preenchida").length;
+
+    document.getElementById("status-carta").textContent =
+        preenchidas + " de " + lacunas.length + " palavras recuperadas.";
+
+    if (preenchidas === lacunas.length) {
+        document.getElementById("resposta-final").classList.add("visivel");
+        document.getElementById("botao-concluir").classList.add("visivel");
+    }
+}
+
+/* =========================================
+   FINALIZAR E GUARDAR RESPOSTAS
+========================================= */
+
+function concluirCarta() {
+    if (!document.getElementById("termos").checked) {
+        alert("Marque a confirmação antes de finalizar.");
+        return;
+    }
+
+    const respostas = {
+        resposta1: document.getElementById("resposta1").value,
+        resposta2: document.getElementById("resposta2").value,
+        resposta3: document.getElementById("resposta3").value
+    };
+
+    localStorage.setItem("respostasAlbum", JSON.stringify(respostas));
+
+    alert("Documento finalizado. Obrigado por chegar até aqui!");
 }
 
 </script>
-
 </body>
 </html>
