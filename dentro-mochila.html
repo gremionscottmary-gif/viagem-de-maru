@@ -386,9 +386,10 @@ body {
     </div>
 
     <div id="conteudo-janela">
-        <p id="texto-objeto"></p>
-        <span id="palavra-pista" onclick="encontrarPista()"></span>
-    </div>
+    <span id="texto-objeto"></span>
+    <span id="palavra-pista" onclick="encontrarPista()"></span>
+    <span id="complemento-objeto"></span>
+</div>
 
     <div id="area-botoes">
         <button class="botao-win" onclick="fecharJanela()">
@@ -491,17 +492,20 @@ function abrirObjeto(indice) {
         objetoAtual.titulo;
 
     document.getElementById("texto-objeto").textContent =
-        objetoAtual.texto;
+        objetoAtual.texto + " ";
 
     const palavra = document.getElementById("palavra-pista");
 
     if (objetoAtual.pista) {
         palavra.textContent = objetoAtual.pista;
-        palavra.style.display = "inline-block";
+        palavra.style.display = "inline";
     } else {
         palavra.textContent = "";
         palavra.style.display = "none";
     }
+
+    document.getElementById("complemento-objeto").textContent =
+        objetoAtual.complemento || "";
 
     document.getElementById("janela").style.display = "block";
 }
