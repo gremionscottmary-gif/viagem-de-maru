@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meu computador</title>
+
 <link rel="icon" type="image/png" href="56224695344760420-removebg-preview.png">
 
 <style>
@@ -25,41 +26,70 @@ html, body {
 #desktop {
     position: fixed;
     inset: 0;
+
     background:
         linear-gradient(135deg, #397db5, #6bb5d0 45%, #347a9e);
+
+    background-image: url("papel-de-parede.gif");
     background-size: cover;
     background-position: center;
 }
 
-/* Quando encontrar seu GIF, coloque o nome aqui:
-   background-image: url("seu-gif.gif");
-*/
+/* SETA DE VOLTAR */
+
+#voltar {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 55px;
+    height: 55px;
+    z-index: 150;
+    transition: transform 0.2s;
+}
+
+#voltar:hover {
+    transform: scale(1.12);
+}
+
+#voltar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ÍCONES */
 
 .icones {
     position: absolute;
     top: 15px;
     left: 15px;
+
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
     align-content: flex-start;
     gap: 12px;
+
     height: calc(100% - 65px);
 }
 
 .icone {
     width: 88px;
     min-height: 90px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     gap: 5px;
+
     padding: 5px 3px;
+
     color: white;
     text-align: center;
     font-size: 12px;
     text-shadow: 1px 1px 2px #222;
+
     cursor: pointer;
     border: 1px solid transparent;
 }
@@ -73,11 +103,33 @@ html, body {
     width: 48px;
     height: 48px;
     object-fit: contain;
-    image-rendering: auto;
 }
 
 .icone span {
     max-width: 85px;
+}
+
+/* BOTÃO DE MÚSICA */
+
+#botao-musica {
+    position: absolute;
+    right: 18px;
+    bottom: 52px;
+    z-index: 150;
+
+    padding: 7px 11px;
+
+    color: white;
+    font-family: Tahoma, sans-serif;
+    font-size: 11px;
+
+    background: linear-gradient(#477ac5, #244b91);
+    border: 1px solid #a6caff;
+    cursor: pointer;
+}
+
+#botao-musica:hover {
+    filter: brightness(1.2);
 }
 
 /* BARRA DE TAREFAS */
@@ -86,32 +138,42 @@ html, body {
     position: absolute;
     bottom: 0;
     left: 0;
+
     width: 100%;
     height: 40px;
+
     background: linear-gradient(
         to bottom,
         #245edb,
         #1545a5 45%,
         #123a91
     );
+
     border-top: 1px solid #83baff;
+
     display: flex;
     align-items: center;
+
     z-index: 100;
+
     box-shadow: 0 -2px 5px rgba(0,0,0,0.25);
 }
 
 #iniciar {
     height: 38px;
     min-width: 105px;
+
     border: 0;
     border-radius: 0 18px 18px 0;
+
     color: white;
     font-weight: bold;
     font-style: italic;
     font-size: 16px;
+
     background: linear-gradient(#68c94b, #25851c 55%, #176514);
     box-shadow: inset 0 1px 3px #c5ff9d;
+
     cursor: pointer;
 }
 
@@ -126,6 +188,7 @@ html, body {
     align-items: center;
     padding-left: 8px;
     gap: 5px;
+    overflow: hidden;
 }
 
 .programa-aberto {
@@ -155,10 +218,13 @@ html, body {
     position: absolute;
     bottom: 40px;
     left: 0;
+
     width: 260px;
+
     background: #f1f3f8;
     border: 1px solid #315b9c;
     box-shadow: 3px 3px 10px #2228;
+
     z-index: 200;
 }
 
@@ -184,19 +250,23 @@ html, body {
     background: #c8def8;
 }
 
-/* JANELAS DOS APLICATIVOS */
+/* JANELAS */
 
 .janela {
     display: none;
     position: absolute;
-    width: min(620px, 85vw);
-    height: min(420px, 75vh);
+
+    width: min(620px, 88vw);
+    height: min(440px, 76vh);
+
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+
     background: #ece9d8;
     border: 1px solid #174b91;
     box-shadow: 4px 5px 15px #0008;
+
     z-index: 50;
 }
 
@@ -206,12 +276,15 @@ html, body {
 }
 
 .titulo-janela {
-    height: 30px;
+    min-height: 30px;
     padding: 5px 8px;
+
     color: white;
     font-size: 13px;
     font-weight: bold;
+
     background: linear-gradient(#4b91df, #1551a5);
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -220,11 +293,14 @@ html, body {
 .fechar {
     width: 22px;
     height: 21px;
+
     border: 1px solid white;
     border-radius: 3px;
+
     background: linear-gradient(#f58b79, #c52c20);
     color: white;
     font-weight: bold;
+
     cursor: pointer;
 }
 
@@ -241,8 +317,217 @@ html, body {
     font-size: 18px;
 }
 
+/* BOTÕES INTERNOS */
 
-/* INTRODUÇÃO WINDOWS 7 */
+.botao {
+    padding: 7px 13px;
+    margin-top: 10px;
+
+    background: #ece9d8;
+    border: 2px outset white;
+
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.botao:active {
+    border-style: inset;
+}
+
+.botao:disabled {
+    color: #777;
+    cursor: default;
+}
+
+/* YOUTUBE */
+
+.youtube-cabecalho {
+    padding: 12px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #bbb;
+    font-size: 18px;
+    font-weight: bold;
+    color: #c00;
+}
+
+.video-falso {
+    margin: 15px auto;
+    width: 90%;
+    height: 180px;
+
+    background: #222;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+}
+
+.comentario {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    line-height: 1.6;
+}
+
+.comentario strong {
+    color: #444;
+}
+
+/* BLOG */
+
+.blog-cabecalho {
+    padding: 15px;
+    background: #4d283e;
+    color: white;
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+.foto-blog {
+    display: block;
+    width: min(260px, 90%);
+    height: 180px;
+    object-fit: contain;
+    margin: 12px auto;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.foto-blog:hover {
+    transform: scale(1.04);
+}
+
+#codigo-blog {
+    display: none;
+    padding: 12px;
+    margin-top: 12px;
+    background: #fff3c9;
+    border: 1px dashed #9b7744;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* RADAR */
+
+.radar-area {
+    width: 210px;
+    height: 210px;
+    max-width: 70vw;
+    max-height: 70vw;
+
+    margin: 12px auto;
+
+    border-radius: 50%;
+    border: 3px solid #4b8a52;
+
+    background:
+        linear-gradient(transparent 49%, #438e4a 50%, transparent 51%),
+        linear-gradient(90deg, transparent 49%, #438e4a 50%, transparent 51%),
+        repeating-radial-gradient(circle, #174c31 0 1px, #0a241a 2px 35px);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.radar-varredura {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 290deg,
+        rgba(97,255,125,0.6) 360deg
+    );
+    animation: varrer 3s linear infinite;
+}
+
+@keyframes varrer {
+    to { transform: rotate(360deg); }
+}
+
+.ponto-radar {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    left: 67%;
+    top: 31%;
+    border-radius: 50%;
+    background: #ff3c3c;
+    box-shadow: 0 0 12px red;
+    animation: piscar 0.8s infinite alternate;
+    cursor: pointer;
+}
+
+@keyframes piscar {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+#sinal-radar {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #102d1d;
+    color: #75ff91;
+    text-align: center;
+    font-family: monospace;
+    font-size: 19px;
+    letter-spacing: 5px;
+    border: 1px solid #4caa62;
+}
+
+/* MISTÉRIO / CIFRA */
+
+#resultado-cifra {
+    margin-top: 12px;
+    padding: 12px;
+    background: #fff3c9;
+    border: 1px dashed #9b7744;
+    display: none;
+}
+
+#entrada-cifra {
+    width: 100%;
+    padding: 9px;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-family: monospace;
+}
+
+/* AVISO DE PISTA */
+
+#aviso-pista {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(350px, 88vw);
+    padding: 18px;
+
+    background: #c0c0c0;
+    border: 3px outset white;
+    box-shadow: 5px 5px 0 #0006;
+
+    z-index: 500;
+    text-align: center;
+    font-size: 13px;
+}
+
+#aviso-pista p {
+    margin: 5px 0 12px;
+}
+
+/* INICIALIZAÇÃO */
 
 #inicializacao {
     position: fixed;
@@ -263,13 +548,76 @@ html, body {
     display: block;
 }
 
+#pular-intro {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    padding: 9px 15px;
+    background: #c0c0c0;
+    border: 2px outset white;
+    cursor: pointer;
+    font-family: Tahoma;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .icones {
+        gap: 5px;
+        top: 10px;
+        left: 5px;
+    }
+
+    .icone {
+        width: 76px;
+        min-height: 83px;
+        font-size: 10px;
+    }
+
+    .icone img {
+        width: 42px;
+        height: 42px;
+    }
+
+    #voltar {
+        width: 43px;
+        height: 43px;
+        top: 8px;
+        right: 8px;
+    }
+
+    #botao-musica {
+        right: 8px;
+        bottom: 48px;
+    }
+
+    .janela {
+        width: 94vw;
+        height: 78vh;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<!-- DESKTOP -->
 <div id="desktop">
+
+    <!-- SETA PARA VOLTAR AO MAPA -->
+
+    <a id="voltar" href="viagem.html" title="Voltar ao mapa">
+        <img src="seta-voltar.png" alt="Voltar">
+    </a>
+
+    <!-- MÚSICA -->
+
+    <button id="botao-musica" onclick="alternarMusica()">
+        ♫ LIGAR MÚSICA
+    </button>
+
+    <audio id="musica" src="musica-notebook.mp3" loop></audio>
+
+    <!-- ÍCONES -->
 
     <div class="icones">
 
@@ -295,97 +643,299 @@ html, body {
 
     </div>
 
-    <!-- JANELA YOUTUBE -->
+    <!-- YOUTUBE -->
+
     <div class="janela" id="youtube">
+
         <div class="titulo-janela">
             YouTube
             <button class="fechar" onclick="fecharJanelas()">X</button>
         </div>
+
         <div class="conteudo-janela">
-            <h2>YouTube</h2>
-            <p>Bem-vindo ao YouTube!</p>
-            <p>Em breve: vídeos, gameplay e outras coisas interessantes.</p>
+
+            <div class="youtube-cabecalho">
+                ▶ YouTube
+            </div>
+
+            <h2>Vídeo recomendado</h2>
+
+            <div class="video-falso">▶</div>
+
+            <strong>Coisas que eu gosto de assistir!</strong>
+
+            <p>Uma pequena seleção de vídeos e interesses.</p>
+
+            <div class="comentario">
+                <strong>usuário_desconhecido</strong>
+                <p>
+                    Às vezes, a resposta mais simples está bem diante
+                    dos nossos olhos. Procure no começo da frase.
+                </p>
+                <p>
+                    <span id="comentario-secreto" style="display:none;">
+                        EU
+                    </span>
+                    <button class="botao" onclick="revelarYoutube()">
+                        VER COMENTÁRIO
+                    </button>
+                </p>
+            </div>
+
+            <div id="youtube-pista" style="display:none;">
+                <p><strong>Você encontrou um fragmento!</strong></p>
+                <p>A palavra encontrada foi:</p>
+                <p id="youtube-palavra" style="font-size:22px;font-weight:bold;color:#000080;">EU</p>
+                <button class="botao" onclick="guardarFragmento('youtube')">
+                    GUARDAR PISTA
+                </button>
+            </div>
+
         </div>
     </div>
 
-    <!-- JANELA RADAR -->
+    <!-- RADAR -->
+
     <div class="janela" id="radar">
+
         <div class="titulo-janela">
             Detector de zumbis
             <button class="fechar" onclick="fecharJanelas()">X</button>
         </div>
+
         <div class="conteudo-janela">
+
             <h2>RADAR DE MOVIMENTO</h2>
-            <p>Sistema iniciado.</p>
+
+            <p>Conexão estabelecida.</p>
             <p>Monitoramento em andamento...</p>
+
+            <div class="radar-area">
+                <div class="radar-varredura"></div>
+
+                <button class="ponto-radar"
+                    onclick="analisarRadar()"
+                    aria-label="Analisar sinal"></button>
+            </div>
+
+            <p style="text-align:center;">
+                Um sinal desconhecido foi detectado.
+                Clique no ponto vermelho para analisar.
+            </p>
+
+            <div id="sinal-radar">
+                .- &nbsp; -- &nbsp; ---
+            </div>
+
+            <div id="radar-pista" style="display:none;">
+                <p><strong>Sinal decodificado:</strong></p>
+                <p>O código está em Morse.</p>
+                <p style="font-size:22px;font-weight:bold;color:#000080;">AMO</p>
+                <button class="botao" onclick="guardarFragmento('radar')">
+                    GUARDAR PISTA
+                </button>
+            </div>
+
         </div>
     </div>
 
-    <!-- JANELA JUJUTSU -->
+    <!-- BLOG DE JUJUTSU -->
+
     <div class="janela" id="jujutsu">
+
         <div class="titulo-janela">
             Blog de Jujutsu
             <button class="fechar" onclick="fecharJanelas()">X</button>
         </div>
+
         <div class="conteudo-janela">
-            <h2>Meu blog de Jujutsu!</h2>
-            <p>Uma coleção de anotações, curiosidades e informações.</p>
+
+            <div class="blog-cabecalho">
+                <h2>Meu blog de Jujutsu!</h2>
+                <p>Anotações, curiosidades e teorias.</p>
+            </div>
+
+            <h3>Uma imagem vale mais que mil palavras...</h3>
+
+            <p>
+                Às vezes, é preciso observar com atenção
+                para encontrar aquilo que está escondido.
+            </p>
+
+            <img
+                class="foto-blog"
+                src="foto-jujutsu.png"
+                alt="Imagem do blog"
+                onclick="revelarBlog()"
+            >
+
+            <p style="text-align:center;">
+                Clique na imagem.
+            </p>
+
+            <div id="codigo-blog">
+                <p>Você encontrou um fragmento!</p>
+                <p style="font-size:22px;color:#000080;">TE</p>
+                <button class="botao" onclick="guardarFragmento('jujutsu')">
+                    GUARDAR PISTA
+                </button>
+            </div>
+
         </div>
     </div>
 
-    <!-- JANELA MISTERIOSA -->
+    <!-- DECODIFICADOR -->
+
     <div class="janela" id="misterio">
+
         <div class="titulo-janela">
             Acesso restrito
             <button class="fechar" onclick="fecharJanelas()">X</button>
         </div>
+
         <div class="conteudo-janela">
-            <h2>Acesso indisponível</h2>
-            <p>Você ainda não tem permissão para visitar esta página.</p>
-            <p>Visite os outros aplicativos primeiro.</p>
+
+            <h2>DECODIFICADOR DE CÉSAR</h2>
+
+            <p>
+                Um sistema antigo de substituição de letras.
+            </p>
+
+            <p>
+                Cada letra foi deslocada uma posição para frente
+                no alfabeto.
+            </p>
+
+            <p>
+                Para recuperar a mensagem, faça o caminho inverso:
+                volte uma posição.
+            </p>
+
+            <hr>
+
+            <label for="entrada-cifra"><strong>Insira o código:</strong></label>
+
+            <input
+                id="entrada-cifra"
+                type="text"
+                maxlength="30"
+                placeholder="Digite o código..."
+            >
+
+            <button class="botao" onclick="decodificar()">
+                DECODIFICAR
+            </button>
+
+            <div id="resultado-cifra">
+                <p>Mensagem recuperada:</p>
+                <h2 id="texto-decifrado"></h2>
+                <p>
+                    Guarde essa resposta. Ela poderá ser útil
+                    em outro lugar da investigação.
+                </p>
+            </div>
+
         </div>
     </div>
 
     <!-- BARRA DE TAREFAS -->
+
     <div id="barra-tarefas">
-        <button id="iniciar" onclick="alternarMenu()">⊞ Iniciar</button>
+
+        <button id="iniciar" onclick="alternarMenu()">
+            ⊞ Iniciar
+        </button>
+
         <div id="programas-abertos"></div>
+
         <div id="relogio">00:00</div>
+
     </div>
 
     <!-- MENU INICIAR -->
+
     <div id="menu-iniciar">
+
         <div class="menu-topo">Meu computador</div>
-        <div class="menu-opcao" onclick="abrirJanela('youtube')">YouTube</div>
-        <div class="menu-opcao" onclick="abrirJanela('radar')">Detector de zumbis</div>
-        <div class="menu-opcao" onclick="abrirJanela('jujutsu')">Blog de Jujutsu</div>
-        <div class="menu-opcao" onclick="fecharJanelas()">Fechar janelas</div>
+
+        <div class="menu-opcao" onclick="abrirJanela('youtube')">
+            YouTube
+        </div>
+
+        <div class="menu-opcao" onclick="abrirJanela('radar')">
+            Detector de zumbis
+        </div>
+
+        <div class="menu-opcao" onclick="abrirJanela('jujutsu')">
+            Blog de Jujutsu
+        </div>
+
+        <div class="menu-opcao" onclick="abrirJanela('misterio')">
+            Decodificador
+        </div>
+
+        <div class="menu-opcao" onclick="fecharJanelas()">
+            Fechar janelas
+        </div>
+
     </div>
+
+</div>
+
+<!-- AVISO DE PISTA -->
+
+<div id="aviso-pista">
+
+    <p id="mensagem-pista">Você encontrou uma pista!</p>
+
+    <button class="botao" id="botao-guardar" onclick="confirmarPista()">
+        GUARDAR PISTA
+    </button>
+
+    <button class="botao" onclick="fecharAviso()">
+        FECHAR
+    </button>
 
 </div>
 
 <!-- INTRODUÇÃO WINDOWS 7 -->
+
 <div id="inicializacao">
+
     <video id="video-inicializacao" autoplay playsinline>
         <source src="videoplayback (5).mp4" type="video/mp4">
     </video>
+
+    <button id="pular-intro" onclick="encerrarIntro()">
+        PULAR INTRODUÇÃO
+    </button>
+
 </div>
 
 <script>
+
+/* ==================================
+   JANELAS
+================================== */
+
 function abrirJanela(id) {
+
     fecharJanelas();
 
     document.getElementById(id).classList.add("aberta");
 
+    const titulo = document.getElementById(id)
+        .querySelector(".titulo-janela")
+        .childNodes[0].textContent.trim();
+
     document.getElementById("programas-abertos").innerHTML =
-        '<div class="programa-aberto">' +
-        document.getElementById(id).querySelector(".titulo-janela").textContent.replace("X", "") +
-        '</div>';
+        '<div class="programa-aberto">' + titulo + '</div>';
 
     document.getElementById("menu-iniciar").classList.remove("aberto");
 }
 
 function fecharJanelas() {
+
     document.querySelectorAll(".janela").forEach(function(janela) {
         janela.classList.remove("aberta");
     });
@@ -398,49 +948,258 @@ function alternarMenu() {
 }
 
 document.addEventListener("click", function(event) {
+
     const menu = document.getElementById("menu-iniciar");
     const botao = document.getElementById("iniciar");
 
     if (!menu.contains(event.target) && event.target !== botao) {
         menu.classList.remove("aberto");
     }
+
 });
 
-/* RELÓGIO */
+/* ==================================
+   RELÓGIO
+================================== */
+
 function atualizarRelogio() {
+
     const agora = new Date();
+
     document.getElementById("relogio").textContent =
         agora.toLocaleTimeString("pt-BR", {
             hour: "2-digit",
             minute: "2-digit"
         });
 }
+
 atualizarRelogio();
 setInterval(atualizarRelogio, 1000);
 
-/* TRANSIÇÃO DE INICIALIZAÇÃO */
+/* ==================================
+   MÚSICA
+================================== */
+
+let musicaLigada = false;
+
+function alternarMusica() {
+
+    const musica = document.getElementById("musica");
+    const botao = document.getElementById("botao-musica");
+
+    if (!musicaLigada) {
+
+        musica.play().then(() => {
+            musicaLigada = true;
+            botao.textContent = "♫ DESLIGAR MÚSICA";
+        }).catch(() => {
+            botao.textContent = "♫ TENTAR NOVAMENTE";
+        });
+
+    } else {
+
+        musica.pause();
+        musicaLigada = false;
+        botao.textContent = "♫ LIGAR MÚSICA";
+
+    }
+}
+
+/* ==================================
+   INVENTÁRIO DE PISTAS
+================================== */
+
+const fragmentos = {
+
+    youtube: {
+        id: "notebook_youtube",
+        texto: "EU"
+    },
+
+    jujutsu: {
+        id: "notebook_jujutsu",
+        texto: "TE"
+    },
+
+    radar: {
+        id: "notebook_radar",
+        texto: "AMO"
+    }
+
+};
+
+let pistaAtual = null;
+
+function jaGuardada(id) {
+
+    const pistas = JSON.parse(
+        localStorage.getItem("pistasEncontradas") || "[]"
+    );
+
+    return pistas.some(p => p.id === id);
+}
+
+function guardarFragmento(tipo) {
+
+    pistaAtual = fragmentos[tipo];
+
+    if (!pistaAtual) return;
+
+    document.getElementById("mensagem-pista").textContent =
+        "Você encontrou o fragmento: " + pistaAtual.texto;
+
+    const botao = document.getElementById("botao-guardar");
+
+    if (jaGuardada(pistaAtual.id)) {
+        botao.textContent = "PISTA JÁ GUARDADA";
+        botao.disabled = true;
+    } else {
+        botao.textContent = "GUARDAR PISTA";
+        botao.disabled = false;
+    }
+
+    document.getElementById("aviso-pista").style.display = "block";
+}
+
+function confirmarPista() {
+
+    if (!pistaAtual) return;
+
+    let pistas = JSON.parse(
+        localStorage.getItem("pistasEncontradas") || "[]"
+    );
+
+    if (!pistas.some(p => p.id === pistaAtual.id)) {
+
+        pistas.push({
+            id: pistaAtual.id,
+            pagina: "notebook",
+            texto: pistaAtual.texto
+        });
+
+        localStorage.setItem(
+            "pistasEncontradas",
+            JSON.stringify(pistas)
+        );
+    }
+
+    document.getElementById("mensagem-pista").textContent =
+        "Fragmento guardado com sucesso!";
+
+    document.getElementById("botao-guardar").style.display = "none";
+
+    setTimeout(() => {
+        fecharAviso();
+        document.getElementById("botao-guardar").style.display = "inline-block";
+    }, 1200);
+}
+
+function fecharAviso() {
+    document.getElementById("aviso-pista").style.display = "none";
+    pistaAtual = null;
+}
+
+/* ==================================
+   YOUTUBE
+================================== */
+
+function revelarYoutube() {
+
+    document.getElementById("youtube-pista").style.display = "block";
+
+    document.getElementById("comentario-secreto").style.display = "inline";
+}
+
+/* ==================================
+   BLOG
+================================== */
+
+function revelarBlog() {
+
+    document.getElementById("codigo-blog").style.display = "block";
+}
+
+/* ==================================
+   RADAR
+================================== */
+
+function analisarRadar() {
+
+    document.getElementById("sinal-radar").style.display = "block";
+
+    document.getElementById("radar-pista").style.display = "block";
+}
+
+/* ==================================
+   CIFRA DE CÉSAR
+================================== */
+
+function decodificar() {
+
+    const entrada = document.getElementById("entrada-cifra")
+        .value.toUpperCase().trim();
+
+    if (!entrada) return;
+
+    let resultado = "";
+
+    for (let letra of entrada) {
+
+        if (letra >= "A" && letra <= "Z") {
+
+            let codigo = letra.charCodeAt(0) - 65;
+
+            codigo = (codigo - 1 + 26) % 26;
+
+            resultado += String.fromCharCode(codigo + 65);
+
+        } else {
+
+            resultado += letra;
+
+        }
+    }
+
+    document.getElementById("texto-decifrado").textContent = resultado;
+
+    document.getElementById("resultado-cifra").style.display = "block";
+}
+
+/* ==================================
+   INTRODUÇÃO WINDOWS 7
+================================== */
 
 const parametros = new URLSearchParams(window.location.search);
 
-if (parametros.get("iniciar") === "1") {
-    const tela = document.getElementById("inicializacao");
-    const video = document.getElementById("video-inicializacao");
+const telaIntro = document.getElementById("inicializacao");
+const videoIntro = document.getElementById("video-inicializacao");
 
-    tela.classList.add("visivel");
+function encerrarIntro() {
 
-    video.play();
+    videoIntro.pause();
 
-    video.addEventListener("ended", function() {
-        tela.style.transition = "opacity 1.2s";
-        tela.style.opacity = "0";
+    telaIntro.style.transition = "opacity 1.2s";
+    telaIntro.style.opacity = "0";
 
-        setTimeout(function() {
-            tela.style.display = "none";
-        }, 1200);
-    });
+    setTimeout(function() {
+        telaIntro.style.display = "none";
+    }, 1200);
 }
+
+if (parametros.get("iniciar") === "1") {
+
+    telaIntro.classList.add("visivel");
+
+    videoIntro.play().catch(() => {
+        document.getElementById("pular-intro").textContent =
+            "ENTRAR NO COMPUTADOR";
+    });
+
+    videoIntro.addEventListener("ended", encerrarIntro);
+
+}
+
 </script>
 
 </body>
 </html>
-
