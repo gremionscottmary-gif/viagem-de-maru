@@ -29,7 +29,6 @@ body {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
-
     background-image: url("sala-infantil.jpg");
     background-size: 100% 100%;
     background-position: center;
@@ -71,24 +70,17 @@ body {
 .balao {
     position: absolute;
     display: none;
-
     width: max-content;
     max-width: min(230px, 70vw);
-
     padding: 12px 15px;
-
     background: #fffdf0;
     color: #3b342a;
-
     border: 2px solid #756b55;
     border-radius: 12px;
-
     font-family: "Comic Sans MS", Tahoma, sans-serif;
     font-size: 14px;
     line-height: 1.4;
-
     box-shadow: 3px 4px 0 #00000035;
-
     z-index: 20;
     animation: aparecerBalao 0.2s ease-out;
 }
@@ -96,18 +88,13 @@ body {
 .balao::after {
     content: "";
     position: absolute;
-
     left: 20px;
     bottom: -10px;
-
     width: 16px;
     height: 16px;
-
     background: #fffdf0;
-
     border-right: 2px solid #756b55;
     border-bottom: 2px solid #756b55;
-
     transform: rotate(45deg);
 }
 
@@ -120,21 +107,17 @@ body {
     left: 42%;
 }
 
-/* NOVA FOTO NA PAREDE */
+/* FOTO DA ESCOLA */
 
 .foto-escola {
     width: 28%;
     height: 45%;
-
     right: 1%;
     top: 0.5%;
-
     z-index: 4;
-
     transform-origin: center;
     animation: movimentoColagem 4.7s steps(1, end) infinite;
     animation-delay: 1.1s;
-
     pointer-events: none;
     cursor: default;
 }
@@ -144,10 +127,8 @@ body {
 .mochila {
     width: 21%;
     height: 38%;
-
     left: 58%;
     top: 43%;
-
     z-index: 6;
 }
 
@@ -156,12 +137,9 @@ body {
 .moldura {
     width: 43%;
     height: 53%;
-
     left: 3%;
     top: 45%;
-
     z-index: 4;
-
     transform-origin: center;
     animation: movimentoColagem 4.7s steps(1, end) infinite;
 }
@@ -209,7 +187,7 @@ body {
     top: 48%;
 }
 
-/* EFEITO DE APARECIMENTO DOS BALÕES */
+/* APARECIMENTO DOS BALÕES */
 
 @keyframes aparecerBalao {
     from {
@@ -223,16 +201,67 @@ body {
     }
 }
 
+/* SETA DE VOLTAR */
+
+.voltar {
+    position: fixed;
+    z-index: 110;
+    left: 20px;
+    bottom: 20px;
+    width: 55px;
+    height: 55px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.voltar:hover {
+    transform: scale(1.15);
+}
+
+.voltar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* BOTÃO DE MÚSICA */
+
+#botao-musica {
+    position: fixed;
+    z-index: 110;
+    right: 18px;
+    bottom: 20px;
+    padding: 10px 15px;
+    color: white;
+    font-family: Tahoma, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    background: linear-gradient(#83c5ff, #2879c7);
+    border: 1px solid #a6caff;
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 #00000045;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+#botao-musica:hover {
+    filter: brightness(1.12);
+    transform: scale(1.04);
+}
+
 /* TRANSIÇÃO DA MOCHILA */
 
 #escurecer {
     position: fixed;
     inset: 0;
-
     z-index: 100;
-
     display: none;
-
     background: #00000055;
     pointer-events: none;
 }
@@ -244,10 +273,8 @@ body {
 #mochila-zoom {
     position: fixed;
     z-index: 101;
-
     object-fit: contain;
     pointer-events: none;
-
     display: none;
 }
 
@@ -289,6 +316,20 @@ body {
         left: 28%;
         top: 49%;
     }
+
+    .voltar {
+        left: 10px;
+        bottom: 10px;
+        width: 48px;
+        height: 48px;
+    }
+
+    #botao-musica {
+        right: 10px;
+        bottom: 15px;
+        font-size: 11px;
+        padding: 9px 10px;
+    }
 }
 </style>
 </head>
@@ -309,13 +350,11 @@ body {
         Que bom que você veio!
     </div>
 
-
-    <!-- NOVA FOTO DA ESCOLA -->
+    <!-- FOTO DA ESCOLA -->
 
     <div class="elemento foto-escola">
         <img src="foto-escola.webp" alt="Fotografia da infância">
     </div>
-
 
     <!-- MOLDURA DE GATINHOS -->
 
@@ -329,7 +368,6 @@ body {
         Tem alguém olhando pra você...
     </div>
 
-
     <!-- MOCHILA -->
 
     <button class="elemento mochila" onclick="entrarNaMochila()" aria-label="Entrar na mochila">
@@ -338,18 +376,24 @@ body {
 
 </main>
 
-    <!-- SETA DE VOLTAR -->
+<!-- SETA DE VOLTAR -->
 
 <a href="viagem.html" class="voltar" aria-label="Voltar para a viagem">
     <img src="seta-voltar.png" alt="Voltar">
 </a>
 
+<!-- BOTÃO DE MÚSICA -->
+
+<button id="botao-musica" onclick="alternarMusica()">
+    ♫ LIGAR MÚSICA
+</button>
+
+<audio id="musica-mochila" src="musica-mochila.mp3" preload="none"></audio>
 
 <!-- TRANSIÇÃO DE ZOOM -->
 
 <div id="escurecer"></div>
 <img id="mochila-zoom" src="mochila-hulk.png" alt="">
-
 
 <script>
 
@@ -358,13 +402,40 @@ body {
 ================================= */
 
 function mostrarBalao(id) {
-
     const balao = document.getElementById(id);
-
     balao.classList.toggle("visivel");
+}
+
+/* =================================
+   MÚSICA
+================================= */
+
+const musica = document.getElementById("musica-mochila");
+const botaoMusica = document.getElementById("botao-musica");
+
+function alternarMusica() {
+
+    if (musica.paused) {
+
+        musica.play().then(function() {
+            botaoMusica.textContent = "♫ DESLIGAR MÚSICA";
+        }).catch(function(erro) {
+            console.error("Não foi possível reproduzir a música:", erro);
+            botaoMusica.textContent = "♫ TENTAR NOVAMENTE";
+        });
+
+    } else {
+
+        musica.pause();
+        botaoMusica.textContent = "♫ LIGAR MÚSICA";
+
+    }
 
 }
 
+musica.addEventListener("ended", function() {
+    botaoMusica.textContent = "♫ LIGAR MÚSICA";
+});
 
 /* =================================
    SONZINHO ORIGINAL DO SOL
@@ -420,35 +491,34 @@ function tocarSomSol() {
 
 }
 
-
 /* =================================
    CLIQUE NO SOL
 ================================= */
 
 function clicarSol() {
-
     tocarSomSol();
     mostrarBalao("balao-sol");
-
 }
-
 
 /* =================================
    CLIQUE NA MOLDURA
 ================================= */
 
 function clicarMoldura() {
-
     mostrarBalao("balao-moldura");
-
 }
-
 
 /* =================================
    ENTRADA NA MOCHILA
 ================================= */
 
+let entrandoNaMochila = false;
+
 function entrarNaMochila() {
+
+    if (entrandoNaMochila) return;
+
+    entrandoNaMochila = true;
 
     const mochila = document.querySelector(".mochila img");
     const zoom = document.getElementById("mochila-zoom");
@@ -497,39 +567,6 @@ function entrarNaMochila() {
     }, 1250);
 
 }
-   /* SETA DE VOLTAR */
-
-.voltar {
-    position: fixed;
-    z-index: 30;
-
-    left: 20px;
-    bottom: 20px;
-
-    width: 55px;
-    height: 55px;
-
-    padding: 5px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: transparent;
-    border: none;
-
-    transition: transform 0.2s ease;
-}
-
-.voltar:hover {
-    transform: scale(1.15);
-}
-
-.voltar img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-} 
 
 </script>
 
