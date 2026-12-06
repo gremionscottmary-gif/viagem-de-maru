@@ -338,6 +338,12 @@ body {
 
 </main>
 
+    <!-- SETA DE VOLTAR -->
+
+<a href="viagem.html" class="voltar" aria-label="Voltar para a viagem">
+    <img src="seta-voltar.png" alt="Voltar">
+</a>
+
 
 <!-- TRANSIÇÃO DE ZOOM -->
 
@@ -491,6 +497,39 @@ function entrarNaMochila() {
     }, 1250);
 
 }
+   /* SETA DE VOLTAR */
+
+.voltar {
+    position: fixed;
+    z-index: 30;
+
+    left: 20px;
+    bottom: 20px;
+
+    width: 55px;
+    height: 55px;
+
+    padding: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+
+    transition: transform 0.2s ease;
+}
+
+.voltar:hover {
+    transform: scale(1.15);
+}
+
+.voltar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+} 
 
 </script>
 
