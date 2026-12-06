@@ -120,6 +120,25 @@ body {
     left: 42%;
 }
 
+/* NOVA FOTO NA PAREDE */
+
+.foto-escola {
+    width: 28%;
+    height: 45%;
+
+    right: 1%;
+    top: 0.5%;
+
+    z-index: 4;
+
+    transform-origin: center;
+    animation: movimentoColagem 4.7s steps(1, end) infinite;
+    animation-delay: 1.1s;
+
+    pointer-events: none;
+    cursor: default;
+}
+
 /* MOCHILA */
 
 .mochila {
@@ -132,7 +151,7 @@ body {
     z-index: 6;
 }
 
-/* MOLDURA */
+/* MOLDURA DOS GATINHOS */
 
 .moldura {
     width: 43%;
@@ -240,6 +259,13 @@ body {
         height: 20%;
     }
 
+    .foto-escola {
+        width: 32%;
+        height: 36%;
+        right: 0%;
+        top: 2%;
+    }
+
     .mochila {
         width: 27%;
         height: 32%;
@@ -281,6 +307,13 @@ body {
         OIIII!!! :D
         <br>
         Que bom que você veio!
+    </div>
+
+
+    <!-- NOVA FOTO DA ESCOLA -->
+
+    <div class="elemento foto-escola">
+        <img src="foto-escola.webp" alt="Fotografia da infância">
     </div>
 
 
@@ -463,4 +496,3 @@ function entrarNaMochila() {
 
 </body>
 </html>
-
