@@ -482,7 +482,7 @@ img.adesivo-3 {
         /* BOTÃO PARA INICIAR A MÚSICA */
 
         .botao-musica {
-            display: none;
+            display: block;
             position: fixed;
             right: 14px;
             bottom: 14px;
@@ -643,18 +643,27 @@ img.adesivo-3 {
 
         /* MÚSICA DA PÁGINA */
 
-        function tocarMusica() {
+       function tocarMusica() {
 
-            musica.volume = 0.28;
+    if (musica.paused) {
 
-            musica.play().then(function() {
-                botaoMusica.style.display = "none";
+        musica.volume = 0.28;
 
-            }).catch(function() {
-                botaoMusica.style.display = "block";
-            });
+        musica.play().then(function() {
+            botaoMusica.textContent = "♫ DESLIGAR MÚSICA";
+        }).catch(function(erro) {
+            console.log("Erro ao reproduzir música:", erro);
+            botaoMusica.textContent = "♫ TENTAR NOVAMENTE";
+        });
 
-        }
+    } else {
+
+        musica.pause();
+        botaoMusica.textContent = "♫ LIGAR MÚSICA";
+
+    }
+
+}
 
         /* FIM DA INTRODUÇÃO */
 
@@ -664,7 +673,6 @@ img.adesivo-3 {
 
         setTimeout(function() {
             transicao.style.display = "none";
-            tocarMusica();
         }, 5400);
 
 
