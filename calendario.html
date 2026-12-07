@@ -1,11 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>31 motivos, 31 dias</title>
-<link rel="icon" type="image/png" href="Calendar icon.png">
+<link rel="icon" type="image/png" href="56224695344760420-removebg-preview.png">
 
 <style>
 *{box-sizing:border-box}
@@ -17,14 +18,19 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .janela-principal{position:relative;z-index:2;width:min(1120px,94%);margin:0 auto 35px;border:1px solid #ffffffa8;border-radius:9px;background:linear-gradient(135deg,#ffffff55,#ffffff20 45%,#d7e9dd35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 35px #00000045,inset 0 1px 2px #ffffffb5,inset 0 -1px 2px #ffffff30;overflow:hidden}
 .janela-principal::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#ffffff35 0%,transparent 25%,transparent 70%,#ffffff15 100%);z-index:0}
 .barra-superior{position:relative;z-index:1;min-height:65px;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:white;background:linear-gradient(180deg,#ffffff55,#ffffff12);border-bottom:1px solid #ffffff75;text-shadow:1px 2px 3px #00000075}
-.identidade{display:flex;flex-direction:column;gap:3px}.identidade strong{font-size:19px;letter-spacing:.5px}.identidade small{font-size:10px;opacity:.9}
-.controles-janela{display:flex;gap:5px}.controle{width:22px;height:19px;display:flex;justify-content:center;align-items:center;color:#26372d;font-size:12px;font-weight:bold;background:linear-gradient(#fff,#b9c9c0);border:1px solid #fff;border-radius:3px;box-shadow:0 1px 3px #00000055}
+.identidade{display:flex;flex-direction:column;gap:3px}
+.identidade strong{font-size:19px;letter-spacing:.5px}
+.identidade small{font-size:10px;opacity:.9}
+.controles-janela{display:flex;gap:5px}
+.controle{width:22px;height:19px;display:flex;justify-content:center;align-items:center;color:#26372d;font-size:12px;font-weight:bold;background:linear-gradient(#fff,#b9c9c0);border:1px solid #fff;border-radius:3px;box-shadow:0 1px 3px #00000055}
 .cabecalho{position:relative;z-index:1;padding:28px 20px 24px;text-align:center;color:#fff;text-shadow:1px 2px 5px #00000080}
 .titulo-mes{display:inline-block;position:relative;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,7vw,72px);font-weight:normal;letter-spacing:3px;line-height:1.15}
 .titulo-mes::after{content:"";position:absolute;left:-4%;top:53%;width:108%;height:3px;background:#f0e8d6;box-shadow:0 1px 2px #4d382e;transform:rotate(-3deg)}
 .frase-colagem{min-height:58px;margin:14px auto 0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0;font-family:Georgia,serif;font-size:clamp(18px,3vw,27px);font-weight:bold;letter-spacing:.5px}
 .letra-colagem{display:inline-block;position:relative;padding:1px 0;color:#fff8e8;text-shadow:1px 2px 3px #00000090;animation:colagem 2.8s ease-in-out infinite;animation-delay:var(--atraso);transform-origin:center bottom}
-.letra-colagem:nth-child(3n){color:#f8d9ad}.letra-colagem:nth-child(4n){color:#dcebdc}.letra-colagem:nth-child(5n){color:#f5d6d5}
+.letra-colagem:nth-child(3n){color:#f8d9ad}
+.letra-colagem:nth-child(4n){color:#dcebdc}
+.letra-colagem:nth-child(5n){color:#f5d6d5}
 @keyframes colagem{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-4px) rotate(-4deg)}45%{transform:translateY(2px) rotate(3deg)}70%{transform:translateY(-2px) rotate(-2deg)}}
 .informacoes{position:relative;z-index:1;margin:0 24px 15px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-family:monospace;font-size:11px;letter-spacing:1px;background:#ffffff20;border:1px solid #ffffff65;border-radius:3px;text-shadow:1px 1px 2px #00000080}
 .area-calendario{position:relative;z-index:1;margin:0 22px 20px;padding:15px;background:linear-gradient(135deg,#f2e8d2e8,#ded4bde8);border:1px solid #ffffffc9;border-radius:3px;box-shadow:inset 0 0 18px #84745b35,0 3px 10px #00000030}
@@ -36,7 +42,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .dia::before{content:"";position:absolute;inset:4px;border:1px solid #b6a78a55;pointer-events:none}
 .dia img{position:relative;z-index:1;display:block;width:88%;height:88%;object-fit:contain;filter:drop-shadow(1px 2px 2px #00000035);transition:transform .2s ease}
 .dia:hover{z-index:5;transform:scale(1.13) rotate(-2deg);background:#fffdf4;box-shadow:0 5px 14px #00000045,0 0 9px #ffffffa8}
-.dia:hover img{transform:rotate(2deg) scale(1.04)}.dia:active{transform:scale(1.04)}
+.dia:hover img{transform:rotate(2deg) scale(1.04)}
+.dia:active{transform:scale(1.04)}
 .numero-fallback{position:absolute;z-index:0;font-family:Georgia,serif;font-size:28px;color:#8b7960}
 .dia img{z-index:1}
 .rodape{position:relative;z-index:1;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:white;font-family:monospace;font-size:11px;background:#ffffff20;border-top:1px solid #ffffff65;text-shadow:1px 1px 3px #00000090}
@@ -51,46 +58,65 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .polaroid{width:215px;min-height:235px;padding:10px 10px 28px;display:flex;align-items:center;justify-content:center;background:#fffdf4;box-shadow:2px 5px 12px #00000035;transform:rotate(-2deg)}
 .polaroid img{width:100%;height:190px;object-fit:cover;background:#d5cbb8}
 .texto-memoria{width:100%;max-width:340px;min-height:65px;padding:12px;color:#51483d;font-family:Georgia,serif;font-size:15px;line-height:1.5;text-align:center;background:#fffaf0;border:1px dashed #a99b80}
-.voltar {
-    position: fixed;
-    z-index: 110;
 
-    left: 20px;
-    top: 20px;
-    bottom: auto;
+/* SETA DE VOLTAR */
 
-    width: 55px;
-    height: 55px;
+.voltar{position:fixed;z-index:110;left:18px;top:18px;width:52px;height:52px;padding:5px;display:flex;align-items:center;justify-content:center;background:#ffffff45;border:1px solid #ffffffa8;border-radius:5px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 3px 10px #00000035;transition:transform .2s}
+.voltar:hover{transform:scale(1.12)}
+.voltar img{width:100%;height:100%;object-fit:contain}
 
-    padding: 5px;
+/* BOTÃO DE MÚSICA */
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: transparent;
-    border: none;
-
-    cursor: pointer;
-    transition: transform 0.2s ease;
+#botao-musica{
+    position:fixed;
+    z-index:110;
+    right:20px;
+    bottom:20px;
+    padding:10px 15px;
+    color:white;
+    font-family:Tahoma,sans-serif;
+    font-size:13px;
+    font-weight:bold;
+    background:linear-gradient(#83c5ff,#2879c7);
+    border:1px solid #a6caff;
+    border-radius:4px;
+    box-shadow:2px 2px 0 #00000045;
+    cursor:pointer;
+    transition:filter .2s,transform .2s;
 }
 
-.voltar:hover {
-    transform: scale(1.15);
+#botao-musica:hover{
+    filter:brightness(1.12);
+    transform:scale(1.04);
 }
 
-.voltar img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+@media(max-width:700px){
+    .dock{margin-bottom:15px}
+    .janela-principal{width:96%}
+    .barra-superior{min-height:55px}
+    .area-calendario{margin:0 9px 12px;padding:8px}
+    .calendario{gap:4px}
+    .legenda-dias{gap:4px}
+    .legenda-dias div{font-size:9px;padding:7px 0}
+    .dia,.dia-vazio{height:65px}
+    .dia img{width:94%;height:94%}
+    .numero-fallback{font-size:21px}
+    .informacoes{margin:0 10px 12px;font-size:9px}
+    .rodape{font-size:9px}
+    .voltar{left:10px;top:10px;width:45px;height:45px}
+    #botao-musica{right:10px;bottom:10px;font-size:11px;padding:9px 10px}
 }
-@media(max-width:700px){.dock{margin-bottom:15px}.janela-principal{width:96%}.barra-superior{min-height:55px}.area-calendario{margin:0 9px 12px;padding:8px}.calendario{gap:4px}.legenda-dias{gap:4px}.legenda-dias div{font-size:9px;padding:7px 0}.dia,.dia-vazio{height:65px}.dia img{width:94%;height:94%}.numero-fallback{font-size:21px}.informacoes{margin:0 10px 12px;font-size:9px}.rodape{font-size:9px}}
-@media(max-width:390px){.dia,.dia-vazio{height:52px}.legenda-dias div{font-size:8px}}
+
+@media(max-width:390px){
+    .dia,.dia-vazio{height:52px}
+    .legenda-dias div{font-size:8px}
+}
 </style>
 </head>
 
 <body>
-<audio id="musica-calendario" src="musica-calendario.mp3" loop></audio>
+
+<audio id="musica-calendario" src="musica-calendario.mp3" loop preload="none"></audio>
 
 <div class="dock">
     <div class="dock-icone">Ps</div><div class="dock-icone">Ai</div>
@@ -101,25 +127,39 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
 <main class="janela-principal">
     <header class="barra-superior">
-        <div class="identidade"><strong>MEMORY BROWSER</strong><small>personal collection · december edition</small></div>
-        <div class="controles-janela"><div class="controle">_</div><div class="controle">□</div><div class="controle">×</div></div>
+        <div class="identidade">
+            <strong>MEMORY BROWSER</strong>
+            <small>personal collection · december edition</small>
+        </div>
+        <div class="controles-janela">
+            <div class="controle">_</div>
+            <div class="controle">□</div>
+            <div class="controle">×</div>
+        </div>
     </header>
 
     <section class="cabecalho">
-        <h1 class="titulo-mes">Dezembro</h1>
+        <h1 class="titulo-mes">-dezembro-</h1>
         <div class="frase-colagem" id="frase-colagem">31 motivos pra ser VOCÊ</div>
     </section>
 
-    <div class="informacoes"><span>MEMÓRIAS / DEZEMBRO</span><span>31 ARQUIVOS ENCONTRADOS</span></div>
+    <div class="informacoes">
+        <span>MEMÓRIAS / DEZEMBRO</span>
+        <span>31 ARQUIVOS ENCONTRADOS</span>
+    </div>
 
     <section class="area-calendario">
         <div class="legenda-dias">
-            <div>DOM.</div><div>SEG.</div><div>TER.</div><div>QUA.</div><div>QUI.</div><div>SEX.</div><div>SÁB.</div>
+            <div>DOM.</div><div>SEG.</div><div>TER.</div>
+            <div>QUA.</div><div>QUI.</div><div>SEX.</div><div>SÁB.</div>
         </div>
         <div class="calendario" id="calendario"></div>
     </section>
 
-    <footer class="rodape"><span>31 FILES · 31 MEMORIES</span><span>CLICK TO OPEN</span></footer>
+    <footer class="rodape">
+        <span>31 FILES · 31 MEMORIES</span>
+        <span>CLICK TO OPEN</span>
+    </footer>
 </main>
 
 <div id="fundo-popup">
@@ -130,7 +170,9 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
         </div>
         <div class="conteudo-popup">
             <div class="numero-popup" id="numero-popup">dia 01</div>
-            <div class="polaroid"><img id="foto-popup" src="polaroid-01.jpg" alt="Fotografia da lembrança"></div>
+            <div class="polaroid">
+                <img id="foto-popup" src="polaroid-01.jpg" alt="Fotografia da lembrança">
+            </div>
             <div class="texto-memoria" id="texto-popup">Escreva aqui o motivo pelo qual esse dia é especial.</div>
         </div>
     </div>
@@ -140,10 +182,17 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <img src="seta-voltar.png" alt="Voltar">
 </a>
 
+<button id="botao-musica" type="button" onclick="alternarMusica()">
+    ♫ LIGAR MÚSICA
+</button>
+
 <script>
+
 /* FRASE COM MOVIMENTO DE COLAGEM */
+
 const frase = document.getElementById("frase-colagem");
-const textoFrase = "31   motivos   pra   ser   VOCÊ";
+const textoFrase = "31 motivos pra ser VOCÊ";
+
 frase.textContent = "";
 
 [...textoFrase].forEach((letra, indice) => {
@@ -151,6 +200,7 @@ frase.textContent = "";
         frase.appendChild(document.createTextNode(" "));
         return;
     }
+
     const span = document.createElement("span");
     span.className = "letra-colagem";
     span.textContent = letra;
@@ -158,7 +208,9 @@ frase.textContent = "";
     frase.appendChild(span);
 });
 
+
 /* AS 31 LEMBRANÇAS */
+
 const memorias = [
     {foto:"polaroid-01.jpg",texto:"seu caráter é quase inacreditável. você é tão bom que chega a ser estranho da primeira vez que há uma interação com você."},
     {foto:"polaroid-02.jpg",texto:"seu bom gosto. você se veste bem, gosta de obras legais, músicas legais e sempre tem boas opiniões."},
@@ -193,8 +245,10 @@ const memorias = [
     {foto:"polaroid-31.jpg",texto:"sua visão de futuro. você é muito especial, além de dedicado e com grande potencial, realmente pensa no futuro, no que terá para sua carreira e sua família. eu gosto muito de pensar isso junto de você pois sei que é algo que poucas pessoas realmente pensam. e minha vida no futuro só acontecerá ao seu lado."}
 ];
 
+
 /* DEZEMBRO DE 2026 COMEÇA NA TERÇA-FEIRA.
    Como a grade começa no domingo, adicionamos dois espaços vazios. */
+
 const calendario = document.getElementById("calendario");
 const primeiroDiaSemana = new Date(2026, 11, 1).getDay();
 
@@ -219,18 +273,23 @@ for (let i = 1; i <= 31; i++) {
     imagem.src = "dia-" + numero + ".png";
     imagem.alt = "Dia " + i;
     imagem.draggable = false;
+
     imagem.onerror = function() {
         this.style.display = "none";
     };
+
     dia.appendChild(imagem);
 
     dia.addEventListener("click", function() {
         abrirPopup(i);
     });
+
     calendario.appendChild(dia);
 }
 
+
 /* ABRIR E FECHAR POP-UP */
+
 function abrirPopup(dia) {
     const memoria = memorias[dia - 1];
     const numero = String(dia).padStart(2, "0");
@@ -255,14 +314,34 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") fecharPopup();
 });
 
-/* MÚSICA DO CALENDÁRIO */
-const musica = document.getElementById("musica-calendario");
 
-document.addEventListener("click", function iniciarMusica() {
-    musica.play().catch(erro => {
-        console.log("A música não pôde ser iniciada:", erro);
-    });
-}, { once: true });
+/* MÚSICA DO CALENDÁRIO */
+
+const musica = document.getElementById("musica-calendario");
+const botaoMusica = document.getElementById("botao-musica");
+
+function alternarMusica() {
+
+    if (musica.paused) {
+
+        musica.play().then(function() {
+            botaoMusica.textContent = "♫ DESLIGAR MÚSICA";
+        }).catch(function(erro) {
+            console.log("A música não pôde ser iniciada:", erro);
+            botaoMusica.textContent = "♫ TENTAR NOVAMENTE";
+        });
+
+    } else {
+
+        musica.pause();
+        botaoMusica.textContent = "♫ LIGAR MÚSICA";
+
+    }
+}
+
+musica.addEventListener("ended", function() {
+    botaoMusica.textContent = "♫ LIGAR MÚSICA";
+});
 
 </script>
 </body>
