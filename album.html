@@ -1072,8 +1072,13 @@ function montarFotos() {
         moldura.className = "foto";
 
         const imagem = document.createElement("img");
-        imagem.src = foto.imagem;
+               imagem.src = foto.imagem;
         imagem.alt = "Fotografia do álbum";
+
+        // Ajuste individual somente das fotos 04, 05 e 06.
+        if (["foto04.jpg", "foto05.jpg", "foto06.jpg"].includes(foto.imagem)) {
+            imagem.style.objectPosition = "center 25%";
+        }
 
         imagem.onerror = function() {
             this.style.background = "#e7dcc3";
