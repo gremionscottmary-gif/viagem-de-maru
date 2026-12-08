@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Vivendo memórias...</title>
     <link rel="icon" type="image/png" href="Item_Rover_suitcase__New_Leaf_-removebg-preview.png">
 
@@ -17,8 +18,6 @@
             height: 100%;
             overflow: hidden;
         }
-
-        /* FUNDO */
 
         body {
             background-image: url("interior-carro.jpg");
@@ -70,8 +69,8 @@
 
         .polaroids {
             position: absolute;
-            top: 30%;
-            left: 11%;
+            top: 23%;
+            left: 7%;
             width: 38%;
             height: 26%;
             z-index: 3;
@@ -168,7 +167,7 @@
             transform: rotate(-8deg) scale(1.08);
         }
 
-        /* ÁREA DA ALMOFADA */
+        /* ALMOFADA */
 
         .almofada-area {
             position: absolute;
@@ -191,8 +190,6 @@
             animation: movimento-colagem 1.2s steps(1, end) infinite;
             animation-delay: 0.3s;
         }
-
-        /* ÁREA MENOR QUE DETECTA O MOUSE */
 
         .almofada-area::after {
             content: "";
@@ -237,23 +234,18 @@
             animation-delay: 0.1s;
         }
 
-     /* ADESIVO DAS BOLHINHAS COM PEIXES */
-
-img.adesivo-3 {
-    position: absolute !important;
-    width: 12% !important;
-    height: auto !important;
-
-    top: 80% !important;
-    left: 60% !important;
-
-    right: auto !important;
-    bottom: auto !important;
-
-    transform: rotate(-8deg);
-    z-index: 5;
-    animation-delay: 0.9s;
-}
+        img.adesivo-3 {
+            position: absolute !important;
+            width: 12% !important;
+            height: auto !important;
+            top: 80% !important;
+            left: 60% !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: rotate(-8deg);
+            z-index: 5;
+            animation-delay: 0.9s;
+        }
 
         .adesivo:hover {
             transform: scale(1.2) rotate(0deg);
@@ -309,9 +301,7 @@ img.adesivo-3 {
         }
 
         @keyframes carregar {
-            to {
-                width: 100%;
-            }
+            to { width: 100%; }
         }
 
         /* CARRINHO ANDANDO */
@@ -333,13 +323,8 @@ img.adesivo-3 {
         }
 
         @keyframes andar-carro {
-            from {
-                left: 0%;
-            }
-
-            to {
-                left: calc(100% - 55px);
-            }
+            from { left: 0%; }
+            to { left: calc(100% - 55px); }
         }
 
         /* BEM-VINDO */
@@ -353,46 +338,18 @@ img.adesivo-3 {
         }
 
         @keyframes aparecer {
-            to {
-                opacity: 1;
-            }
+            to { opacity: 1; }
         }
 
         /* MOVIMENTO DE COLAGEM */
 
         @keyframes movimento-colagem {
-            0% {
-                translate: 0 0;
-            }
-
-            20% {
-                translate: 3px -2px;
-            }
-
-            40% {
-                translate: -2px 2px;
-            }
-
-            60% {
-                translate: 2px 1px;
-            }
-
-            80% {
-                translate: -3px -1px;
-            }
-
-            100% {
-                translate: 0 0;
-            }
-        }
-
-        /* AJUSTE DAS POLAROIDS */
-
-        .polaroids {
-            top: 23%;
-            left: 7%;
-            width: 38%;
-            height: 26%;
+            0% { translate: 0 0; }
+            20% { translate: 3px -2px; }
+            40% { translate: -2px 2px; }
+            60% { translate: 2px 1px; }
+            80% { translate: -3px -1px; }
+            100% { translate: 0 0; }
         }
 
         /* POP-UPS DOS OBJETOS */
@@ -415,6 +372,8 @@ img.adesivo-3 {
 
         .janela-popup {
             width: min(430px, 92vw);
+            max-height: 85vh;
+            overflow-y: auto;
             color: #111;
             background: #c0c0c0;
             border: 2px solid #fff;
@@ -445,6 +404,7 @@ img.adesivo-3 {
             color: #111;
             font-weight: bold;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .conteudo-popup {
@@ -479,7 +439,7 @@ img.adesivo-3 {
             font-weight: bold;
         }
 
-        /* BOTÃO PARA INICIAR A MÚSICA */
+        /* BOTÃO DE MÚSICA */
 
         .botao-musica {
             display: block;
@@ -493,6 +453,265 @@ img.adesivo-3 {
             color: #111;
             font: 13px Tahoma, Arial, sans-serif;
             cursor: pointer;
+        }
+
+        /* =====================================================
+           CELULAR NA VERTICAL
+           As regras acima permanecem para o computador.
+        ===================================================== */
+
+        @media screen and (max-width: 600px) and (orientation: portrait) {
+
+            html, body {
+                width: 100%;
+                height: 100%;
+                height: 100dvh;
+                overflow: hidden;
+            }
+
+            body {
+                background-size: 100% 100%;
+                background-position: center;
+            }
+
+            /* SETA */
+
+            .voltar {
+                top: max(10px, env(safe-area-inset-top));
+                left: 10px;
+                width: 48px;
+                height: 48px;
+            }
+
+            /* POLAROIDS */
+
+            .polaroids {
+                top: 20%;
+                left: 5%;
+                width: 53%;
+                height: 23%;
+            }
+
+            .polaroid {
+                width: 58%;
+                padding: 5px 5px 15px;
+            }
+
+            /* BISCOITO DOCE */
+
+            .biscoito-doce {
+                width: 35%;
+                top: 4%;
+                right: 5%;
+            }
+
+            /* BISCOITO SALGADO */
+
+            .biscoito-salgado {
+                width: 32%;
+                top: 29%;
+                right: 2%;
+            }
+
+            /* GARRAFA */
+
+            .garrafa {
+                width: 22%;
+                top: 39%;
+                right: 31%;
+            }
+
+            /* ALMOFADA */
+
+            .almofada-area {
+                left: 3%;
+                bottom: -10%;
+                width: 88%;
+                height: 30%;
+            }
+
+            .almofada-area::after {
+                left: 15%;
+                top: -85%;
+                width: 70%;
+                height: 70%;
+            }
+
+            /* ADESIVOS */
+
+            .adesivo-1 {
+                width: 14%;
+                top: 13%;
+                left: 58%;
+            }
+
+            .adesivo-2 {
+                width: 18%;
+                top: 69%;
+                right: 3%;
+            }
+
+            img.adesivo-3 {
+                width: 17% !important;
+                top: 76% !important;
+                left: 61% !important;
+            }
+
+            /* BOTÃO DE MÚSICA */
+
+            .botao-musica {
+                right: 10px;
+                bottom: max(10px, env(safe-area-inset-bottom));
+                padding: 9px 10px;
+                font-size: 11px;
+                max-width: 48vw;
+            }
+
+            /* POP-UP */
+
+            #popup-objeto {
+                padding: 14px;
+            }
+
+            .janela-popup {
+                width: 100%;
+                max-width: 380px;
+                max-height: 78dvh;
+            }
+
+            .barra-popup {
+                font-size: 12px;
+                padding: 6px;
+            }
+
+            .conteudo-popup {
+                padding: 17px 12px 13px;
+                font-size: 14px;
+                line-height: 1.55;
+            }
+
+            #aviso-pista {
+                font-size: 11px;
+            }
+
+            /* CARREGAMENTO */
+
+            .carregamento {
+                width: 82vw;
+                gap: 14px;
+            }
+
+            .titulo-inicial {
+                font-size: 17px;
+            }
+
+            .carro-carregando {
+                width: 45px;
+                height: 38px;
+            }
+
+            @keyframes andar-carro {
+                from { left: 0%; }
+                to { left: calc(100% - 45px); }
+            }
+        }
+
+        /* CELULARES MUITO ESTREITOS */
+
+        @media screen and (max-width: 380px) and (orientation: portrait) {
+
+            .polaroids {
+                width: 57%;
+                height: 21%;
+                top: 21%;
+            }
+
+            .biscoito-doce {
+                width: 33%;
+                top: 5%;
+            }
+
+            .biscoito-salgado {
+                width: 30%;
+                top: 30%;
+            }
+
+            .garrafa {
+                width: 20%;
+                top: 41%;
+                right: 30%;
+            }
+
+            .almofada-area {
+                bottom: -8%;
+                width: 92%;
+            }
+
+            .janela-popup {
+                max-width: 350px;
+            }
+
+            .conteudo-popup {
+                font-size: 13px;
+            }
+        }
+
+        /* CELULAR NA HORIZONTAL */
+
+        @media screen and (max-width: 900px) and (orientation: landscape) {
+
+            .voltar {
+                top: 8px;
+                left: 8px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .polaroids {
+                top: 25%;
+                left: 8%;
+                width: 34%;
+                height: 38%;
+            }
+
+            .biscoito-doce {
+                width: 20%;
+                top: -5%;
+                right: 13%;
+            }
+
+            .biscoito-salgado {
+                width: 20%;
+                top: 17%;
+                right: 0;
+            }
+
+            .garrafa {
+                width: 13%;
+                top: 22%;
+                right: 24%;
+            }
+
+            .almofada-area {
+                bottom: -25%;
+                width: 60%;
+            }
+
+            .botao-musica {
+                right: 8px;
+                bottom: 8px;
+                padding: 6px 9px;
+            }
+
+            .janela-popup {
+                max-height: 85vh;
+                max-width: 400px;
+            }
+
+            .conteudo-popup {
+                padding: 12px;
+                font-size: 13px;
+            }
         }
 
     </style>
@@ -643,27 +862,27 @@ img.adesivo-3 {
 
         /* MÚSICA DA PÁGINA */
 
-       function tocarMusica() {
+        function tocarMusica() {
 
-    if (musica.paused) {
+            if (musica.paused) {
 
-        musica.volume = 0.28;
+                musica.volume = 0.28;
 
-        musica.play().then(function() {
-            botaoMusica.textContent = "♫ DESLIGAR MÚSICA";
-        }).catch(function(erro) {
-            console.log("Erro ao reproduzir música:", erro);
-            botaoMusica.textContent = "♫ TENTAR NOVAMENTE";
-        });
+                musica.play().then(function() {
+                    botaoMusica.textContent = "♫ DESLIGAR MÚSICA";
+                }).catch(function(erro) {
+                    console.log("Erro ao reproduzir música:", erro);
+                    botaoMusica.textContent = "♫ TENTAR NOVAMENTE";
+                });
 
-    } else {
+            } else {
 
-        musica.pause();
-        botaoMusica.textContent = "♫ LIGAR MÚSICA";
+                musica.pause();
+                botaoMusica.textContent = "♫ LIGAR MÚSICA";
 
-    }
+            }
 
-}
+        }
 
         /* FIM DA INTRODUÇÃO */
 
@@ -674,7 +893,6 @@ img.adesivo-3 {
         setTimeout(function() {
             transicao.style.display = "none";
         }, 5400);
-
 
         /* TEXTOS E PISTAS DOS OBJETOS */
 
@@ -725,11 +943,10 @@ img.adesivo-3 {
                 id: "carro_salgado",
                 palavra: "BANCO",
                 antes: "Finalmente achamos essa batata! Ei, mas cuidado pra não brigarem, o ",
-                depois: "  está cheio de farelo, tome cuidado!"
+                depois: " está cheio de farelo, tome cuidado!"
             }
 
         };
-
 
         /* ABRIR POP-UP */
 
@@ -754,7 +971,6 @@ img.adesivo-3 {
             document.getElementById("popup-objeto").classList.add("aberto");
 
         }
-
 
         /* GUARDAR PISTA */
 
@@ -804,31 +1020,23 @@ img.adesivo-3 {
 
         }
 
-
         /* FECHAR POP-UP */
 
         function fecharPopup() {
-
             document.getElementById("popup-objeto").classList.remove("aberto");
-
         }
 
         function fecharPopupFora(event) {
-
             if (event.target.id === "popup-objeto") {
                 fecharPopup();
             }
-
         }
 
         document.addEventListener("keydown", function(event) {
-
             if (event.key === "Escape") {
                 fecharPopup();
             }
-
         });
-
 
         /* ACESSIBILIDADE: ABRIR COM ENTER OU ESPAÇO */
 
@@ -837,10 +1045,8 @@ img.adesivo-3 {
             elemento.addEventListener("keydown", function(event) {
 
                 if (event.key === "Enter" || event.key === " ") {
-
                     event.preventDefault();
                     elemento.click();
-
                 }
 
             });
