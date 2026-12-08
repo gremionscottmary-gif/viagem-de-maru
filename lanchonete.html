@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -34,6 +35,7 @@
             position: relative;
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
 
             background-image: url("fundo-lanchonete.jpg");
@@ -132,13 +134,10 @@
 
         .televisao-area {
             position: absolute;
-
             width: 21%;
             left: 36.5%;
             top: -7%;
-
             aspect-ratio: 1 / 1;
-
             z-index: 4;
             pointer-events: none;
         }
@@ -147,17 +146,13 @@
 
         .tela-tv {
             position: absolute;
-
             left: 20%;
             top: 28%;
-
             width: 62%;
             height: 46%;
-
             display: block;
             object-fit: cover;
             background: #111;
-
             z-index: 1;
         }
 
@@ -165,14 +160,10 @@
 
         .moldura-tv {
             position: absolute;
-
             inset: 0;
-
             width: 100%;
             height: 100%;
-
             object-fit: fill;
-
             z-index: 2;
             pointer-events: none;
         }
@@ -451,7 +442,7 @@
             transform: scale(1.12);
         }
 
-        /* RESPONSIVIDADE */
+        /* RESPONSIVIDADE ORIGINAL */
 
         @media (max-width: 700px) {
 
@@ -478,6 +469,291 @@
                 top: -3%;
             }
 
+        }
+
+        /* CELULAR - TELA VERTICAL */
+
+        @media screen and (max-width: 600px) and (orientation: portrait) {
+
+            .lanchonete-cena {
+                width: 100vw;
+                height: 100dvh;
+                background-size: 100% 100%;
+            }
+
+            /* SETA */
+
+            .voltar {
+                width: 42px;
+                height: 42px;
+                top: 2%;
+                left: 3%;
+                z-index: 150;
+            }
+
+            /* FREEZER */
+
+            .freezer-area {
+                width: 57%;
+                left: -12%;
+                bottom: -5%;
+                z-index: 3;
+            }
+
+            /* ESTUFA */
+
+            .estufa-area {
+                width: 59%;
+                right: -5%;
+                top: 34%;
+                z-index: 2;
+            }
+
+            /* MESA */
+
+            .mesa-area {
+                width: 78%;
+                left: 34%;
+                bottom: -8%;
+                z-index: 5;
+            }
+
+            /* TELEVISÃO */
+
+            .televisao-area {
+                width: 34%;
+                left: 33%;
+                top: -3%;
+                z-index: 4;
+            }
+
+            /* BOTÃO COMER */
+
+            .botao-comer {
+                left: auto;
+                right: 5%;
+                bottom: 5%;
+
+                width: 112px;
+                padding: 11px 8px;
+
+                font-size: 13px;
+                z-index: 125;
+            }
+
+            /* JANELAS DOS CARDÁPIOS */
+
+            .janela {
+                position: absolute;
+
+                width: min(340px, 91vw);
+                max-width: 91vw;
+
+                max-height: 78dvh;
+                overflow-y: auto;
+
+                top: 50% !important;
+                left: 50% !important;
+
+                transform: translate(-50%, -50%);
+
+                z-index: 200;
+            }
+
+            .barra-titulo {
+                position: sticky;
+                top: 0;
+                z-index: 2;
+
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .fechar {
+                flex-shrink: 0;
+                width: 27px;
+                height: 25px;
+                font-size: 13px;
+            }
+
+            .conteudo-janela {
+                padding: 9px;
+            }
+
+            .subtitulo {
+                font-size: 11px;
+                line-height: 1.4;
+                margin-bottom: 9px;
+            }
+
+            .opcao {
+                gap: 9px;
+                padding: 6px;
+                margin-bottom: 6px;
+                min-height: 65px;
+                font-size: 12px;
+            }
+
+            .opcao img {
+                width: 58px;
+                height: 58px;
+                flex-shrink: 0;
+            }
+
+            .opcao label {
+                gap: 8px;
+                line-height: 1.3;
+            }
+
+            .opcao input {
+                width: 18px;
+                height: 18px;
+                flex-shrink: 0;
+            }
+
+            .botao-win {
+                margin-top: 9px;
+                padding: 11px 7px;
+                font-size: 12px;
+                min-height: 40px;
+            }
+
+            .mensagem {
+                font-size: 11px;
+                line-height: 1.4;
+            }
+
+            /* JANELA INFORMATIVA DA MESA */
+
+            .janela-mesa {
+                width: min(300px, 88vw);
+                max-width: 88vw;
+
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+
+                max-height: 75dvh;
+                overflow-y: auto;
+
+                z-index: 210;
+            }
+
+            .texto-mesa {
+                padding: 15px;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            /* CAMADA DA PORTA */
+
+            #transicao-porta {
+                background-size: 100% 100%;
+            }
+        }
+
+        /* CELULARES MUITO ESTREITOS */
+
+        @media screen and (max-width: 380px) and (orientation: portrait) {
+
+            .freezer-area {
+                width: 60%;
+                left: -15%;
+                bottom: -4%;
+            }
+
+            .estufa-area {
+                width: 62%;
+                right: -7%;
+                top: 36%;
+            }
+
+            .mesa-area {
+                width: 82%;
+                left: 30%;
+                bottom: -7%;
+            }
+
+            .televisao-area {
+                width: 36%;
+                left: 32%;
+                top: -2%;
+            }
+
+            .janela {
+                width: 93vw;
+                max-height: 80dvh;
+            }
+
+            .opcao img {
+                width: 52px;
+                height: 52px;
+            }
+
+            .opcao {
+                min-height: 59px;
+            }
+
+            .botao-comer {
+                width: 103px;
+                font-size: 12px;
+            }
+        }
+
+        /* CELULAR NA HORIZONTAL */
+
+        @media screen and (max-width: 900px) and (orientation: landscape) {
+
+            .voltar {
+                width: 42px;
+                height: 42px;
+            }
+
+            .mesa-area {
+                width: 62%;
+                left: 42%;
+                bottom: -28%;
+            }
+
+            .freezer-area {
+                width: 38%;
+                left: -8%;
+                bottom: -15%;
+            }
+
+            .estufa-area {
+                width: 40%;
+                right: -2%;
+                top: 27%;
+            }
+
+            .televisao-area {
+                width: 22%;
+                left: 38%;
+                top: -5%;
+            }
+
+            .janela {
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%);
+
+                max-height: 85dvh;
+                overflow-y: auto;
+            }
+
+            .janela-mesa {
+                top: 50%;
+                transform: translate(-50%, -50%);
+                max-height: 80dvh;
+                overflow-y: auto;
+            }
+
+            .botao-comer {
+                left: auto;
+                right: 5%;
+                bottom: 5%;
+            }
         }
 
     </style>
@@ -692,7 +968,6 @@
     const videoTV = document.getElementById("video-tv");
     const audioLanchonete = document.getElementById("audio-lanchonete");
 
-    // O vídeo tenta começar automaticamente, inicialmente sem som.
     videoTV.muted = true;
     videoTV.volume = 0.12;
     audioLanchonete.volume = 0.25;
@@ -703,7 +978,6 @@
         });
     }
 
-    // Tenta iniciar o vídeo assim que o navegador estiver pronto.
     if (videoTV.readyState >= 2) {
         iniciarVideo();
     } else {
@@ -714,8 +988,6 @@
         console.error("Erro ao carregar video-tv.mp4. Confira o nome e o formato do arquivo.");
     });
 
-    // O áudio ambiente começa após uma interação real com a página.
-    // O vídeo continua mudo para não competir com o som das pessoas.
     function iniciarSonsLanchonete() {
         if (audioLanchonete.paused) {
             audioLanchonete.play().catch(erro => {
@@ -836,8 +1108,6 @@
                 document.querySelectorAll('input[name="freezer"]:checked')
             ).map(item => item.value)
         };
-
-        // PARA O VÍDEO E OS DOIS ÁUDIOS ANTES DE SAIR.
 
         videoTV.pause();
         audioLanchonete.pause();
