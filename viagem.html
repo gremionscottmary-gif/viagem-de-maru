@@ -1,14 +1,20 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seu trajeto :P</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="56224695344760420-removebg-preview.png">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         /* TRANSIÇÃO DA PORTA */
+
         #transicao-porta {
             display: none;
             position: fixed;
@@ -24,10 +30,10 @@
             transform: translateX(-100%);
         }
 
-      #transicao-porta.abrindo {
-    display: block;
-    animation: abrirPorta 2.5s ease-in-out forwards;
-}
+        #transicao-porta.abrindo {
+            display: block;
+            animation: abrirPorta 2.5s ease-in-out forwards;
+        }
 
         @keyframes abrirPorta {
             from {
@@ -37,6 +43,8 @@
                 transform: translateX(100%);
             }
         }
+
+        /* PÁGINA */
 
         html, body {
             margin: 0;
@@ -68,6 +76,8 @@
             pointer-events: none;
         }
 
+        /* ABERTURA DOS OLHOS */
+
         #abrir-olhos {
             position: fixed;
             inset: 0;
@@ -81,13 +91,14 @@
             clip-path: inset(0 0 100% 0);
         }
 
-        /* ÍCONES DA VIAGEM */
+        /* OBJETOS */
 
         .objeto {
             position: fixed;
             z-index: 2;
             cursor: pointer;
             animation: movimento-colagem 1.2s steps(1, end) infinite;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .objeto img {
@@ -95,6 +106,7 @@
             width: 100%;
             height: auto;
             transition: transform 0.2s ease;
+            pointer-events: none;
         }
 
         @keyframes movimento-colagem {
@@ -132,7 +144,7 @@
             transform: scale(1.12);
         }
 
-        /* POSIÇÕES DOS OBJETOS */
+        /* POSIÇÕES ORIGINAIS - COMPUTADOR */
 
         .carro {
             top: 20%;
@@ -163,13 +175,14 @@
             animation-delay: 0.6s;
         }
 
-       .livro {
-    top: 59%;
-    left: 0%;
-    width: 12vw;
-    max-width: 170px;
-    animation-delay: 0.2s;
-}
+        .livro {
+            top: 59%;
+            left: 0%;
+            width: 12vw;
+            max-width: 170px;
+            animation-delay: 0.2s;
+        }
+
         .mochila {
             top: 58%;
             left: 40%;
@@ -183,6 +196,162 @@
             width: 16vw;
             animation-delay: 0.8s;
         }
+
+        /* =====================================================
+           CELULAR - ORIENTAÇÃO VERTICAL
+        ===================================================== */
+
+        @media screen and (max-width: 600px) and (orientation: portrait) {
+
+            .cena {
+                background-size: cover;
+                background-position: center center;
+            }
+
+            .estrada {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center;
+            }
+
+            .objeto img {
+                max-width: none;
+            }
+
+            /* CARRO */
+
+            .carro {
+                top: 12%;
+                left: 3%;
+                width: 35vw;
+            }
+
+            /* LOJA */
+
+            .loja {
+                top: 5%;
+                left: 48%;
+                width: 46vw;
+            }
+
+            /* NOTEBOOK */
+
+            .notebook {
+                top: 29%;
+                left: 58%;
+                width: 35vw;
+            }
+
+            /* ÁLBUM */
+
+            .livro {
+                top: 39%;
+                left: 5%;
+                width: 27vw;
+                max-width: none;
+            }
+
+            /* MOCHILA */
+
+            .mochila {
+                top: 57%;
+                left: 34%;
+                width: 34vw;
+            }
+
+            /* CALENDÁRIO */
+
+            .calendario {
+                top: 73%;
+                left: 66%;
+                width: 30vw;
+            }
+
+            /* TOQUE */
+
+            .objeto {
+                touch-action: manipulation;
+            }
+
+            .objeto:hover img {
+                transform: none;
+            }
+
+            .carro:hover img {
+                transform: rotate(90deg) scaleX(-1);
+            }
+
+            .objeto:active {
+                z-index: 10;
+            }
+
+            #transicao-porta {
+                background-size: 100% 100%;
+            }
+        }
+
+        /* CELULAR DE TELA MUITO ESTREITA */
+
+        @media screen and (max-width: 380px) and (orientation: portrait) {
+
+            .carro {
+                width: 34vw;
+                left: 2%;
+            }
+
+            .loja {
+                width: 44vw;
+                left: 49%;
+            }
+
+            .notebook {
+                width: 34vw;
+                left: 60%;
+            }
+
+            .livro {
+                width: 25vw;
+            }
+
+            .mochila {
+                width: 32vw;
+            }
+
+            .calendario {
+                width: 28vw;
+            }
+        }
+
+        /* CELULAR NA HORIZONTAL */
+
+        @media screen and (max-width: 900px) and (orientation: landscape) {
+
+            .carro {
+                width: 19vw;
+            }
+
+            .loja {
+                width: 23vw;
+            }
+
+            .notebook {
+                width: 18vw;
+            }
+
+            .livro {
+                width: 12vw;
+            }
+
+            .mochila {
+                width: 18vw;
+            }
+
+            .calendario {
+                width: 16vw;
+            }
+        }
+
     </style>
 </head>
 
@@ -193,63 +362,92 @@
     <img src="estrada.png" class="estrada" alt="">
 
     <!-- CARRO -->
+
     <div class="objeto carro"
          onclick="window.location.href='carro.html'">
+
         <img src="carro-removebg-preview.png" alt="Carro">
+
     </div>
 
     <!-- LOJA DE CONVENIÊNCIA -->
+
     <div class="objeto loja">
+
         <a href="#" onclick="entrarLanchonete(); return false;">
+
             <img src="lanche-removebg-preview.png" alt="Loja">
+
         </a>
+
     </div>
 
-   <!-- NOTEBOOK -->
-<div class="objeto notebook"
-     onclick="window.location.href='notebook.html?iniciar=1'">
-    <img src="notebook-removebg-preview.png" alt="Notebook">
-</div>
+    <!-- NOTEBOOK -->
+
+    <div class="objeto notebook"
+         onclick="window.location.href='notebook.html?iniciar=1'">
+
+        <img src="notebook-removebg-preview.png" alt="Notebook">
+
+    </div>
 
     <!-- ÁLBUM -->
-   <div class="objeto livro"
-     onclick="window.location.href='album.html'">
 
-    <img src="livro-removebg-preview.png" alt="Álbum">
+    <div class="objeto livro"
+         onclick="window.location.href='album.html'">
 
-</div>
+        <img src="livro-removebg-preview.png" alt="Álbum">
+
+    </div>
 
     <!-- MOCHILA -->
+
     <div class="objeto mochila"
-     onclick="window.location.href='mochila.html'">
+         onclick="window.location.href='mochila.html'">
 
-    <img src="mochila-removebg-preview.png" alt="Mochila">
+        <img src="mochila-removebg-preview.png" alt="Mochila">
 
-</div>
+    </div>
 
     <!-- CALENDÁRIO -->
-   <div class="objeto calendario"
-     onclick="window.location.href='calendario.html'">
-    <img src="Calendário-removebg-preview.png" alt="Calendário">
-</div>
+
+    <div class="objeto calendario"
+         onclick="window.location.href='calendario.html'">
+
+        <img src="Calendário-removebg-preview.png" alt="Calendário">
+
+    </div>
 
     <!-- ABERTURA DOS OLHOS -->
+
     <div id="abrir-olhos"></div>
 
     <!-- TRANSIÇÃO DA PORTA -->
+
     <div id="transicao-porta"></div>
 
-  <script>
-    // ANIMAÇÃO INICIAL
-    setTimeout(function() {
-        document.getElementById("abrir-olhos").classList.add("aberto");
-    }, 300);
+    <script>
 
-    // ENTRADA NA LANCHONETE
-   function entrarLanchonete() {
-    window.location.href = "lanchonete.html?transicao=1";
-}
-</script>
+        // ANIMAÇÃO INICIAL
+
+        setTimeout(function() {
+
+            document
+                .getElementById("abrir-olhos")
+                .classList.add("aberto");
+
+        }, 300);
+
+
+        // ENTRADA NA LANCHONETE
+
+        function entrarLanchonete() {
+
+            window.location.href = "lanchonete.html?transicao=1";
+
+        }
+
+    </script>
 
 </body>
 </html>
